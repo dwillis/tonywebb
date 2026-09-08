@@ -162,6 +162,42 @@ class TestEvaluate:
         assert result.matched[0].model.matchup == "Kensworth v Dunstable Vic"
 
 
+class TestFixtureKey:
+    def test_fixture_order_and_xi_canonicalized(self):
+        # Fixtures are matchups: team order and "2nd XI" vs "Second XI" must
+        # not defeat the match (they use the same symmetric key as reports).
+        truth = [IndexRow("Bedford Town 2nd XI v Hitchin Town 2nd XI", 5, "19390805", "fixture information")]
+        model = [IndexRow("Hitchin Town Second XI v Bedford Town Second XI", 5, "19390805", "fixture information")]
+        result = evaluate(truth, model)
+        assert len(result.matched) == 1
+        assert result.matched[0].kind == "exact"
+        assert not result.missed and not result.surplus
+
+
+class TestStatisticsStructuredMatch:
+    def test_feat_phrase_and_order_recovered(self):
+        # Same performer + same two teams, but the model adds a feat phrase
+        # and lists the teams in the other order. Below the fuzzy threshold on
+        # the whole title, recovered by the statistics structured pass.
+        truth = [IndexRow("Match Performance R Chamberlain Colmworth v Woodbury", 1, "19390624", "statistics")]
+        model = [IndexRow("Match Performance R Chamberlain takes 5 wickets for 6 runs Woodbury v Colmworth", 1, "19390624", "statistics")]
+        result = evaluate(truth, model)
+        assert len(result.matched) == 1
+        assert not result.missed and not result.surplus
+
+    def test_different_player_same_match_not_matched(self):
+        # Guardrail: two different performers in the SAME match (same teams,
+        # different surname) must NOT be paired by the structured pass. The
+        # differing feat phrases push the whole-title similarity below the
+        # fuzzy threshold, so this reaches the structured pass -- which must
+        # still refuse the pair because the surnames differ.
+        truth = [IndexRow("Match Performance Aaronson carried his bat Colmworth v Woodbury", 1, "19390624", "statistics")]
+        model = [IndexRow("Match Performance Zebediah took the wickets Woodbury v Colmworth", 1, "19390624", "statistics")]
+        result = evaluate(truth, model)
+        assert not result.matched
+        assert len(result.missed) == 1 and len(result.surplus) == 1
+
+
 class TestPagesAgreement:
     def test_matching_pages_count_agrees(self):
         truth = [IndexRow("A v B", 1, "18950527", "match information", pages=2)]

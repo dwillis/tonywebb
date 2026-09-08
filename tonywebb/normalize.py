@@ -58,6 +58,19 @@ def _title_case_team(name: str) -> str:
     return "".join(_title_token(p) if p.strip() and p != "-" else p for p in parts)
 
 
+def _canonicalize_xi(s: str) -> str:
+    """Canonicalize team-strength ordinals and "Eleven" so that, e.g.,
+    "2nd XI" and "Second XI" collapse to the same form. Shared by team-name
+    styling and by title_key(), so statistics/fixture titles that carry a
+    "2nd XI"/"Second XI" qualifier compare equal across sources.
+    """
+    s = re.sub(r"\b1st\b", "First", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b2nd\b", "Second", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b3rd\b", "Third", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bEleven\b", "XI", s, flags=re.IGNORECASE)
+    return s
+
+
 def _apply_team_style(s: str) -> str:
     """Style cleanups shared by every _normalize_team() exit path -- run once
     on the raw input, and again on whatever a registry lookup returns, so a
@@ -72,12 +85,8 @@ def _apply_team_style(s: str) -> str:
     s = re.sub(r"[,\s]+(?:C\.?\s*C\.?|Cricket\s+Club|O\.?\s*C\.?)\.?\s*$", "", s, flags=re.IGNORECASE)
     # G.S. → Grammar School (only as a standalone token)
     s = re.sub(r"\bG\.?\s*S\.?(?![A-Za-z])", "Grammar School", s, flags=re.IGNORECASE)
-    # 2nd / 2ND → Second, 1st → First, 3rd → Third
-    s = re.sub(r"\b1st\b", "First", s, flags=re.IGNORECASE)
-    s = re.sub(r"\b2nd\b", "Second", s, flags=re.IGNORECASE)
-    s = re.sub(r"\b3rd\b", "Third", s, flags=re.IGNORECASE)
-    # "Eleven" / "ELEVEN" → "XI" (only when preceded by a word, e.g. "Second Eleven")
-    s = re.sub(r"\bEleven\b", "XI", s, flags=re.IGNORECASE)
+    # 1st→First, 2nd→Second, 3rd→Third, "Eleven"→"XI"
+    s = _canonicalize_xi(s)
     # Collapse whitespace
     s = re.sub(r"\s+", " ", s).strip()
     # Strip surrounding punctuation
@@ -160,7 +169,8 @@ def normalize_title(title: str) -> str:
 
 def title_key(title: str) -> str:
     """Lowercase, punctuation-stripped key for non-match title comparisons."""
-    s = normalize_title(title).lower()
+    s = normalize_title(title)
+    s = _canonicalize_xi(s).lower()
     s = s.replace(".", "").replace("'", "")
     return re.sub(r"\s+", " ", s).strip()
 

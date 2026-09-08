@@ -174,6 +174,12 @@ class TestTitleKey:
     def test_strips_periods(self):
         assert "." not in title_key("Mr. Smith")
 
+    def test_canonicalizes_xi_ordinals(self):
+        # "2nd XI" and "Second XI" (and "Second Eleven") must collapse so
+        # statistics/fixture titles compare equal across sources.
+        assert title_key("Bedford Town 2nd XI") == title_key("Bedford Town Second XI")
+        assert title_key("Bedford Town Second Eleven") == title_key("Bedford Town 2nd XI")
+
 
 # ── Date normalization ─────────────────────────────────────────────────────
 

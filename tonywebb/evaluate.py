@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import csv
 import glob
+import re
 from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -57,11 +58,17 @@ def load_index(path: Path) -> tuple[list[IndexRow], list[dict]]:
     return rows, skipped
 
 
+# Content types whose title is a "Team A v Team B" matchup and so should be
+# compared order-insensitively (sources disagree on which team is listed
+# first, and neither is "wrong" -- see symmetric_matchup_key()'s docstring).
+# Fixtures are true matchups just like match reports; statistics ("Match
+# Performance <player> <matchup>") carry a player prefix, so they use
+# title_key with its own XI/ordinal canonicalization instead.
+_SYMMETRIC_TYPES = {"match information", "fixture information"}
+
+
 def _key(row: IndexRow) -> str:
-    # Order-insensitive for matches: sources disagree on which team is
-    # listed first (prose word order vs. a manual index's own convention),
-    # and neither is "wrong" -- see symmetric_matchup_key()'s docstring.
-    return symmetric_matchup_key(row.matchup) if row.content_type == "match information" else title_key(row.matchup)
+    return symmetric_matchup_key(row.matchup) if row.content_type in _SYMMETRIC_TYPES else title_key(row.matchup)
 
 
 def _similarity(a: IndexRow, b: IndexRow) -> float:
@@ -90,8 +97,40 @@ class EvalResult:
     pages_total: int
 
 
+# ── Statistics structured matching ────────────────────────────────────────────
+# noakes and the models describe the same standout performance with titles that
+# vary by a free-text feat phrase ("takes 5 wickets for 6 runs") and by team
+# order -- "Match Performance R Chamberlain Colmworth v Woodbury" vs "...R
+# Chamberlain takes 5 wickets for 6 runs Woodbury v Colmworth". SequenceMatcher
+# on the whole title drops such pairs below the fuzzy threshold. This pass
+# compares the residual player+team tokens with the feat words removed.
+#
+# Cricket feat / filler words that vary between sources. Team-strength ordinals
+# (first/second/third) are deliberately NOT here: "2nd XI" and "1st XI" are
+# different teams, so that token must stay matchable.
+_STATS_FEAT_STOP = frozenset({
+    "match", "season", "current", "performance", "performances", "batting",
+    "bowling", "best", "week", "weeks", "innings", "wicket", "wickets", "runs",
+    "run", "scored", "score", "took", "takes", "take", "taken", "carried",
+    "carries", "carry", "hit", "hits", "boundaries", "boundary", "succession",
+    "century", "hundred", "fifty", "notout", "maiden", "over", "overs",
+    "against", "made", "total", "figures", "average", "averages", "with",
+    "from", "each", "between", "them", "rest", "team", "captain",
+})
+_STATS_JACCARD = 0.6
+_STATS_MIN_TOKENS = 2
+
+
+def _stats_tokens(matchup: str) -> set[str]:
+    """Residual player+team tokens for a statistics title, feat words dropped."""
+    s = title_key(matchup)  # lowercased, XI-canonicalized, punctuation-stripped
+    s = re.sub(r"^(?:match|season|current)\s+performance\s+", "", s)
+    return {t for t in s.split() if len(t) >= 4 and t.isalpha() and t not in _STATS_FEAT_STOP}
+
+
 def _match_page(truth_rows: list[IndexRow], model_rows: list[IndexRow], fuzzy_threshold: float) -> tuple[list[MatchPair], list[IndexRow], list[IndexRow]]:
-    """Exact pass on (key, content_type), then greedy best-first fuzzy pass on leftovers."""
+    """Exact pass on (key, content_type), a greedy fuzzy pass, then a
+    statistics-specific structured pass, all on leftovers."""
     used_model: set[int] = set()
     matched: list[MatchPair] = []
     leftover_truth: list[IndexRow] = []
@@ -125,6 +164,37 @@ def _match_page(truth_rows: list[IndexRow], model_rows: list[IndexRow], fuzzy_th
             matched.append(MatchPair(truth=t, model=model_rows[best_j], kind="fuzzy", similarity=round(best_sim, 3)))
         else:
             still_missed.append(t)
+
+    # Statistics structured pass: recover "Match Performance <player> <matchup>"
+    # rows that differ only by a feat phrase or team order. Guardrail: match on
+    # the residual player+team tokens, requiring >= _STATS_MIN_TOKENS shared
+    # context and Jaccard >= _STATS_JACCARD, so two different performers in the
+    # same match (same teams, different surname) never pair.
+    final_missed: list[IndexRow] = []
+    for t in still_missed:
+        if t.content_type != "statistics":
+            final_missed.append(t)
+            continue
+        tt = _stats_tokens(t.matchup)
+        if len(tt) < _STATS_MIN_TOKENS:
+            final_missed.append(t)
+            continue
+        best_j, best_jac = None, 0.0
+        for j, m in enumerate(model_rows):
+            if j in used_model or m.content_type != "statistics":
+                continue
+            mt = _stats_tokens(m.matchup)
+            if len(mt) < _STATS_MIN_TOKENS:
+                continue
+            jac = len(tt & mt) / len(tt | mt)
+            if jac > best_jac:
+                best_j, best_jac = j, jac
+        if best_j is not None and best_jac >= _STATS_JACCARD:
+            used_model.add(best_j)
+            matched.append(MatchPair(truth=t, model=model_rows[best_j], kind="fuzzy", similarity=round(best_jac, 3)))
+        else:
+            final_missed.append(t)
+    still_missed = final_missed
 
     surplus = [m for j, m in enumerate(model_rows) if j not in used_model]
     return matched, still_missed, surplus
