@@ -30,7 +30,7 @@ Bedmond succeeded by three wickets at Nash Mills, on Saturday, Nash Mills had a 
 
 ### Beomona. First Inninga.
 
-<table><tr><td>W. Biggerstaff, b Armstrong ...</td><td>0</td></tr><tr><td>T. Ward, lbw, b S. Walker ...</td><td>4</td></tr><tr><td>R. Williams, b Armstrong ....</td><td>0</td></tr><tr><td>D. Sourbutts, b Armstrong ...</td><td>0</td></tr><tr><td>R. Williams, b S. Walker ....</td><td>1</td></tr><tr><td>F. Sawood, c Rice, b Armstrong</td><td>5</td></tr><tr><td>A. Flowers, b S. Walker ....</td><td>5</td></tr><tr><td>E. Alibaba, c Reynolds; b S. Walker</td><td>0</td></tr><tr><td>A. Johnston, c and b S. Walker</td><td>0</td></tr><tr><td>H. Gentle, b S. Walker ......</td><td>7</td></tr><tr><td>P. Godman, not out ......</td><td>2</td></tr><tr><td></td><td>Extras ......</td></tr></table>
+<table><tr><td>W. Biggerstaff, b Armstrong ...</td><td>0</td></tr><tr><td>T. Ward, lbw, b S. Walker ...</td><td>4</td></tr><tr><td>R. Williams, b Armstrong .. </td><td>0</td></tr><tr><td>D. Sourbutts, b Armstrong ...</td><td>0</td></tr><tr><td>R. Williams, b S. Walker .. </td><td>1</td></tr><tr><td>F. Sawood, c Rice, b Armstrong</td><td>5</td></tr><tr><td>A. Flowers, b S. Walker .. </td><td>5</td></tr><tr><td>E. Alibaba, c Reynolds; b S. Walker</td><td>0</td></tr><tr><td>A. Johnston, c and b S. Walker</td><td>0</td></tr><tr><td>H. Gentle, b S. Walker .. </td><td>7</td></tr><tr><td>P. Godman, not out .. </td><td>2</td></tr><tr><td></td><td>Extras .. </td></tr></table>
 
 <table><tr><td>Total</td><td>25</td></tr><tr><td>Bowling: Armstrong 4-16, S.</td><td></td></tr></table>
 
@@ -44,11 +44,11 @@ P. Aston was in excellent form for Rodexicon on Sunday, when they succeeded at H
 
 <table><tr><td>H. Fladon, b Tomlin</td><td>1</td></tr><tr><td>W. Cope, lbw, b Kimpton</td><td>3</td></tr><tr><td>P. Aston, b Tomlin</td><td>43</td></tr><tr><td>L. Coulson, b Kimpton</td><td>42</td></tr><tr><td>J. Gray, b Tomlin</td><td>2</td></tr><tr><td>R. Goodyear, c Hard, b Tomlin</td><td>0</td></tr><tr><td>A. Diss, c Kimpton, b Tomlin</td><td>0</td></tr><tr><td>J. Slater, b Kimpton</td><td>0</td></tr></table>
 
-<table><tr><td colspan="4">H. Faulkner, c. Williams, S.</td></tr><tr><td></td><td>Kimpton</td><td>............</td><td>5</td></tr><tr><td>F. Fletcher, not out</td><td>........</td><td>17</td><td></td></tr><tr><td>R. A. Gray, not out</td><td>........</td><td>1</td><td></td></tr><tr><td></td><td>Extras</td><td>........</td><td>34</td></tr></table>
+<table><tr><td colspan="4">H. Faulkner, c. Williams, S.</td></tr><tr><td></td><td>Kimpton</td><td> .. </td><td>5</td></tr><tr><td>F. Fletcher, not out</td><td> .. </td><td>17</td><td></td></tr><tr><td>R. A. Gray, not out</td><td> .. </td><td>1</td><td></td></tr><tr><td></td><td>Extras</td><td> .. </td><td>34</td></tr></table>
 
 ### Hatfield Hyde.
 
-<table><tr><td>Williams, c Slater, b Aston ..</td><td>14</td></tr><tr><td>Hards, c Cope, b Aston ..</td><td>14</td></tr><tr><td>Spencer, c and b Aston ..</td><td>5</td></tr><tr><td>Tomlin, c Faulkner, b Aston ..</td><td>6</td></tr><tr><td>Robson, c Cope, b J. Gray ..</td><td>0</td></tr><tr><td>Hulks, c Fletcher, b Aston ..</td><td>2</td></tr><tr><td>Kimpton, run out ..</td><td>12</td></tr><tr><td>C. Folds, c Slater, b Aston ..</td><td>42</td></tr><tr><td>Crawley, b Aston ..</td><td>0</td></tr><tr><td>Rickin, b Faulkner ..</td><td>15</td></tr><tr><td>Wynn, not out ..</td><td>1</td></tr><tr><td>Extras .....</td><td>14</td></tr></table>
+<table><tr><td>Williams, c Slater, b Aston ..</td><td>14</td></tr><tr><td>Hards, c Cope, b Aston ..</td><td>14</td></tr><tr><td>Spencer, c and b Aston ..</td><td>5</td></tr><tr><td>Tomlin, c Faulkner, b Aston ..</td><td>6</td></tr><tr><td>Robson, c Cope, b J. Gray ..</td><td>0</td></tr><tr><td>Hulks, c Fletcher, b Aston ..</td><td>2</td></tr><tr><td>Kimpton, run out ..</td><td>12</td></tr><tr><td>C. Folds, c Slater, b Aston ..</td><td>42</td></tr><tr><td>Crawley, b Aston ..</td><td>0</td></tr><tr><td>Rickin, b Faulkner ..</td><td>15</td></tr><tr><td>Wynn, not out ..</td><td>1</td></tr><tr><td>Extras .. </td><td>14</td></tr></table>
 
 ## LYE HOUSE BAFFLE BUSHEY.
 

@@ -6,7 +6,7 @@ Leavesden beat Wembley Wanderers by 119 runs at Leavesden on Saturday. Ward (5-2
 
 ## Wembley Wanderers.
 
-E. Gee, c Barnes, b Ward ..... 4 W. E. Hopwood, b Ward ..... 2 H. Gee, b Wells ..... 2 I. G. Taylor, b Ward ..... 4 T. M. Lockett, c Palmer, b Wells ..... 0 C. B. Smallwood, c Watson, b Wells ..... 1 R. G. Alaway, c Hook, b Wells ..... 14 K. M. Alley, ibw, b Ward ..... 3 E. W. Newman, b Ward ..... 3 F. N. Fennell, not out ..... 1 G. Rose, ibw, b Watson ..... 0 Extras ..... 10
+E. Gee, c Barnes, b Ward .. 4 W. E. Hopwood, b Ward .. 2 H. Gee, b Wells .. 2 I. G. Taylor, b Ward .. 4 T. M. Lockett, c Palmer, b Wells .. 0 C. B. Smallwood, c Watson, b Wells .. 1 R. G. Alaway, c Hook, b Wells .. 14 K. M. Alley, ibw, b Ward .. 3 E. W. Newman, b Ward .. 3 F. N. Fennell, not out .. 1 G. Rose, ibw, b Watson .. 0 Extras .. 10
 
 Bowling: Ward 5-20, Wells 4-1
 
@@ -24,11 +24,11 @@ Napsbury had an easy win on Saturday, when they beat Stannmore, who were a man s
 
 ## Napshury.
 
-Goodall, st Bradfield, b Pellet 10 Dr. Roberts, lbw, b Pellet ..... 20 A. Harris, b Pellet ..... 11 D. Harris, c Cheshire, b Pellet 11 J. Sparks, hit wkt. b Pellet ..... 10 F. Sparks, b Weatherall ..... 1 G. Norris, run out ..... 8 F. Harrison, b Pellet ..... 21 A. Stock, st Bradfield, b Weatherall ..... 2 Hillesdon, st Bradfield, b Pellet 14 Shadbolt, not out ..... 11 Extras ..... 8
+Goodall, st Bradfield, b Pellet 10 Dr. Roberts, lbw, b Pellet .. 20 A. Harris, b Pellet .. 11 D. Harris, c Cheshire, b Pellet 11 J. Sparks, hit wkt. b Pellet .. 10 F. Sparks, b Weatherall .. 1 G. Norris, run out .. 8 F. Harrison, b Pellet .. 21 A. Stock, st Bradfield, b Weatherall .. 2 Hillesdon, st Bradfield, b Pellet 14 Shadbolt, not out .. 11 Extras .. 8
 
 Bowling: Pellet 7 50, Weatherall
 
-Harris ..... 7 Godley, b J. Sparks ..... 1 Spencer, b Harrison ..... 21 Pellet, b Roberts ..... 20 Lacy, c Goodall, b Harrison ..... 3 Tucker, b Harrison ..... 0 Shepherd, b Harrison ..... 0 Cheshire, b Roberts ..... 2 Bradfield, not out ..... 0 Extras ..... 4
+Harris .. 7 Godley, b J. Sparks .. 1 Spencer, b Harrison .. 21 Pellet, b Roberts .. 20 Lacy, c Goodall, b Harrison .. 3 Tucker, b Harrison .. 0 Shepherd, b Harrison .. 0 Cheshire, b Roberts .. 2 Bradfield, not out .. 0 Extras .. 4
 
 Rowling: D. Harris 2-17, J. Sparks 1-20, Dr. Roberts 2-13, Harrison 4-5.
 
@@ -38,11 +38,11 @@ Owing to holidays, Markyate filed a weakened team on Saturday when they visited 
 
 ## Markyale.
 
-E. Betts, b. Chick.....4 H. Archer, b. Crick.....19 B. Norris, c. Crick, b. Timpson, .....27 N. Nelsey, b. Roberts.....4 A. Palmer, c. Crouch, b. Roberts.....1 T. Mitchell, c. Robinson, b. Roberts.....1 E. Fountain, c. Roberts, b. Timpson.....2 C. Mitchell, c. Walton, b. Roberts.....0 B. Cain, b. Roberts.....6 V. Farr, not out.....3 T. J. Skeggs, c. Timpson, b. Roberts.....0 Extras.....2 Total.....69 Rowling: Crick 2-20, Roberts 6
+E. Betts, b. Chick .. 4 H. Archer, b. Crick .. 19 B. Norris, c. Crick, b. Timpson, .. 27 N. Nelsey, b. Roberts .. 4 A. Palmer, c. Crouch, b. Roberts .. 1 T. Mitchell, c. Robinson, b. Roberts .. 1 E. Fountain, c. Roberts, b. Timpson .. 2 C. Mitchell, c. Walton, b. Roberts .. 0 B. Cain, b. Roberts .. 6 V. Farr, not out .. 3 T. J. Skeggs, c. Timpson, b. Roberts .. 0 Extras .. 2 Total .. 69 Rowling: Crick 2-20, Roberts 6
 
 ## Westbourne.
 
-A. Vassa, b Palmer ..... 46 R. Timpson, c Palmer, b T. Mitchell ..... 6 R. Parr, c Betts, b Nelsey ..... 7 E. Lattle, Ibw, b Nelsey ..... 4 N. Roberts, b Palmer ..... 0 G. Robinson, b Nelsey ..... 0 W. Crouch, retired ..... 0 R. Curington, b Palmer ..... 0 W. Walton, not out ..... 6 F. Short, b Palmer ..... 7 P. Crick, b Palmer ..... 3 Extras ..... 11
+A. Vassa, b Palmer .. 46 R. Timpson, c Palmer, b T. Mitchell .. 6 R. Parr, c Betts, b Nelsey .. 7 E. Lattle, Ibw, b Nelsey .. 4 N. Roberts, b Palmer .. 0 G. Robinson, b Nelsey .. 0 W. Crouch, retired .. 0 R. Curington, b Palmer .. 0 W. Walton, not out .. 6 F. Short, b Palmer .. 7 P. Crick, b Palmer .. 3 Extras .. 11
 
 ## Total
 
@@ -54,7 +54,7 @@ Aldenham, after securing a first-innings lead of 27, beat Nash Mills, their visi
 
 ## Nash Mills.
 
-N. Hussey, c Elbourn, b Scott 0 H. Turner, c Cookman, b Scott 3 D. Shatford, c and b Gibbs ... 0 A. Bennett, c Elbourn, b Scott 6 W. Armstrong, b Gibbs ..... 0 H. Walker, not out ..... 17 E. Gomme, lbw, b Gibbs ..... 3 J. Day, c Gibbs, b Scott ..... 1 W. Franklin, c Wootton, b Brown ..... 11 N. Reynolds, b Gibbs ..... 0 F. Hunt, c Baxter, b Gibbs ..... 0 Extras ..... 2
+N. Hussey, c Elbourn, b Scott 0 H. Turner, c Cookman, b Scott 3 D. Shatford, c and b Gibbs ... 0 A. Bennett, c Elbourn, b Scott 6 W. Armstrong, b Gibbs .. 0 H. Walker, not out .. 17 E. Gomme, lbw, b Gibbs .. 3 J. Day, c Gibbs, b Scott .. 1 W. Franklin, c Wootton, b Brown .. 11 N. Reynolds, b Gibbs .. 0 F. Hunt, c Baxter, b Gibbs .. 0 Extras .. 2
 
 ## Total
 
@@ -62,7 +62,7 @@ N. Hussey, c Elbourn, b Scott 0 H. Turner, c Cookman, b Scott 3 D. Shatford, c a
 
 ## 1st Inning.
 
-G. Cookman, run out ..... 0 E. Timms, c Hussey, b Shatford ..... 5 J. Dixon, c Turner, b Shatford ..... 25 W. Gibbs, b Shatford ..... 0 F. Elbourn, run out ..... 2 G. Brown, b Armstrong ..... 17 A. Wootton, c Day, b Shatford ..... 0 T. Baxter, lbw, b Armstrong ..... 5 W. Thomas, b Armstrong ..... 2 H. Scott, not out ..... 1 D. Wilson, b Armstrong ..... 0 Extras ..... 13
+G. Cookman, run out .. 0 E. Timms, c Hussey, b Shatford .. 5 J. Dixon, c Turner, b Shatford .. 25 W. Gibbs, b Shatford .. 0 F. Elbourn, run out .. 2 G. Brown, b Armstrong .. 17 A. Wootton, c Day, b Shatford .. 0 T. Baxter, lbw, b Armstrong .. 5 W. Thomas, b Armstrong .. 2 H. Scott, not out .. 1 D. Wilson, b Armstrong .. 0 Extras .. 13
 
 ## Total
 
@@ -84,7 +84,7 @@ Bowling: Arnold 3-37, Cooper 1-48, Flatt 1-26, Tipper 2-45.
 
 ## Redbourn.
 
-F. E. Arnold, b Anderson ..... 0 W. H. Cooper, b Anderson ..... 1 C. V. H. Cooper, not out ..... 67 C. J. Flatt, o Allen, b Tromans ..... 3 C. G. Tipper, b Anderson ..... 0 T. Richards, b Anderson ..... 0 L. Hunt, hit wickt, b Tromans ..... 0 C. Foster, b Allen ..... 7 T. Kingham, b Stanley ..... 2 R. Isaac, c Tromans, b Allen ..... 12 F. Smith, b Anderson ..... 0 Extras ..... 7
+F. E. Arnold, b Anderson .. 0 W. H. Cooper, b Anderson .. 1 C. V. H. Cooper, not out .. 67 C. J. Flatt, o Allen, b Tromans .. 3 C. G. Tipper, b Anderson .. 0 T. Richards, b Anderson .. 0 L. Hunt, hit wickt, b Tromans .. 0 C. Foster, b Allen .. 7 T. Kingham, b Stanley .. 2 R. Isaac, c Tromans, b Allen .. 12 F. Smith, b Anderson .. 0 Extras .. 7
 
 ## BRICKET WOOD OUTPLAYED.
 
@@ -92,13 +92,13 @@ A weakened Bricket Wool and Munden side was no match for the Sun Engraving's sec
 
 ## Bricket Wood and Munden.
 
-G. Dunham, c and b Smith ..... 5 A. Reade, c Holmes, b Williams ..... 2 J. Trevers, b Williams ..... 6 F. England, c Holmes, b Williams ..... 16 R. Hankins, c Webb, b Williams ..... 8 J. Beck, b Cooper ..... 1 W. Monro, b Cooper ..... 3 J. Shanks, b Cooper ..... 0 T. Palmer, not out ..... 0 V. Palmer, b Cooper ..... 0 Extras ..... 6
+G. Dunham, c and b Smith .. 5 A. Reade, c Holmes, b Williams .. 2 J. Trevers, b Williams .. 6 F. England, c Holmes, b Williams .. 16 R. Hankins, c Webb, b Williams .. 8 J. Beck, b Cooper .. 1 W. Monro, b Cooper .. 3 J. Shanks, b Cooper .. 0 T. Palmer, not out .. 0 V. Palmer, b Cooper .. 0 Extras .. 6
 
 ## Total
 
 ## Sun Engraving II.
 
-4-11, Cooper, 4-29, Williams E. Caidell, b England ..... 20 A. Webb, b Tievers ..... 15 F. Cooper, c Trevers, b England ..... 2 B. Holmes, b England ..... 10 W. Brunt, not out ..... 31 R. Read, b Tievers ..... 15 H. Smith, st England, b Reade ..... 19 O. Williams, not out ..... 2 Extras ..... 6
+4-11, Cooper, 4-29, Williams E. Caidell, b England .. 20 A. Webb, b Tievers .. 15 F. Cooper, c Trevers, b England .. 2 B. Holmes, b England .. 10 W. Brunt, not out .. 31 R. Read, b Tievers .. 15 H. Smith, st England, b Reade .. 19 O. Williams, not out .. 2 Extras .. 6
 
 ## Total (6 wkts.)
 
@@ -110,17 +110,17 @@ Bowling: England 3–51. Trevers 2–46. Reade 1–0.
 
 Chipperfield beat Hemel Hempstead by 102 runs at Chipperfield on Saturday. Scores:—
 
-H. H. Grange, c. F. Haysman, b Goodman ..... 6 R. D. Wallers, c Healing, b Bates ..... 23 R. F. Purves, c. F. Haysman, b Bates ..... 4 J. C. Cruickshank, b Bates ..... 20 R. I. Brendon, c Cox, b Goodman ..... 21 D. Parrington, c and b Bates ..... 5 H. Scurrah, b Bates ..... 0 J. Barwick, b. Bates, b Goodman ..... 0 A. Gilkes, c Healing, b Goodman ..... 0 S. Capel, c Smith, b Goodman ..... 8 A. Old, not out ..... 2 Extras ..... 2
+H. H. Grange, c. F. Haysman, b Goodman .. 6 R. D. Wallers, c Healing, b Bates .. 23 R. F. Purves, c. F. Haysman, b Bates .. 4 J. C. Cruickshank, b Bates .. 20 R. I. Brendon, c Cox, b Goodman .. 21 D. Parrington, c and b Bates .. 5 H. Scurrah, b Bates .. 0 J. Barwick, b. Bates, b Goodman .. 0 A. Gilkes, c Healing, b Goodman .. 0 S. Capel, c Smith, b Goodman .. 8 A. Old, not out .. 2 Extras .. 2
 
 ## Hemel Hempstead.
 
-## Total ..... 91
+## Total .. 91
 
 ## Chipperfield.
 
-Brendon ..... 5 R. Smith, b. Capel ..... 65 F. Hayaman, b. Cruickshank ..... 14 J. Healing, llbw. b. Cruickshank ..... 1 H. Goodman, c. Purves, b. Gilkes ..... 50 C. Saunders, c. Old, b. Wallers ..... 25 J. A. Bates, not out ..... 6 J. Cox, b. Wallers ..... 9 A. T. Hutchinson, b. Gilkes ..... 10 E. Punddelpatt, c. Searrah, b. Gilkes ..... 5 D. Haysman, B.b. Wallers ..... 0
+Brendon .. 5 R. Smith, b. Capel .. 65 F. Hayaman, b. Cruickshank .. 14 J. Healing, llbw. b. Cruickshank .. 1 H. Goodman, c. Purves, b. Gilkes .. 50 C. Saunders, c. Old, b. Wallers .. 25 J. A. Bates, not out .. 6 J. Cox, b. Wallers .. 9 A. T. Hutchinson, b. Gilkes .. 10 E. Punddelpatt, c. Searrah, b. Gilkes .. 5 D. Haysman, B.b. Wallers .. 0
 
-Total .....193
+Total .. 193
 
 ## Hatfield Hyde Iwat Knehworth by
 
@@ -160,15 +160,15 @@ St. Albans entertained the Wanderers at Clarence Park on Wednesday and were beat
 
 ## The Wanderers.
 
-G. P. Parker, run out ..... 25 M. Janbert, b Minshull ..... 4 I. P. Scars, lbw, b Holt ..... 16 C. Jones, lbw, b Holt ..... 5 W. P. Finch, c Rabone, b Holt ..... 79 C. W. C. Poore, b Aston ..... 18 A. S. Soolc, lbw, b Bell ..... 5 D. Belham, b Minshull ..... 0 G. H. Beales, b Minshull ..... 0 A. H. Basett, not out ..... 3 A. C. Gadsby, c Minshull, b Bell ..... 2 Extras ..... 9
+G. P. Parker, run out .. 25 M. Janbert, b Minshull .. 4 I. P. Scars, lbw, b Holt .. 16 C. Jones, lbw, b Holt .. 5 W. P. Finch, c Rabone, b Holt .. 79 C. W. C. Poore, b Aston .. 18 A. S. Soolc, lbw, b Bell .. 5 D. Belham, b Minshull .. 0 G. H. Beales, b Minshull .. 0 A. H. Basett, not out .. 3 A. C. Gadsby, c Minshull, b Bell .. 2 Extras .. 9
 
 30. Aston 1-14. Bell 2-15.
 
 ## St. Albans.
 
-W. L. Clark, b Gadshy ..... 39 W. Lismore, b Parker ..... 0 P. Aston, b Parker ..... 28 R. H. Rabone, c Jones, b Gadshy ..... 0 F. Minshull, b Gadshy ..... 9 A. J. Barnes, brodashy ..... 0 J. Holt, b Gadshy ..... 17 T. M. Keeling, b Parker ..... 1 E. R. Campbell, run out ..... 9 D. H. A. Bell, c Soole, b Gadshy ..... 5 D. Ryder, not out ..... 1 Extras ..... 15
+W. L. Clark, b Gadshy .. 39 W. Lismore, b Parker .. 0 P. Aston, b Parker .. 28 R. H. Rabone, c Jones, b Gadshy .. 0 F. Minshull, b Gadshy .. 9 A. J. Barnes, brodashy .. 0 J. Holt, b Gadshy .. 17 T. M. Keeling, b Parker .. 1 E. R. Campbell, run out .. 9 D. H. A. Bell, c Soole, b Gadshy .. 5 D. Ryder, not out .. 1 Extras .. 15
 
-Total .....124
+Total .. 124
 
 Bowling: Parker 3—41, Gadsby 6—46.
 
@@ -178,16 +178,15 @@ St. Albans beat the Band of Bachelors by two wickets in a low-scoring game at Cl
 
 ## Band of Bachelors.
 
-K. M. Abbot, st Haygreen, b Lismore ..... 16 G. Willis, b Lismore ..... 3 S. E. Barlow, b Marriott ..... 0 C. Carr, b Marriott ..... 6 W. Barlow, st Haygreen, b Lis-
-more ..... 3 R. Chronnill, b Clark ..... 29 A. C. Reed, b Lismore ..... 1 I. Hopkins, b Marriott ..... 11 K. Wright, b Marriott ..... 2 D. Chittenden, b Clark ..... 0 F. Metzger, not out ..... 3 Extras ..... 5
+K. M. Abbot, st Haygreen, b Lismore .. 16 G. Willis, b Lismore .. 3 S. E. Barlow, b Marriott .. 0 C. Carr, b Marriott .. 6 W. Barlow, st Haygreen, b Lismore .. 3 R. Chronnill, b Clark .. 29 A. C. Reed, b Lismore .. 1 I. Hopkins, b Marriott .. 11 K. Wright, b Marriott .. 2 D. Chittenden, b Clark .. 0 F. Metzger, not out .. 3 Extras .. 5
 
-## Total .....79
+## Total .. 79
 
 Bowling: Marjott 4–27, Lismore 4–21, Clark 2–6.
 
 ## St. Alders.
 
-W. Clark, b Barlow ..... 16 D. B. Turner, b Chittenden ..... 17 J. Ewing, b Barlow ..... 0 L. Morley, c Barlow, b Chittenden ..... 17 W. Lismore, b Barlow ..... 7 E. R. Campbell, b Metager ..... 0 A. R. Grainger, ibw, b Chittenden ..... 1 J. Reynolds, run out ..... 10 N. Crean, b Chittenden ..... 9 H. W. Haygreen, not out ..... 1
+W. Clark, b Barlow .. 16 D. B. Turner, b Chittenden .. 17 J. Ewing, b Barlow .. 0 L. Morley, c Barlow, b Chittenden .. 17 W. Lismore, b Barlow .. 7 E. R. Campbell, b Metager .. 0 A. R. Grainger, ibw, b Chittenden .. 1 J. Reynolds, run out .. 10 N. Crean, b Chittenden .. 9 H. W. Haygreen, not out .. 1
 
 ## Total (9 wickets) ... 84
 

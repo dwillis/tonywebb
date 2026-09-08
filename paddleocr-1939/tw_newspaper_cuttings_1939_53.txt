@@ -10,13 +10,13 @@ D Eden took the score to 94, when Greer and Balkwill added 40 runs before Balkwi
 
 ## OLD MERCHANT TAYLORS
 
-A. Roper, b Whitehead ..... 8 K. B. Kettle, c Boxon, b Whitehead ..... 8 L. M. Wenyon, c Christianson, b Whitehead ..... 0 L. W. T. Turner, run out ..... 34 C. D. Eden, b Fleck ..... 41 B. D. Balkwill, c Fleck, b Batson ..... 22 H. L. Greer, c and b Fleck ..... 31 W. F. Phillips, b Whitehead ..... 15 A. F. G. Hayzelden, c and b Whitehead ..... 4 L. Bywater, b Whitehead ..... 0 P. Wood, not out ..... 2 Extras ..... 6
+A. Roper, b Whitehead .. 8 K. B. Kettle, c Boxon, b Whitehead .. 8 L. M. Wenyon, c Christianson, b Whitehead .. 0 L. W. T. Turner, run out .. 34 C. D. Eden, b Fleck .. 41 B. D. Balkwill, c Fleck, b Batson .. 22 H. L. Greer, c and b Fleck .. 31 W. F. Phillips, b Whitehead .. 15 A. F. G. Hayzelden, c and b Whitehead .. 4 L. Bywater, b Whitehead .. 0 P. Wood, not out .. 2 Extras .. 6
 
 ## Total...169
 
 ## HORNSEY
 
-F. E. Whitehead, c Phillips, b Wood... 12 R. E. Batson, c Turner, b Hayzelden 11 A. J. Sianks, c Phillips, b Hayzelden 2 L. T. Weaver, c Turner, b Greer..... 4 A. M. Palmer, c Roper, b Hayzelden 22 G. L. Weaver, c Wenyon, b Roper..... 26 R. Christianson, not out ..... 4 N. W. Boxon, c Wenyon, b Roper..... 0 W. Fleck, st Phillips, b Roper..... 0 Extras..... 15
+F. E. Whitehead, c Phillips, b Wood... 12 R. E. Batson, c Turner, b Hayzelden 11 A. J. Sianks, c Phillips, b Hayzelden 2 L. T. Weaver, c Turner, b Greer .. 4 A. M. Palmer, c Roper, b Hayzelden 22 G. L. Weaver, c Wenyon, b Roper .. 26 R. Christianson, not out .. 4 N. W. Boxon, c Wenyon, b Roper .. 0 W. Fleck, st Phillips, b Roper .. 0 Extras .. 15
 
 ## Total (8 wkts.)
 
@@ -30,13 +30,13 @@ Having won the toss and elected to bat first, Kings Langley made only 133 on a p
 
 ## KINGS LANGLEY
 
-W. J. Townley, lbw. b Schofield ..... 26 D. G. Redding, b Burchall ..... 17 C. R. Bennett, c Costing b Schofield ..... 20 L. U. Foster, c T. Jarding, b Schofield ..... 8 A. F. Cowley, c Hammond, b Schofield ..... 7 A. H. Kingham, lbw. b Brown ..... 4 A. F. Waller, c Burchell, b Hammond ..... 11 F. Moseley, c Palmer, b Hammond ..... 2 R. G. Mills, c Burchell, b Hammond ..... 26 F. Chandler, not out ..... 7 E. Picton, b Burchell ..... 0 Extras.....5
+W. J. Townley, lbw. b Schofield .. 26 D. G. Redding, b Burchall .. 17 C. R. Bennett, c Costing b Schofield .. 20 L. U. Foster, c T. Jarding, b Schofield .. 8 A. F. Cowley, c Hammond, b Schofield .. 7 A. H. Kingham, lbw. b Brown .. 4 A. F. Waller, c Burchell, b Hammond .. 11 F. Moseley, c Palmer, b Hammond .. 2 R. G. Mills, c Burchell, b Hammond .. 26 F. Chandler, not out .. 7 E. Picton, b Burchell .. 0 Extras .. 5
 
 Total ..133
 
 ## DUNSTABLE
 
-J. Payton, c Chandler, b Mills ..... 55 T. Jardine, b Mills ..... 0 W. Hammond, c Kingham, b Mills ..... 25 C. Howes, b Bennett ..... 6 L. Palmer, lbw. b Redding ..... 7 R. Horne, c Moseley, b Townley ..... 50 A. Burchell, not out ..... 65 H. Schofield, not out ..... 10 Extras ..... 0
+J. Payton, c Chandler, b Mills .. 55 T. Jardine, b Mills .. 0 W. Hammond, c Kingham, b Mills .. 25 C. Howes, b Bennett .. 6 L. Palmer, lbw. b Redding .. 7 R. Horne, c Moseley, b Townley .. 50 A. Burchell, not out .. 65 H. Schofield, not out .. 10 Extras .. 0
 
 ## Tota (6 wkts.)..224
 
@@ -56,7 +56,7 @@ E. J. Lambkin, c Luftman, b Smith 37 J. Battersby, b O'Neil 12 G. Wells, c O'Nei
 
 ## PORTLAND
 
-H. Luftman, b Marsland ..... 12 A. Smith, c Battersby, b Marsland ..... 42 P. O'Neil, b Marsland ..... 6 G. Clark, lbw, b Watson ..... 5 C. Pratt, st Vale, b Watson ..... 6 M. Errington, b Wells ..... 2 W. Shorts, b Wells ..... 0 H. Hamilton, not out ..... 10 C. Darbon, b Palmer ..... 20 S. Rata, not out ..... 0 Extras.....8
+H. Luftman, b Marsland .. 12 A. Smith, c Battersby, b Marsland .. 42 P. O'Neil, b Marsland .. 6 G. Clark, lbw, b Watson .. 5 C. Pratt, st Vale, b Watson .. 6 M. Errington, b Wells .. 2 W. Shorts, b Wells .. 0 H. Hamilton, not out .. 10 C. Darbon, b Palmer .. 20 S. Rata, not out .. 0 Extras .. 8
 
 P. Levy did not bat.
 
@@ -68,7 +68,7 @@ Thanks to a display of consistent batting, in which Simons, Briers, Glenister, a
 
 ## ABBOTS LANGLEY
 
-B. Crownshaw, b Wiggs ..... 1 R. G. Simons, b Fenton ..... 31 A. W. Briers, c Wiggs, b Fenton ..... 31 F. J. Glenister, b Fenton ..... 41 K. R. Imeson, run out ..... 11 P. K. Briers, c Jarry, b Fenton ..... 10 B. T. L. Cooper, c Wiggs, b Jarry ..... 0 F. Carlisle, not out ..... 24 R. F. Crownshaw, b Fenton ..... 1 S. Atkins, not out ..... 7 Extras..... 3
+B. Crownshaw, b Wiggs .. 1 R. G. Simons, b Fenton .. 31 A. W. Briers, c Wiggs, b Fenton .. 31 F. J. Glenister, b Fenton .. 41 K. R. Imeson, run out .. 11 P. K. Briers, c Jarry, b Fenton .. 10 B. T. L. Cooper, c Wiggs, b Jarry .. 0 F. Carlisle, not out .. 24 R. F. Crownshaw, b Fenton .. 1 S. Atkins, not out .. 7 Extras .. 3
 
 ## Total (8 wkts.)*160
 
@@ -76,7 +76,7 @@ B. Crownshaw, b Wiggs ..... 1 R. G. Simons, b Fenton ..... 31 A. W. Briers, c Wi
 
 ## OLD ALBANIANS
 
-K. A. Griffiths, not out ..... 61 R. F. George, c B. Crownshaw, b A. W. Briers ..... 32 M. A. Wiggs, lbw. b A. W. Briers ..... 1 P. Van Horne, lbw. b A. W. Briers ..... 1 G. F. Jarry, not out ..... 12 Extras ..... 7
+K. A. Griffiths, not out .. 61 R. F. George, c B. Crownshaw, b A. W. Briers .. 32 M. A. Wiggs, lbw. b A. W. Briers .. 1 P. Van Horne, lbw. b A. W. Briers .. 1 G. F. Jarry, not out .. 12 Extras .. 7
 
 ## Total (3 wkts.)...114
 
@@ -88,7 +88,7 @@ H. L. Harvey. J. S. Owen. C. Dunham, J. R. Shackley, A. D. Gilbert, and Fenton d
 
 ## CHESHAM
 
-D. Reynolds, c Barnes, b Cooper... 6 H. Pitkin, c Roger Evans, b Priestley 56 F. Webb, b M. Whitteridge... 6 L. Sullings, c Cooper, b Morice... 50 R. Tomkins, c A. Whitteridge, b Morice 4 C. W. Reynolds, c Ashwell, b Cooper 13 C. S. Norman, st Barnes, b Morice... 2 E. Sedgwick, c A. Whitteridge, b Morice 2 G. Keen, run out 41 G. Newton, not out 5 E. Darvell, not out 3 Extras.....4
+D. Reynolds, c Barnes, b Cooper... 6 H. Pitkin, c Roger Evans, b Priestley 56 F. Webb, b M. Whitteridge... 6 L. Sullings, c Cooper, b Morice... 50 R. Tomkins, c A. Whitteridge, b Morice 4 C. W. Reynolds, c Ashwell, b Cooper 13 C. S. Norman, st Barnes, b Morice... 2 E. Sedgwick, c A. Whitteridge, b Morice 2 G. Keen, run out 41 G. Newton, not out 5 E. Darvell, not out 3 Extras .. 4
 
 ## Total (9 wkts.) *192
 
@@ -96,7 +96,7 @@ D. Reynolds, c Barnes, b Cooper... 6 H. Pitkin, c Roger Evans, b Priestley 56 F.
 
 ## CHORLEYWOOD
 
-D. Priestley, b. Darvell ..... 20 Roger Evans, c. Reynolds, b. Darvell ..... 8 M. Whitteridge, c. Keen, b. Sedgwick ..... 0 J. Whitteridge, b. Sedgwick ..... 0 J. Waghorn, b. Darvell ..... 1 J. Ashwell, b. Sedgwick ..... 7 J. Morice, b.b. Sedgwick ..... 12 J. Cooper, b. Darvell ..... 9 J. Barnes, run out ..... 6 J. Harris, b. Darvell ..... 4 J. Marshall, not out ..... 4 Extras ..... 2
+D. Priestley, b. Darvell .. 20 Roger Evans, c. Reynolds, b. Darvell .. 8 M. Whitteridge, c. Keen, b. Sedgwick .. 0 J. Whitteridge, b. Sedgwick .. 0 J. Waghorn, b. Darvell .. 1 J. Ashwell, b. Sedgwick .. 7 J. Morice, b.b. Sedgwick .. 12 J. Cooper, b. Darvell .. 9 J. Barnes, run out .. 6 J. Harris, b. Darvell .. 4 J. Marshall, not out .. 4 Extras .. 2
 
 Total... 73
 
@@ -112,7 +112,7 @@ When the Old Sandronians batted the found runs harder to get, and only Hocking w
 
 ## RICKMANSWORTH
 
-F. Openshaw. lbw. b Short ..... 9 P. Lowry. c Dodd. b Hodgson ..... 1 V. Barnes. c Dodd. b Hockey ..... 3 F. H. Hill. b Crofts ..... 3 V. Wright. b Hockey ..... 0 R. Edmunds. lbw. b Hockey ..... 0 R. Crawshay. lbw. b Hockey ..... 8 E. Jenkins. not out ..... 10 C. Chicken. c Williams. b Dodd ..... 2 S. Hinton. b Hockey ..... 0 J. Foster. c Lane. b Hockey ..... 12 Extras.....
+F. Openshaw. lbw. b Short .. 9 P. Lowry. c Dodd. b Hodgson .. 1 V. Barnes. c Dodd. b Hockey .. 3 F. H. Hill. b Crofts .. 3 V. Wright. b Hockey .. 0 R. Edmunds. lbw. b Hockey .. 0 R. Crawshay. lbw. b Hockey .. 8 E. Jenkins. not out .. 10 C. Chicken. c Williams. b Dodd .. 2 S. Hinton. b Hockey .. 0 J. Foster. c Lane. b Hockey .. 12 Extras .. 
 
 Total... $90$
 
@@ -120,7 +120,7 @@ Second innings: (6 wks., dec.), 105 (0yshaw (40 not out).
 
 ## OLD SANDRONIANS
 
-A. Dodd, b Openshaw ..... 0 E. Brown, c Hill, b Foster ..... 4 P. Lane, b Hinton ..... 30 G. Hockey, b Hinton ..... 0 F. J. Williams, b Barnes ..... 1 D. Short, b Hinton ..... 3 A. Squire, b Hinton ..... 6 W. Douglas, c Openshaw, b Barnes ..... 0 F. Burnside, c Openshaw, b Barnes ..... 0 F. B. Crofts, c Openshaw, b Hinton ..... 1 G. Hodgson, not out ..... 5 Extras.....
+A. Dodd, b Openshaw .. 0 E. Brown, c Hill, b Foster .. 4 P. Lane, b Hinton .. 30 G. Hockey, b Hinton .. 0 F. J. Williams, b Barnes .. 1 D. Short, b Hinton .. 3 A. Squire, b Hinton .. 6 W. Douglas, c Openshaw, b Barnes .. 0 F. Burnside, c Openshaw, b Barnes .. 0 F. B. Crofts, c Openshaw, b Hinton .. 1 G. Hodgson, not out .. 5 Extras .. 
 
 Total. 56
 

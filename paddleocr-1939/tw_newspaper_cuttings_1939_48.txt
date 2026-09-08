@@ -14,7 +14,7 @@ The Rev. E. T. Killick, the England, Middlesex and Cambridge University player, 
 
 <table><tr><td>A. S. Hacker, b Mills</td><td>28</td></tr><tr><td>G. F. Beaumont, b Mills</td><td>27</td></tr><tr><td>S. J. Hammond, st Fenton, b Grey</td><td>1</td></tr><tr><td>N. F. K. Porter, c Richie, b Grey</td><td>9</td></tr><tr><td>W. L. Clark, not out</td><td>6</td></tr><tr><td>S. H. Rabone, c Pedder, b Smith</td><td>13</td></tr><tr><td>H. S. Rabone, not out</td><td>1</td></tr><tr><td>Extras</td><td>7</td></tr></table>
 
-<table><tr><td>Total (5 wkts.)</td><td>......</td><td>92</td></tr><tr><td>W. Lismore, D. H. A. Bell, F. Mushull and G. Weatherhead did not bat</td><td>-</td><td>-</td></tr></table>
+<table><tr><td>Total (5 wkts.)</td><td> .. </td><td>92</td></tr><tr><td>W. Lismore, D. H. A. Bell, F. Mushull and G. Weatherhead did not bat</td><td>-</td><td>-</td></tr></table>
 
 Bowling: Smith 1–31, Mills 2–10, Grey 2–23.
 
@@ -50,7 +50,7 @@ Bowling: King 7-33, Oliver 0-10 Marsh 3-26.
 
 ### Harts County Club.
 
-<table><tr><td>J, A, R, Oliver, c Crocker, b\nLismore ......56</td></tr><tr><td>W, B, Brian Smith, b Lismore 6</td></tr><tr><td>J, K, Tee, c and b Ewing ......2</td></tr><tr><td>D, H, Hopkinson, b Hacker ... 5</td></tr><tr><td>L, O, King, c Haygreen, b\nHacker ......67</td></tr><tr><td>A, B, Hopkinson, b Lismore ......56</td></tr><tr><td>A, W, Cox, c Henry, b Hacker 33</td></tr><tr><td>S, H, Newman, b Hacker ......0</td></tr><tr><td>S, P, Mole, c Ewing, b Rastall 1</td></tr><tr><td>W, H, Marsh, b Hacker ......0</td></tr><tr><td>H, Pearce, not out ......28</td></tr><tr><td>Extras ......6</td></tr></table>
+<table><tr><td>J, A, R, Oliver, c Crocker, b\nLismore .. 56</td></tr><tr><td>W, B, Brian Smith, b Lismore 6</td></tr><tr><td>J, K, Tee, c and b Ewing .. 2</td></tr><tr><td>D, H, Hopkinson, b Hacker ... 5</td></tr><tr><td>L, O, King, c Haygreen, b\nHacker .. 67</td></tr><tr><td>A, B, Hopkinson, b Lismore .. 56</td></tr><tr><td>A, W, Cox, c Henry, b Hacker 33</td></tr><tr><td>S, H, Newman, b Hacker .. 0</td></tr><tr><td>S, P, Mole, c Ewing, b Rastall 1</td></tr><tr><td>W, H, Marsh, b Hacker .. 0</td></tr><tr><td>H, Pearce, not out .. 28</td></tr><tr><td>Extras .. 6</td></tr></table>
 
 <table><tr><td>Bowling:</td><td>Ewing</td><td>1–47.</td><td>Lismore</td></tr><tr><td>3–94.</td><td>Keeling</td><td>0–22.</td><td>Barnes</td></tr><tr><td>0–22.</td><td>Hacker</td><td>5–42.</td><td>Rastall</td></tr><tr><td>1–97.</td><td></td><td></td><td></td></tr></table>
 
@@ -68,7 +68,7 @@ The County Club's match at Halleybury ended in a draw. The College batted first 
 
 <table><tr><td>F. B. Longton, lbw, b Hardy...</td><td>4</td></tr><tr><td>R. Brazier, c Burridge, b Ross</td><td>23</td></tr><tr><td>D. N. Macdonald, c Sheldon, b Fairbairn</td><td>48</td></tr><tr><td>J. A. R. Oliver, not out</td><td>61</td></tr><tr><td>E. P. Keysell, c Burridge, b Purktss</td><td>8</td></tr><tr><td>A. H. Hopkinson, not out</td><td>14</td></tr><tr><td>Extra</td><td>14</td></tr></table>
 
-## Total (4 wkts.) ..... 173
+## Total (4 wkts.) .. 173
 
 Bowling: Hardy 1-37. Purkis 1-35. Ross 1-31. J. H. Fairbairn 1-18.
 
@@ -78,13 +78,13 @@ St. Albans' second team lost their return match with Dickinson's, at Apsley, on 
 
 ### S1. Albana 10.
 
-<table><tr><td>L.</td><td>H. Crocker, c Picton, b</td></tr><tr><td></td><td>McCarthy ..... 16</td></tr><tr><td>D.</td><td>B. Turner, run out ..... 14</td></tr><tr><td>A.</td><td>J. Barnes, c Picton, b</td></tr><tr><td></td><td>McCarthy ..... 0</td></tr><tr><td>E.</td><td>R. Campbell, c Picton, b</td></tr><tr><td></td><td>McCarthy ..... 6</td></tr><tr><td>I.</td><td>Ryder, b Sanson ..... 4</td></tr><tr><td>O.</td><td>D. Smith, lbw, b Picton ... 6</td></tr><tr><td>H.</td><td>F. Hoperoff, b McCarthy ... 0</td></tr><tr><td>J.</td><td>W. Hirons, b Hucklesby ... 9</td></tr><tr><td>T.</td><td>M. Keeling, not out ..... 0</td></tr><tr><td>J.</td><td>Ewing, b Huckleby ..... 0</td></tr><tr><td>K.</td><td>L. Walsh, lbw, b Huckleby 0</td></tr><tr><td></td><td>Extras ..... 10</td></tr></table>
+<table><tr><td>L.</td><td>H. Crocker, c Picton, b</td></tr><tr><td></td><td>McCarthy .. 16</td></tr><tr><td>D.</td><td>B. Turner, run out .. 14</td></tr><tr><td>A.</td><td>J. Barnes, c Picton, b</td></tr><tr><td></td><td>McCarthy .. 0</td></tr><tr><td>E.</td><td>R. Campbell, c Picton, b</td></tr><tr><td></td><td>McCarthy .. 6</td></tr><tr><td>I.</td><td>Ryder, b Sanson .. 4</td></tr><tr><td>O.</td><td>D. Smith, lbw, b Picton ... 6</td></tr><tr><td>H.</td><td>F. Hoperoff, b McCarthy ... 0</td></tr><tr><td>J.</td><td>W. Hirons, b Hucklesby ... 9</td></tr><tr><td>T.</td><td>M. Keeling, not out .. 0</td></tr><tr><td>J.</td><td>Ewing, b Huckleby .. 0</td></tr><tr><td>K.</td><td>L. Walsh, lbw, b Huckleby 0</td></tr><tr><td></td><td>Extras .. 10</td></tr></table>
 
 <table><tr><td>Total</td><td>65</td></tr></table>
 
 ## Dickkinson's (Apsley).
 
-<table><tr><td>S. Overhead, lbw. b Ewing .....</td><td>2</td></tr><tr><td>C. E. Moore, st Walsh, b Barnes</td><td>9</td></tr><tr><td>P. Kemp, c Hopcroft, b Campbell</td><td>3</td></tr><tr><td>L. Picton, c Hopcroft, b Ewing</td><td>6</td></tr><tr><td>D. Clarke, not out</td><td>28</td></tr><tr><td>T. Parr, lbw, b Barnes</td><td>0</td></tr><tr><td>B. McCarthy, c Walsh, b Ewing</td><td>5</td></tr><tr><td>R. Huckleby, c Ihrons, b Ewing</td><td>1</td></tr><tr><td>D. Rodwell, lbw, b Ewing</td><td>0</td></tr><tr><td>T. Sansom, b Ewing</td><td>5</td></tr><tr><td>T. Doult, st Walsh, b Barnes</td><td>5</td></tr><tr><td>Extras</td><td>7</td></tr></table>
+<table><tr><td>S. Overhead, lbw. b Ewing .. </td><td>2</td></tr><tr><td>C. E. Moore, st Walsh, b Barnes</td><td>9</td></tr><tr><td>P. Kemp, c Hopcroft, b Campbell</td><td>3</td></tr><tr><td>L. Picton, c Hopcroft, b Ewing</td><td>6</td></tr><tr><td>D. Clarke, not out</td><td>28</td></tr><tr><td>T. Parr, lbw, b Barnes</td><td>0</td></tr><tr><td>B. McCarthy, c Walsh, b Ewing</td><td>5</td></tr><tr><td>R. Huckleby, c Ihrons, b Ewing</td><td>1</td></tr><tr><td>D. Rodwell, lbw, b Ewing</td><td>0</td></tr><tr><td>T. Sansom, b Ewing</td><td>5</td></tr><tr><td>T. Doult, st Walsh, b Barnes</td><td>5</td></tr><tr><td>Extras</td><td>7</td></tr></table>
 
 Bowling: Ewing 6-22, Campbell 1-12, Barnes 3-30.
 
@@ -106,7 +106,7 @@ Bowling: Jones 4—38. Morley 1—25. Thomas 1—17.
 
 <table><tr><td>Lambirth, c Jackson, b Mayles</td><td>3</td></tr><tr><td>Henry, c Jackson, b Mayles</td><td>0</td></tr><tr><td>Sheridan, b Nunn</td><td>2</td></tr><tr><td>Thomas, b Mayles</td><td>0</td></tr><tr><td>Morley, c Mayles, b Reynolds</td><td>10</td></tr><tr><td>Cotton, c and b Mayles</td><td>28</td></tr><tr><td>Read, run out</td><td>8</td></tr><tr><td>Jones, b Reynolds</td><td>1</td></tr><tr><td>Gough, not out</td><td>6</td></tr><tr><td>Green, not out</td><td>3</td></tr><tr><td>Extras</td><td>14</td></tr></table>
 
-## Total (8 wkts.) ..... 75
+## Total (8 wkts.) .. 75
 
 Bowling: Gunn 1–23, Mayles 4–13, Reynolds 2–10.
 

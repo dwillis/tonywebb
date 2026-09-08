@@ -13,7 +13,7 @@ Bowling: J. White 4 for 34, F. Rolfe 3 for 52, D. MacCallen 0 for 12, T. Lawson 
 ## Broxbourne.
 
 C. A. Newdick, c G. Powell-
-Davis, b Field ..... 38 R. Henley, b Watson ..... 3 K. Digby, c Walker, b Game ..... 18 D. MacCallen, b Field ..... 14 W. Bousfield, st G. Powell-Davis, b Game ..... 1 J. White, c Allison, b Watson ..... 14 F. Reife, c Cox, b Watson ..... 30 F. Holloway, c G. Powell-Davis, b Watson ..... 0 F. Lawson, bow, b Watson ..... 2 P. Harrison, b Field ..... 0 W. Morri, not out ..... 3
+Davis, b Field .. 38 R. Henley, b Watson .. 3 K. Digby, c Walker, b Game .. 18 D. MacCallen, b Field .. 14 W. Bousfield, st G. Powell-Davis, b Game .. 1 J. White, c Allison, b Watson .. 14 F. Reife, c Cox, b Watson .. 30 F. Holloway, c G. Powell-Davis, b Watson .. 0 F. Lawson, bow, b Watson .. 2 P. Harrison, b Field .. 0 W. Morri, not out .. 3
 
 Bowling: L. Watson 5 for 32, R. Game 2 for 51, G. Field 3 for 28, J. Cox 0 for 12.
 
@@ -117,7 +117,7 @@ Played at Luton Hoo on Saturday, the visitors winning by 33 runs.
 
 ### Offley
 
-F. Harper, b Brammer ..... 24 R. J. Monk, b F. Oliver ..... 19 J. Vaughan, b Brammer ..... 0 E. Harper, c and b Brammer ..... 5 H. E. Woodfield, not out ..... 28 L. Day, c Field, b Brammer ..... 1 H. Day, b F. Oliver ..... 6 L. French, b F. Oliver ..... 2 Reg Monk, b Brammer ..... 0 D. Harper, b Brammer ..... 1 L. Bird, b Brammer ..... 1 Extras ..... 8
+F. Harper, b Brammer .. 24 R. J. Monk, b F. Oliver .. 19 J. Vaughan, b Brammer .. 0 E. Harper, c and b Brammer .. 5 H. E. Woodfield, not out .. 28 L. Day, c Field, b Brammer .. 1 H. Day, b F. Oliver .. 6 L. French, b F. Oliver .. 2 Reg Monk, b Brammer .. 0 D. Harper, b Brammer .. 1 L. Bird, b Brammer .. 1 Extras .. 8
 
 3 Bowling: Brammer 7 for 39, F. Oliver 95 for 30
 
@@ -129,6 +129,6 @@ Played at Ashwell, on Saturday, the home side winning by 59 runs.
 
 ### Ashwell.
 
-W. Hindon, b White ..... 11 H. Francis, c Hardy, b Sugden ..... 10 D. Williamson, c and b White ..... 20 L. V. Pack, b Lee ..... 9 W. Anderson, b White ..... 6 J. Davies, c Sale, b White ..... 9 B. Simmons, run out ..... 4 E. Capon, b Lee ..... 1 Jas. Davies, b Lee ..... 4 R. Fordham, not out ..... 8 C. Bennett, b Webb ..... 5 Extras ..... 11
+W. Hindon, b White .. 11 H. Francis, c Hardy, b Sugden .. 10 D. Williamson, c and b White .. 20 L. V. Pack, b Lee .. 9 W. Anderson, b White .. 6 J. Davies, c Sale, b White .. 9 B. Simmons, run out .. 4 E. Capon, b Lee .. 1 Jas. Davies, b Lee .. 4 R. Fordham, not out .. 8 C. Bennett, b Webb .. 5 Extras .. 11
 
 Bowling: J. White 4 for 40, G. Sugden 1 for 17, D. Humphries 0 for 16, J. Lee 1 for 14, J. Webb 1 for 0.

@@ -28,14 +28,13 @@ $ ^{*} $ Denotes net out.
 
 ## EOWING
 
-R. BRANDON (Hemel Hempstead) v. Leighton Buzzard—7 for 28. H. FORD (St. John's) v. Leavesden-
-read Bapists—6 for 5. F. ENGLAND (Bricket Wood and Manden) v. Garston—5 for 5.
+R. BRANDON (Hemel Hempstead) v. Leighton Buzzard—7 for 28. H. FORD (St. John's) v. Leavesdenread Bapists—6 for 5. F. ENGLAND (Bricket Wood and Manden) v. Garston—5 for 5.
 
 # “Observer” Claims Form
 
 ## SEND IN YOUR CLAIM NOW
 
-Name .....
+Name .. 
 
 Signature of Captain or Committee
 
@@ -45,7 +44,7 @@ others, who will out from the word "go, paid the penalty of exuberance. The mode
 
 ## LEAVESDEN HOSPITAL
 
-E. T. Lambkm, b B. Chapman ..... 46 R. W. Barber, b K. H. Chapman ..... 0 G. Wells, c B. Chapman, b Barlow ..... 10 R. Burke, c B. Chapman, b Dearley ..... 32 R. H. Stephenson, b Rafter ..... 16 J. Hook, b B. Chapman ..... 1 T. Watson, run out ..... 1 R. Vale, lbw, b Rafter ..... 19 W. T. Palmer, not out ..... 45 E. Marsiand, not out ..... 5 Extras.....23
+E. T. Lambkm, b B. Chapman .. 46 R. W. Barber, b K. H. Chapman .. 0 G. Wells, c B. Chapman, b Barlow .. 10 R. Burke, c B. Chapman, b Dearley .. 32 R. H. Stephenson, b Rafter .. 16 J. Hook, b B. Chapman .. 1 T. Watson, run out .. 1 R. Vale, lbw, b Rafter .. 19 W. T. Palmer, not out .. 45 E. Marsiand, not out .. 5 Extras .. 23
 
 Total (8 wkts.) ...203
 
@@ -53,7 +52,7 @@ Total (8 wkts.) ...203
 
 ## STANMORE
 
-E. W. Ham, lbw., b Marsland ..... 3 R. W. Barlow, c Lambkin, b Marsland ..... 1 P. Richards, b Ward ..... 54 I. Southern, c Hook, b Marsland ..... 2 J. B. D. Chapman, b Marsland ..... 20 M. J. Daly, b Watson ..... 26 F. Carter, not out ..... 31 K. H. Chapman, b Lambkin ..... 12 R. V. Dearsley, not out ..... 1 Extras ..... 12
+E. W. Ham, lbw., b Marsland .. 3 R. W. Barlow, c Lambkin, b Marsland .. 1 P. Richards, b Ward .. 54 I. Southern, c Hook, b Marsland .. 2 J. B. D. Chapman, b Marsland .. 20 M. J. Daly, b Watson .. 26 F. Carter, not out .. 31 K. H. Chapman, b Lambkin .. 12 R. V. Dearsley, not out .. 1 Extras .. 12
 
 Total (7 wkts.)...162
 
@@ -61,13 +60,13 @@ J. Rafter and C. H. Gadney did not bat.
 
 ## CAUTION DID NOT PAY STANMORE
 
-Stannmore 93.....Wembley 183
+Stannmore 93 .. Wembley 183
 
 This care on Sandy was spoilt by lack of enterprise by the butsmen. One expects an easy wode and moderate bowling to yield more than 270 odd runs in five hours. Score:
 
 ## WEMBLEY
 
-E. T. Moloy, b. B. Chapman ..... 10 S. R. Nelson, b. Ratter ..... 28 G. R. Taylor, c. Coates, b. K. H. Chapman ..... 55 P. Holley, b.w. b. Ratter ..... 0 H. Dall, not on ..... 61 K. Reiner, c. Rafter, b. K. H. Chapman ..... 4 T. Alton, b. B. Chapman ..... 0 S. Peirce, c. Pettar, b. K. H. Chapman ..... 28 A. E. Fisher, b. B. Chapman ..... 5 R. Drickall, not on ..... 15 Lstras ..... 5
+E. T. Moloy, b. B. Chapman .. 10 S. R. Nelson, b. Ratter .. 28 G. R. Taylor, c. Coates, b. K. H. Chapman .. 55 P. Holley, b.w. b. Ratter .. 0 H. Dall, not on .. 61 K. Reiner, c. Rafter, b. K. H. Chapman .. 4 T. Alton, b. B. Chapman .. 0 S. Peirce, c. Pettar, b. K. H. Chapman .. 28 A. E. Fisher, b. B. Chapman .. 5 R. Drickall, not on .. 15 Lstras .. 5
 
 Total. 185
 
@@ -75,7 +74,7 @@ Total. 185
 
 ## STANMORE
 
-A. M. Pellatt, b R. Dalknall ..... 5 W. Page, b Baker ..... 7 I. S. Sultiern, ibw, b Tyler ..... 6 F. Carter, st H. Dullkell, b Baker ..... 8 J. B. Chapman, b Molony ..... 28 J. S. Compton, b Mo ony ..... 15 K. H. Chapman, st H. Dullgall, b Molony ..... 0 J. R. Ritter, not out ..... 5 P. B. Breyer, e Alison, b Molony ..... 0 R. V. Dearey, b Tior ..... 0 R. Cox, yes, not out ..... 0 Extras ..... 21
+A. M. Pellatt, b R. Dalknall .. 5 W. Page, b Baker .. 7 I. S. Sultiern, ibw, b Tyler .. 6 F. Carter, st H. Dullkell, b Baker .. 8 J. B. Chapman, b Molony .. 28 J. S. Compton, b Mo ony .. 15 K. H. Chapman, st H. Dullgall, b Molony .. 0 J. R. Ritter, not out .. 5 P. B. Breyer, e Alison, b Molony .. 0 R. V. Dearey, b Tior .. 0 R. Cox, yes, not out .. 0 Extras .. 21
 
 Total: 95
 
@@ -95,7 +94,7 @@ Replying. West Herts were given a good send off by Lane and Dedman, who put on 4
 
 ## SOUTHERN RAILWAY
 
-W. Whapshott, b Burgess ..... 22 R. Dixon, b Stimpson ..... 20 J. West, c Burgess, b Stimpson ..... 59 L. Long, c Shaw, b Goodall ..... 2 J. Woodbridge, c Stimpson, b Burgess ..... 52 P. Wright, b Kendrick ..... 0 L. Pellow, b Kendrick ..... 0 A. Crowe, b Kendrick ..... 15 E. Price, c Burgess, b Stimpson ..... 1 L. Lee, not out ..... 4 N. Martin, not out ..... 5 Extras ..... 3
+W. Whapshott, b Burgess .. 22 R. Dixon, b Stimpson .. 20 J. West, c Burgess, b Stimpson .. 59 L. Long, c Shaw, b Goodall .. 2 J. Woodbridge, c Stimpson, b Burgess .. 52 P. Wright, b Kendrick .. 0 L. Pellow, b Kendrick .. 0 A. Crowe, b Kendrick .. 15 E. Price, c Burgess, b Stimpson .. 1 L. Lee, not out .. 4 N. Martin, not out .. 5 Extras .. 3
 
 Total (9 wkts.) ... *150
 
@@ -103,7 +102,7 @@ Total (9 wkts.) ... *150
 
 ## WEST HERTS
 
-N. E. Lane, c Price, b Pellow ..... 56 A. W. Dedman c Crowe, b Price ..... 20 H. J. D. Burgess, run out ..... 6 A. L. Goodall, b Pellow ..... 0 D. C. Kendrick, st Whapshott, b Martin ..... 16 R. H. Stimpson, c Crowe, b Pellow ..... 2 J. E. Shaw, b Martin ..... 10 Extras ..... 1
+N. E. Lane, c Price, b Pellow .. 56 A. W. Dedman c Crowe, b Price .. 20 H. J. D. Burgess, run out .. 6 A. L. Goodall, b Pellow .. 0 D. C. Kendrick, st Whapshott, b Martin .. 16 R. H. Stimpson, c Crowe, b Pellow .. 2 J. E. Shaw, b Martin .. 10 Extras .. 1
 
 Total (7 wkts.)... 91
 

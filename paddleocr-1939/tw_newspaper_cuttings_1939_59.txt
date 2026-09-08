@@ -14,7 +14,7 @@ J. O'Sullivan and W. H. Marsh dkd net bat.
 
 <table><tr><td colspan="2">2-16.</td></tr><tr><td colspan="2">Old Berkhamstedians.</td></tr><tr><td>I. Wilson, b O&#x27;Sullivan</td><td>33</td></tr><tr><td>A. M Olsson, b Evans</td><td>57</td></tr><tr><td>J. E A. Betts, c Hartley, b O&#x27;Sullivan</td><td>2</td></tr><tr><td>R. c. Peterbridge, lbw, b Douglas</td><td>2</td></tr><tr><td>W. I V. Caldwell, c Janes, b Douglas</td><td>13</td></tr><tr><td>P. H. Dix, c Evans, b Douglas</td><td>11</td></tr><tr><td>E. T Thurlow, b Douglas</td><td>3</td></tr><tr><td>R. S Stanier, run out</td><td>23</td></tr><tr><td>G. H. Campbell, b Douglas</td><td>0</td></tr><tr><td>C. J. S. Fifton, not out</td><td>5</td></tr><tr><td>I. W. Houghton, not out</td><td>3</td></tr><tr><td colspan="2">Extras</td></tr></table>
 
-## Total (9 wkta.) ..... 161
+## Total (9 wkta.) .. 161
 
 Rowlin: O'Sullivan 2–39, Evans 1–21, Douglas 5–40;
 
@@ -78,7 +78,7 @@ The Old Albanians suffered a sensational one-run defeat on Saturday, when they o
 
 ## Sherley Hospital.
 
-W. Nicholls, run out ..... 13 I. Whiffen, b Fielding ..... 1 A. Mitchell, run out ..... 1 A. Clarke, run out ..... 42 A. Greenhaugh, b Fenton ..... 4 Gledhill, b Fenton ..... 8 R. C. Brown, b Fielding ..... 7 Wooldridge, b Fielding ..... 7 L. Williams, c Griffiths, b Wiggins ..... 12 Dr. Kite, b Fielding ..... 1 A. Woodcock, not out ..... 0 Extras ..... 2
+W. Nicholls, run out .. 13 I. Whiffen, b Fielding .. 1 A. Mitchell, run out .. 1 A. Clarke, run out .. 42 A. Greenhaugh, b Fenton .. 4 Gledhill, b Fenton .. 8 R. C. Brown, b Fielding .. 7 Wooldridge, b Fielding .. 7 L. Williams, c Griffiths, b Wiggins .. 12 Dr. Kite, b Fielding .. 1 A. Woodcock, not out .. 0 Extras .. 2
 
 ## Old Albanians.
 
@@ -144,7 +144,7 @@ A. Farley, W. Lee and E. Atkins
 
 Bowling: Biggs 3-21, Aston 3-56, Hall 1-19, Tatty 3-19.
 
-W. Cope, Ibw, b Walton ..... 6 A. Wiggs, b Walton ..... 1 P. Aston, Ibw, b Cain ..... 1 G. Goodchild, c Wingfield, b Cain ..... 19 L. Hall, c Wingfield, b Walton ..... 4 A. Diss, c Dunkley, b Cain ..... 6 J. Slater, b Walton ..... 0 P. Biggs, c Cain, b Walton ..... 0 P. Fletcher, c Oxley, b Walton ..... 10 P. Faulkner, b Walton ..... 6 C. Tully, not out ..... 0 Extras ..... 8
+W. Cope, Ibw, b Walton .. 6 A. Wiggs, b Walton .. 1 P. Aston, Ibw, b Cain .. 1 G. Goodchild, c Wingfield, b Cain .. 19 L. Hall, c Wingfield, b Walton .. 4 A. Diss, c Dunkley, b Cain .. 6 J. Slater, b Walton .. 0 P. Biggs, c Cain, b Walton .. 0 P. Fletcher, c Oxley, b Walton .. 10 P. Faulkner, b Walton .. 6 C. Tully, not out .. 0 Extras .. 8
 
 Bowling: Gingell 2-16, Dian 1-10. Walker 1-5. Goldsmith 2-5.
 

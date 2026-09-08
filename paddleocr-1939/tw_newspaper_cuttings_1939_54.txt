@@ -28,7 +28,7 @@ Total: 159
 
 ## BERKHAMSTED
 
-L. Stilung, c Hill, b Barnes.....22 J. Dixon, run out.....0 F. Waller, c Woodlams, b Bradley.....0 C. Smith, c Bradley, b Barnes.....14 Rev. F. G. Woods, c Woollams, b Barnes.....0 H. E. Todd, lhw, b Barnes.....1 J. Dwight, c Hill, b Barnes.....8 R. Stanbridge, b Shepherd.....0 K. Spelis, not out.....5 A. N. Breton, c Bradley, b Barnes.....4 R. Coke-Harvey, b Shepherd.....1 Extras.....4
+L. Stilung, c Hill, b Barnes .. 22 J. Dixon, run out .. 0 F. Waller, c Woodlams, b Bradley .. 0 C. Smith, c Bradley, b Barnes .. 14 Rev. F. G. Woods, c Woollams, b Barnes .. 0 H. E. Todd, lhw, b Barnes .. 1 J. Dwight, c Hill, b Barnes .. 8 R. Stanbridge, b Shepherd .. 0 K. Spelis, not out .. 5 A. N. Breton, c Bradley, b Barnes .. 4 R. Coke-Harvey, b Shepherd .. 1 Extras .. 4
 
 Total... (n)
 
@@ -38,31 +38,31 @@ Haileybury College Herts County Club (6 wkts., dec.) 194 (4 wkts.) 172 On Monday
 
 ## HAILEYBURY COLLEGE
 
-J. B. Chanter, low. b Oliver ..... 0 I. N. Souter, c Davies. b Oliver ..... 1 W. J. H. Shepherd. c Brazier. b Marsh ..... 59 A. Fairbairn. c Macdonald. b Loneton ..... 84 A. B. Sheldon. not out ..... 55 J. D. Burridge. c Marsh. b Cox ..... 5 L. K. Purkiss. run out ..... 2 D. A. Crealin. not out ..... 2 Extras ..... 7
+J. B. Chanter, low. b Oliver .. 0 I. N. Souter, c Davies. b Oliver .. 1 W. J. H. Shepherd. c Brazier. b Marsh .. 59 A. Fairbairn. c Macdonald. b Loneton .. 84 A. B. Sheldon. not out .. 55 J. D. Burridge. c Marsh. b Cox .. 5 L. K. Purkiss. run out .. 2 D. A. Crealin. not out .. 2 Extras .. 7
 
 ## Total (6 wkts.) *194 *Innings declared closed.
 
 ## HERTS COUNTY CLUB
 
-F. B. Longton, lbw. b Hardy ..... 4 R. Brazier, c Burridge b Ross ..... 25 D. N. Macdonald, c Sheldon, b J. H. Fairbairn ..... 48 J. A. R. Oliver, not out ..... 61 E. P. Keysoll, c Burridge, b Purkiss ..... 8 A. H. Hopkinson, not out ..... 14 Extras ..... 14
+F. B. Longton, lbw. b Hardy .. 4 R. Brazier, c Burridge b Ross .. 25 D. N. Macdonald, c Sheldon, b J. H. Fairbairn .. 48 J. A. R. Oliver, not out .. 61 E. P. Keysoll, c Burridge, b Purkiss .. 8 A. H. Hopkinson, not out .. 14 Extras .. 14
 
 Total (4 wkts.)...172
 
 ## K. H. CHAPMAN MADE USE OF STICKY WICKET
 
-## Stanmore (7 wkts.) 97.....Radlett 48
+## Stanmore (7 wkts.) 97 .. Radlett 48
 
 Radlett were given first use of a tricky wicket and K. H. Chapman had the new ball. He took a wicket with his first ball, and in his first five overs took five wickets without conceding a run. In all he had seven for eight. Set to score 46 runs, Stanmore were soon in difficulties, and lost five wickets before they won the match. T. Down, of Radlett, too, found the conditions favourable to his arts and took six wickets for 23 runs Score:
 
 ## RADLETT
 
-<table><tr><td>H. D. Roberts, b K. H. Chapman......</td><td>0</td></tr><tr><td>L. W. Inkpen, b K. H. Chapman......</td><td>1</td></tr><tr><td>T. Down, c Kitts, b K. H. Chapman......</td><td>0</td></tr><tr><td>S. Watson, b K. H. Chapman......</td><td>5</td></tr><tr><td>J. Anderson, b K. H. Chapman......</td><td>4</td></tr><tr><td>J. V. Upsdale, b K. H. Chapman......</td><td>8</td></tr><tr><td>T. Hunt, b K. H. Chapman......</td><td>7</td></tr><tr><td>A. H. Barnes, c Chapman, b Griffiths</td><td>4</td></tr><tr><td>A. K. Bradbeer, run out......</td><td>7</td></tr><tr><td>C. Burton, b Griffiths......</td><td>1</td></tr><tr><td>S. Humphreys, not out......</td><td>1</td></tr><tr><td>Extras..............</td><td>8</td></tr></table>
+<table><tr><td>H. D. Roberts, b K. H. Chapman .. </td><td>0</td></tr><tr><td>L. W. Inkpen, b K. H. Chapman .. </td><td>1</td></tr><tr><td>T. Down, c Kitts, b K. H. Chapman .. </td><td>0</td></tr><tr><td>S. Watson, b K. H. Chapman .. </td><td>5</td></tr><tr><td>J. Anderson, b K. H. Chapman .. </td><td>4</td></tr><tr><td>J. V. Upsdale, b K. H. Chapman .. </td><td>8</td></tr><tr><td>T. Hunt, b K. H. Chapman .. </td><td>7</td></tr><tr><td>A. H. Barnes, c Chapman, b Griffiths</td><td>4</td></tr><tr><td>A. K. Bradbeer, run out .. </td><td>7</td></tr><tr><td>C. Burton, b Griffiths .. </td><td>1</td></tr><tr><td>S. Humphreys, not out .. </td><td>1</td></tr><tr><td>Extras .. </td><td>8</td></tr></table>
 
 Total... 46
 
 ## STANMORE
 
-F. Richards, b Down ..... 4 G. C. Kitts, b Down ..... 4 W. Griffiths, c Barnes, b Down ..... 5 M. J. Daly, b Down ..... 6 L. Southern, b Down ..... 32 J. F. Compton, b Down ..... 2 K. H. Chapman, not out ..... 15 R. Salmon, b Bradbeer ..... 11 Extras ..... 18
+F. Richards, b Down .. 4 G. C. Kitts, b Down .. 4 W. Griffiths, c Barnes, b Down .. 5 M. J. Daly, b Down .. 6 L. Southern, b Down .. 32 J. F. Compton, b Down .. 2 K. H. Chapman, not out .. 15 R. Salmon, b Bradbeer .. 11 Extras .. 18
 
 E. W. Allsop. C. H. Gadney and D. J. Mackridge did not bat.
 
@@ -82,6 +82,6 @@ $ ^{*} $Innings declared closed. E. W. Allsop. R. Salm. and D. J. Mack. ridge di
 
 ## ICKENHAM
 
-S. F. Mewett. b Chapman ..... 58 C. J. Myers. b Griffiths ..... 12 D. O. C. McGinn. b Daly ..... 3 W. K. Sanderson. c Richards. b Daly ..... 7 H. Wright. c Ham. b Griffiths ..... 15 J. S. Birch. c Salmon. b Griffiths ..... 0 J. Furnell. lbw. b Daly ..... 6 W. Sumner. c Allsop. b Mackridge ..... 13 J. Moore. lbw. b Daly ..... 9 E. W. C. Flavell. c Cowan. b Griffiths ..... 7 G. Minassian. not out ..... 2 Extras ..... 13
+S. F. Mewett. b Chapman .. 58 C. J. Myers. b Griffiths .. 12 D. O. C. McGinn. b Daly .. 3 W. K. Sanderson. c Richards. b Daly .. 7 H. Wright. c Ham. b Griffiths .. 15 J. S. Birch. c Salmon. b Griffiths .. 0 J. Furnell. lbw. b Daly .. 6 W. Sumner. c Allsop. b Mackridge .. 13 J. Moore. lbw. b Daly .. 9 E. W. C. Flavell. c Cowan. b Griffiths .. 7 G. Minassian. not out .. 2 Extras .. 13
 
 Total: 125

@@ -8,13 +8,13 @@ Harpenden Wednesday's home game with Tring Park was left drawn. Harpenden, who m
 
 ## Harpenden Wednesday.
 
-A. Wingfield, b Kingham ..... 9 H, G. Appleby, a Waterton, b Kingham ..... 23 H. Iloberts, lbw, b A. Kempster ..... 22 J. Evington, b A. Kempster ..... 7 J. Pellant, b A. Kempster ..... 5 G. Dunckley, b Brooks ..... 24 J. Derbyshire, b Brooks ..... 17 L. Vlincenzl, a J. Kempster, b A. Kempster ..... 3 G. White, not out ..... 0 V. Nurse, b A. Kempster ..... 0 A. Carter, b A. Kempster ..... 0 Extras ..... 20
+A. Wingfield, b Kingham .. 9 H, G. Appleby, a Waterton, b Kingham .. 23 H. Iloberts, lbw, b A. Kempster .. 22 J. Evington, b A. Kempster .. 7 J. Pellant, b A. Kempster .. 5 G. Dunckley, b Brooks .. 24 J. Derbyshire, b Brooks .. 17 L. Vlincenzl, a J. Kempster, b A. Kempster .. 3 G. White, not out .. 0 V. Nurse, b A. Kempster .. 0 A. Carter, b A. Kempster .. 0 Extras .. 20
 
 Bowling: A. Kemper 6-46, Brooks 2-31, Kingham 2-10.
 
 ## Tring Park.
 
-J. Kingham, c Derbyshire, b Roberts ..... 10 H. Baker, b Nurse ..... 14 R. Hgley, b Pellant ..... 1 A. Kempster, st Appleby, b Nurse ..... 30 I. Brooks, not out ..... 36 R. Wheeler, b Nurse ..... 0 J. Mumford, not out ..... 22 Extras ..... 6
+J. Kingham, c Derbyshire, b Roberts .. 10 H. Baker, b Nurse .. 14 R. Hgley, b Pellant .. 1 A. Kempster, st Appleby, b Nurse .. 30 I. Brooks, not out .. 36 R. Wheeler, b Nurse .. 0 J. Mumford, not out .. 22 Extras .. 6
 
 F. Waterton, It. Allen and L. Kempster did not but
 
@@ -28,7 +28,7 @@ Sandridge again disappointed their supporters on Sunday by losing their home gam
 
 ## Radlett Wednesday.
 
-P. Punt, run out ..... 19 E. Pooley, b Sampson ..... 7 D. Lamb, b Sampson ..... 0 A. Brennan, c Stratford, b Sampson ..... 8 W. Darville, b Winch ..... 0 R. Fenson, c S. Howe, b Winch ..... 5 R. Cogger, run out ..... 6 S. Humphrey, c Welsh, b Winch ..... 1 W. Lamb, not out ..... 16 J. Horne, b Winch ..... 0 J. Hemsley, b Sampson ..... 2 Extras ..... 12
+P. Punt, run out .. 19 E. Pooley, b Sampson .. 7 D. Lamb, b Sampson .. 0 A. Brennan, c Stratford, b Sampson .. 8 W. Darville, b Winch .. 0 R. Fenson, c S. Howe, b Winch .. 5 R. Cogger, run out .. 6 S. Humphrey, c Welsh, b Winch .. 1 W. Lamb, not out .. 16 J. Horne, b Winch .. 0 J. Hemsley, b Sampson .. 2 Extras .. 12
 
 Bowling: Winch 4-29, Sampson
 
@@ -58,7 +58,7 @@ Despite a fine bowling performance by A. Foster, who took seven wickets for 52. 
 
 ## Welwyn Garden City.
 
-R. J. Sims, e Harris, b Foster 35 L. Oughton, lbw, b Foster ..... 3 R. C. Pakes, st. Kedge, b Foster 8 J. Howard, c Dockerill, b Harris 1 A. Ward, b Wheeler ..... 15 R. Lanning, b Foster ..... 26 G. M. Bullock, not out ..... 18 P. K. O'Brien, b Foster ..... 3 F. Carnill, b Foster ..... 0 H. M. Saxton, st. Kedge, b Dockerill ..... 1 J. Reast, b Foster ..... 7 Extras ..... 9
+R. J. Sims, e Harris, b Foster 35 L. Oughton, lbw, b Foster .. 3 R. C. Pakes, st. Kedge, b Foster 8 J. Howard, c Dockerill, b Harris 1 A. Ward, b Wheeler .. 15 R. Lanning, b Foster .. 26 G. M. Bullock, not out .. 18 P. K. O'Brien, b Foster .. 3 F. Carnill, b Foster .. 0 H. M. Saxton, st. Kedge, b Dockerill .. 1 J. Reast, b Foster .. 7 Extras .. 9
 
 ## Totul
 
@@ -76,7 +76,7 @@ Barnville succeeded by an innings and 26 runs at Tyttenhanger on Saturday. Score
 
 ## lyttenanger. 1st. Linper
 
-I. Eames, c Ruskin, b Lawrence 3 S. Mills, b Lawrence ..... 2 N. Clifton, c Welch, b Keen ..... 2 G. Wright, c Gray, b Lawrence ..... 4 V. Nield, b Keen ..... 0 F. Raynon, run out ..... 0 R. Harvey, b Lawrence ..... 0 H. Ivory, b Lawrence ..... 0 G. Harvey, b Lawrence ..... 0 E. Ettey, run out ..... 0 W. Knight, not out ..... 1 Extras ..... 4
+I. Eames, c Ruskin, b Lawrence 3 S. Mills, b Lawrence .. 2 N. Clifton, c Welch, b Keen .. 2 G. Wright, c Gray, b Lawrence .. 4 V. Nield, b Keen .. 0 F. Raynon, run out .. 0 R. Harvey, b Lawrence .. 0 H. Ivory, b Lawrence .. 0 G. Harvey, b Lawrence .. 0 E. Ettey, run out .. 0 W. Knight, not out .. 1 Extras .. 4
 
 ## Total
 
@@ -86,9 +86,9 @@ Mills 4.—Bowling: Gray 3—5. Law
 
 ## Bamville.
 
-W. Grant, Ibw, b Clifton ..... 0 J. Gray, b Nield ..... 1 W. Welch, b R. Harvey ..... 11 G. Lawrence, b Clifton ..... 2 D. Keen, b R. Harvey ..... 24 H. Day, c R. Harvey, b Nield ..... 4 R. White, c Ettey, b Nield ..... 0 L. Chapman, c and b Nield ..... 2 L. Ruskin, b R. Harvey ..... 2 G. White, b R. Harvey ..... 2 J. Grant, not out ..... 2 Extras ..... 2
+W. Grant, Ibw, b Clifton .. 0 J. Gray, b Nield .. 1 W. Welch, b R. Harvey .. 11 G. Lawrence, b Clifton .. 2 D. Keen, b R. Harvey .. 24 H. Day, c R. Harvey, b Nield .. 4 R. White, c Ettey, b Nield .. 0 L. Chapman, c and b Nield .. 2 L. Ruskin, b R. Harvey .. 2 G. White, b R. Harvey .. 2 J. Grant, not out .. 2 Extras .. 2
 
-## Total ..... 52 Rating: Clifton 8-25, Nield
+## Total .. 52 Rating: Clifton 8-25, Nield
 
 ## 4-17. R. Harvey 4-8.
 
@@ -108,7 +108,7 @@ Bowling: F. Evans 6–32, Ridout
 
 ## Eistree.
 
-W. H. Ridout, low, b Kerans..., 22 J. Milner, b Kerans..... 10 M. C. Evans, b Leigh..... 6 G. Blackwell, b Kerans..... 0 A. Wilshire, b Leigh..... 15 E. Evans, b Leigh..... 0 R. Latham, b Kerans..... 3 H. Fisher, b Leigh..... 0 A. Wilkins, low, b Kerans..... 0 H. Lloyd, not out..... 5 V. Fish, c and b Kerans..... 0 Extra.....1
+W. H. Ridout, low, b Kerans..., 22 J. Milner, b Kerans .. 10 M. C. Evans, b Leigh .. 6 G. Blackwell, b Kerans .. 0 A. Wilshire, b Leigh .. 15 E. Evans, b Leigh .. 0 R. Latham, b Kerans .. 3 H. Fisher, b Leigh .. 0 A. Wilkins, low, b Kerans .. 0 H. Lloyd, not out .. 5 V. Fish, c and b Kerans .. 0 Extra .. 1
 
 ## Total
 
@@ -118,13 +118,13 @@ Bowling: Kerans 6-37, Leigh 4-17
 
 Elstree bent Thornhill by 133 runs in a twelve-a-side game at Elstree on Sunday. Thornhill batted first, but were quickly dismissed for 43. W. H. Ridout bowling finely to take 7 wickets for 12 runs in ten overs, of which six were maiden. Elstree passed their opponents' total with eight wickets in hand. Scores:
 
-V. Matthews, run out ..... 0 R. Spalding, c Lyons, b Ridout ..... 7 R. Palmer, c Bonnet, b Ridout ..... 0 J. Barnard, b Ridout ..... 11 T. Scott, b Evans ..... 17 S. Capon, c Honte, b Ridout ..... 0 S. Cox, c Lyons, b Evans ..... 0 P. Ryan, c and b Ridout ..... 0 W. Wicks, b Evans ..... 3 L. Smith, c and b Ridout ..... 5 J. Lovelock, b Ridout ..... 0 N. Edwards, not out ..... 0 Extras ..... 0
+V. Matthews, run out .. 0 R. Spalding, c Lyons, b Ridout .. 7 R. Palmer, c Bonnet, b Ridout .. 0 J. Barnard, b Ridout .. 11 T. Scott, b Evans .. 17 S. Capon, c Honte, b Ridout .. 0 S. Cox, c Lyons, b Evans .. 0 P. Ryan, c and b Ridout .. 0 W. Wicks, b Evans .. 3 L. Smith, c and b Ridout .. 5 J. Lovelock, b Ridout .. 0 N. Edwards, not out .. 0 Extras .. 0
 
 ## Total
 
 ## Elstreo.
 
-H. G. Bonnet, b.w., b Palmer ..... 29 A. Lyons, c and b Scott ..... 6 W. H. Ridout, b Palmer ..... 16 J. Kelleck, c Wicks, b Barnard ..... 38 M. C. Evans, b Palmer ..... 29 G. Sanderson, b Palmer ..... 16 E. Rushbridge, b Palmer ..... 19 W. Hoare, b Palmer ..... 0 C. Blackwell, c Ryan, b Palmer ..... 2 R. Latham, b Palmer ..... 2 E. Evans, b Palmer ..... 10 V. Fish, not out ..... 4 Extra ..... 5
+H. G. Bonnet, b.w., b Palmer .. 29 A. Lyons, c and b Scott .. 6 W. H. Ridout, b Palmer .. 16 J. Kelleck, c Wicks, b Barnard .. 38 M. C. Evans, b Palmer .. 29 G. Sanderson, b Palmer .. 16 E. Rushbridge, b Palmer .. 19 W. Hoare, b Palmer .. 0 C. Blackwell, c Ryan, b Palmer .. 2 R. Latham, b Palmer .. 2 E. Evans, b Palmer .. 10 V. Fish, not out .. 4 Extra .. 5
 
 ## Total
 
@@ -138,7 +138,7 @@ Cell Barnes Colony beat Hatfield by 22 runs on Saturday. J. Fenton (5-25) and Ni
 
 ## Cell Barnes Colony.
 
-W. Ketlev, c Watson, b Fenton ..... 13 G. Jackson, lbw, b Fenton ..... 5 L. Smith, hit wicket, b Fenton ..... 13 J. Boon, c Orchard, b Fenton ..... 5 A. E. Reynolds, c and b Niall ..... 1 T. Oughton, b Niall ..... 10 D. Mayles, lbw, b Fenton ..... 1 G. Nunn, b Niall ..... 5 T. Wildman, not out ..... 5 A. Stratton, b Niall ..... 0 J. Ewer, b Niall ..... 8 Extras ..... 0
+W. Ketlev, c Watson, b Fenton .. 13 G. Jackson, lbw, b Fenton .. 5 L. Smith, hit wicket, b Fenton .. 13 J. Boon, c Orchard, b Fenton .. 5 A. E. Reynolds, c and b Niall .. 1 T. Oughton, b Niall .. 10 D. Mayles, lbw, b Fenton .. 1 G. Nunn, b Niall .. 5 T. Wildman, not out .. 5 A. Stratton, b Niall .. 0 J. Ewer, b Niall .. 8 Extras .. 0
 
 ## Total:1
 
@@ -160,9 +160,9 @@ Middlesex Colony bent Runwell Hospital by three wickets at Harper-lane on Saturd
 
 ## 1st Inninga
 
-Gookin ..... 4 Gillespie, b Brennan ..... 3 Dale, b Brennan ..... 6 Wadsworth, b Gookin ..... 26 Wilkinson, b Brennan ..... 34 Rickards, c Paulridge, b Raskey.
+Gookin .. 4 Gillespie, b Brennan .. 3 Dale, b Brennan .. 6 Wadsworth, b Gookin .. 26 Wilkinson, b Brennan .. 34 Rickards, c Paulridge, b Raskey.
 
-Wilson, b Brennan ..... 4 Lambert, b Allen ..... 5 River, b Allen ..... 5 Hancock, c Partridge, b Allen ..... 5 King, not out ..... 3 Extras ..... 9
+Wilson, b Brennan .. 4 Lambert, b Allen .. 5 River, b Allen .. 5 Hancock, c Partridge, b Allen .. 5 King, not out .. 3 Extras .. 9
 
 ## Total
 
@@ -170,13 +170,13 @@ Bowling: Brennan 4-26, Gookin 2-25, Baskeyfield 1-15, Allen 3-24.
 
 ## 2nd Innings.
 
-Wheatley, b Brennan ..... 2 Gillespie, lbw. b Allen ..... 0 Dale, c Baskeyfield, b Gookin ..... 4 Wilkinson, not out ..... 18 Rickards, c Gookin, b Needham ..... 4 Wilson, c Pritchard, b Allen ..... 19 Lambert, b Needham ..... 15 River, c Needham, b Allen ..... 12 Hancock, lbw. b Gookin ..... 1 King, b Gookin ..... 0 Extras ..... 13
+Wheatley, b Brennan .. 2 Gillespie, lbw. b Allen .. 0 Dale, c Baskeyfield, b Gookin .. 4 Wilkinson, not out .. 18 Rickards, c Gookin, b Needham .. 4 Wilson, c Pritchard, b Allen .. 19 Lambert, b Needham .. 15 River, c Needham, b Allen .. 12 Hancock, lbw. b Gookin .. 1 King, b Gookin .. 0 Extras .. 13
 
 3-11, Allen 3-14, Needham
 
 ## Middlesex Colony.
 
-Baskeyfield, st Wadsworth, b Dale ..... 3 Gookin, c and b Rickards ..... 15 Partridge, st Wadsworth, b Rickards ..... 4 Brennan, b Dale ..... 15 Pritchard, c Hancock, b Dale ..... 5 Needham, not out ..... 33 Allen, st Wadsworth, b Rickards ..... 17 Wheeler, c Dale, b Rickards ..... 0 Waller, b Rickards ..... 5 Blatherwick, bw, b Lambert ..... 20 Extras ..... 8
+Baskeyfield, st Wadsworth, b Dale .. 3 Gookin, c and b Rickards .. 15 Partridge, st Wadsworth, b Rickards .. 4 Brennan, b Dale .. 15 Pritchard, c Hancock, b Dale .. 5 Needham, not out .. 33 Allen, st Wadsworth, b Rickards .. 17 Wheeler, c Dale, b Rickards .. 0 Waller, b Rickards .. 5 Blatherwick, bw, b Lambert .. 20 Extras .. 8
 
 ## Total
 
@@ -184,9 +184,9 @@ Bowling: Rickards 7-44, Dale 2-33, Lambert 1-5.
 
 ## 2nd Innings
 
-Smith, run out ..... 0 Baskeyfield, b Dale ..... 2 Gookin, c Wheatley, b Rickards ..... 8 Partridge, b Rickards ..... 21 Brennan, b Dale ..... 22 Pritchard, not out ..... 25 Needham, b Dale ..... 1 Allen, c Dale, b Hancock ..... 2 Extras ..... 2
+Smith, run out .. 0 Baskeyfield, b Dale .. 2 Gookin, c Wheatley, b Rickards .. 8 Partridge, b Rickards .. 21 Brennan, b Dale .. 22 Pritchard, not out .. 25 Needham, b Dale .. 1 Allen, c Dale, b Hancock .. 2 Extras .. 2
 
-Total (7 wkta) ..... 83
+Total (7 wkta) .. 83
 
 ## NO DECISION AT NORTH
 
@@ -194,12 +194,12 @@ North Mymins' home game with Brunswick on Saturday was left drawn. Scores:—
 
 ## North Mymms.
 
-R. G. Colville, b Lee ..... 26 L. Game, b Geylin ..... 8 C. A. Colville, b Lee ..... 33 B. W. W. Sampson, c and b Marchant ..... 11 A. J. Bradbeer, c Hobbs, b Lee ..... 0 G. Bullock, b Gentle ..... 6 R. H. Draper, b Lee ..... 27 A. Hall, not out ..... 9 Extras ..... 4
+R. G. Colville, b Lee .. 26 L. Game, b Geylin .. 8 C. A. Colville, b Lee .. 33 B. W. W. Sampson, c and b Marchant .. 11 A. J. Bradbeer, c Hobbs, b Lee .. 0 G. Bullock, b Gentle .. 6 R. H. Draper, b Lee .. 27 A. Hall, not out .. 9 Extras .. 4
 
 Bowling: Lee 4-41.
 
 ## Brunswick.
 
-F. Marchant, b Hickson ..... 15 H. Lee, b Hickson ..... 1 J. Hobbs, c Hickson, b Brad-beer ..... 26 R. Thame, o Hickson, b Brad-beer ..... 12 C. Gentle, c Sampson, b Brad-beer ..... 1 E. Smith, not out ..... 25 C. Geylin, c Hall, b Sampson ..... 1 N. Scillitoe, b Hickson ..... 7 T. Hootton, not out ..... 10 Extras ..... 5
+F. Marchant, b Hickson .. 15 H. Lee, b Hickson .. 1 J. Hobbs, c Hickson, b Brad-beer .. 26 R. Thame, o Hickson, b Brad-beer .. 12 C. Gentle, c Sampson, b Brad-beer .. 1 E. Smith, not out .. 25 C. Geylin, c Hall, b Sampson .. 1 N. Scillitoe, b Hickson .. 7 T. Hootton, not out .. 10 Extras .. 5
 
 Berkhamsted II. beat King's Langley II. by eight runs at Berkhamsted on Saturday. King's Langley made 76, of which the two Bunyans contributed 53, the rest doing little against the bowling of Rolls (4-14) and Spells (3-34). Berkhamsted totalled 84 (K. Spells 23, P. M. Goffey 17, M. Crispin 12). R. Hall (3-31) did best with the ball for King's Langley.
