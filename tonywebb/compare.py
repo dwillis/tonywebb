@@ -10,7 +10,7 @@ from .normalize import matchup_key, normalize_date, title_key
 
 def load_keys(path: str) -> set[tuple[str, str, str, str]]:
     keys = set()
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
             content_type = (row.get("content_type") or "match information").strip().lower()

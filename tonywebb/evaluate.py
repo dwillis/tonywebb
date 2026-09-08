@@ -32,7 +32,7 @@ def load_index(path: Path) -> tuple[list[IndexRow], list[dict]]:
     """Return (rows, skipped). Skipped rows are reported, never silently dropped."""
     rows: list[IndexRow] = []
     skipped: list[dict] = []
-    with path.open(newline="", encoding="utf-8") as f:
+    with path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for i, raw in enumerate(reader, start=2):
             matchup = (raw.get("matchup") or "").strip()
@@ -217,6 +217,7 @@ def format_report(
     skipped_model: list[dict],
     pages_filter: set[int] | None = None,
     content_types_filter: set[str] | None = None,
+    truth_label: str = "Willis",
 ) -> str:
     total_truth = sum(1 for r in truth_rows if r.page in set(result.pages_covered))
     n_matched = len(result.matched)
@@ -225,38 +226,38 @@ def format_report(
     fuzzy = n_matched - exact
 
     lines = [
-        f"# Evaluation: {label} vs Willis ground truth\n",
+        f"# Evaluation: {label} vs {truth_label} ground truth\n",
     ]
     if pages_filter:
         lines.append(
             f"**Restricted to pages {sorted(pages_filter)}** (--pages was given) — "
-            f"coverage below is scoped to only these pages, not the full Willis set.\n"
+            f"coverage below is scoped to only these pages, not the full {truth_label} set.\n"
         )
     if content_types_filter:
         lines.append(
             f"**Restricted to content type(s) {sorted(content_types_filter)}** "
-            f"(--content-types was given) — coverage below only counts Willis rows "
-            f"of these type(s), not her full mix of content types.\n"
+            f"(--content-types was given) — coverage below only counts {truth_label} rows "
+            f"of these type(s), not the full mix of content types.\n"
         )
     lines += [
-        f"Willis pages covered: {len(result.pages_covered)} "
+        f"{truth_label} pages covered: {len(result.pages_covered)} "
         f"(pages {min(result.pages_covered)}-{max(result.pages_covered)}; "
         f"no claim made about pages outside this range)\n",
-        f"- **Willis coverage (recall): {n_matched}/{total_truth} ({coverage:.1%})**",
+        f"- **{truth_label} coverage (recall): {n_matched}/{total_truth} ({coverage:.1%})**",
         f"- Exact-key matches: {exact}; fuzzy-only matches: {fuzzy}",
         f"- Date agreement (matched pairs, both dated): {result.date_agree}/{result.date_total}"
         + (f" ({result.date_agree / result.date_total:.1%})" if result.date_total else ""),
         f"- Content-type agreement (type-blind matches): {result.type_agree}/{result.type_total}"
         + (f" ({result.type_agree / result.type_total:.1%})" if result.type_total else ""),
         f"- Pages-count agreement (matched pairs -- does the model flag the same "
-        f"number of pages this entry spans as Willis does): {result.pages_agree}/{result.pages_total}"
+        f"number of pages this entry spans as {truth_label} does): {result.pages_agree}/{result.pages_total}"
         + (f" ({result.pages_agree / result.pages_total:.1%})" if result.pages_total else ""),
-        f"- Missed Willis rows: {len(result.missed)}",
-        f"- Surplus model rows on Willis-covered pages (review list, NOT false positives -- "
-        f"Willis is partial even within these pages): {len(result.surplus)}",
+        f"- Missed {truth_label} rows: {len(result.missed)}",
+        f"- Surplus model rows on {truth_label}-covered pages (review list, NOT false positives -- "
+        f"{truth_label} is partial even within these pages): {len(result.surplus)}",
     ]
     if skipped_truth:
-        lines.append(f"- Skipped (malformed) Willis rows: {len(skipped_truth)}")
+        lines.append(f"- Skipped (malformed) {truth_label} rows: {len(skipped_truth)}")
     if skipped_model:
         lines.append(f"- Skipped (malformed) model rows: {len(skipped_model)}")
     lines.append("")
@@ -271,7 +272,7 @@ def format_report(
         lines.append(f"| {ct} | {m} | {t} | {pct} |")
     lines.append("")
 
-    lines.append("## Missed Willis rows (review)\n")
+    lines.append(f"## Missed {truth_label} rows (review)\n")
     lines.append("| Page | Matchup | Date | Type |")
     lines.append("|---:|---|---|---|")
     for r in sorted(result.missed, key=lambda r: (r.page, r.matchup)):
@@ -279,14 +280,14 @@ def format_report(
     lines.append("")
 
     lines.append("## Fuzzy matches below 0.95 similarity (review)\n")
-    lines.append("| Page | Willis | Model | Similarity |")
+    lines.append(f"| Page | {truth_label} | Model | Similarity |")
     lines.append("|---:|---|---|---:|")
     for p in sorted(result.matched, key=lambda p: p.similarity):
         if p.kind == "fuzzy" and p.similarity < 0.95:
             lines.append(f"| {p.truth.page} | {p.truth.matchup} | {p.model.matchup} | {p.similarity} |")
     lines.append("")
 
-    lines.append("## Surplus model rows on Willis-covered pages (review)\n")
+    lines.append(f"## Surplus model rows on {truth_label}-covered pages (review)\n")
     lines.append("| Page | Matchup | Date | Type |")
     lines.append("|---:|---|---|---|")
     for r in sorted(result.surplus, key=lambda r: (r.page, r.matchup)):
@@ -308,7 +309,23 @@ def _label(path: str) -> str:
     return base
 
 
+def _truth_label(path: str) -> str:
+    """Human-readable name for the ground-truth source, from its filename.
+
+    The original ground truth was Willis's manual index, so preserve the
+    capitalized "Willis" label for it; any other --truth file is labeled by
+    its (prefix-stripped) filename stem.
+    """
+    label = _label(path)
+    return "Willis" if label.lower() == "willis" else label
+
+
 # ── CLI ──────────────────────────────────────────────────────────────────────
+
+# Sentinel for `--all` with no GLOB: search these patterns.
+_ALL_DEFAULT = "\0default"
+_ALL_DEFAULT_PATTERNS = ("match_index_*.csv", "match_indexes/match_index_*.csv")
+
 
 def register_parser(subparsers):
     p = subparsers.add_parser(
@@ -319,7 +336,13 @@ def register_parser(subparsers):
     p.add_argument("--truth", default="match_index_willis.csv")
     p.add_argument("--fuzzy-threshold", type=float, default=0.8)
     p.add_argument("--report", default=None, help="Write a Markdown report here (default: eval_<label>.md)")
-    p.add_argument("--all", action="store_true", help="Evaluate every match_index_*.csv (except the truth file).")
+    p.add_argument(
+        "--all", nargs="?", const=_ALL_DEFAULT, default=None, metavar="GLOB",
+        help="Evaluate every index matching GLOB (quote it so the shell doesn't expand it "
+             "first), e.g. --all 'match_indexes/*.csv'. With no GLOB, searches "
+             "match_index_*.csv and match_indexes/match_index_*.csv. The truth file is "
+             "always excluded.",
+    )
     p.add_argument(
         "--pages", default=None,
         help="Comma-separated page numbers or ranges, e.g. '1,3,5-10'. Restricts scoring to "
@@ -342,6 +365,7 @@ def run(args) -> None:
     if not truth_path.exists():
         raise SystemExit(f"Ground truth not found: {truth_path}")
     truth_rows, skipped_truth = load_index(truth_path)
+    truth_label = _truth_label(str(truth_path))
     if skipped_truth:
         print(f"Skipped {len(skipped_truth)} malformed row(s) in {truth_path}")
 
@@ -349,22 +373,27 @@ def run(args) -> None:
     if pages_filter:
         truth_rows = [r for r in truth_rows if r.page in pages_filter]
         if not truth_rows:
-            raise SystemExit(f"No Willis rows on page(s) {sorted(pages_filter)}.")
-        print(f"Restricting to page(s) {sorted(pages_filter)}: {len(truth_rows)} Willis row(s)")
+            raise SystemExit(f"No {truth_label} rows on page(s) {sorted(pages_filter)}.")
+        print(f"Restricting to page(s) {sorted(pages_filter)}: {len(truth_rows)} {truth_label} row(s)")
 
     content_types_filter: set[str] | None = None
     if args.content_types:
         content_types_filter = {t.strip().lower() for t in args.content_types.split(",")}
         truth_rows = [r for r in truth_rows if r.content_type in content_types_filter]
         if not truth_rows:
-            raise SystemExit(f"No Willis rows with content type in {sorted(content_types_filter)}.")
-        print(f"Restricting to content type(s) {sorted(content_types_filter)}: {len(truth_rows)} Willis row(s)")
+            raise SystemExit(f"No {truth_label} rows with content type in {sorted(content_types_filter)}.")
+        print(f"Restricting to content type(s) {sorted(content_types_filter)}: {len(truth_rows)} {truth_label} row(s)")
 
     if args.all:
-        paths = sorted(
-            p for p in glob.glob("match_index_*.csv")
+        patterns = _ALL_DEFAULT_PATTERNS if args.all == _ALL_DEFAULT else (args.all,)
+        paths = sorted({
+            p
+            for pat in patterns
+            for p in glob.glob(pat, recursive=True)
             if Path(p).resolve() != truth_path.resolve()
-        )
+        })
+        if not paths:
+            raise SystemExit(f"--all matched no files (glob: {', '.join(patterns)}).")
     elif args.csv_path:
         paths = [args.csv_path]
     else:
@@ -391,11 +420,12 @@ def run(args) -> None:
         report = format_report(
             label, result, truth_rows, skipped_truth, skipped_model,
             pages_filter=pages_filter, content_types_filter=content_types_filter,
+            truth_label=truth_label,
         )
         report_path.write_text(report, encoding="utf-8")
         print(f"  wrote {report_path}")
 
     if len(leaderboard) > 1:
-        print("\nLeaderboard (Willis coverage):")
+        print(f"\nLeaderboard ({truth_label} coverage):")
         for label, coverage, matched, total in sorted(leaderboard, key=lambda x: -x[1]):
             print(f"  {label:20s} {coverage:.1%} ({matched}/{total})")

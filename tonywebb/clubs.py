@@ -67,7 +67,7 @@ def canonical_key(name: str) -> str:
 def extract_teams_from_csv(path: Path) -> dict[str, set[str]]:
     """Return {source_label: set of raw team names} from a match_index CSV."""
     teams: set[str] = set()
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             ct = (row.get("content_type") or "").strip().lower()
             if ct != "match information":

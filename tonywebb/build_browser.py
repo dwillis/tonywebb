@@ -27,7 +27,7 @@ def label(path: str) -> str:
 def load_rows(path: str) -> dict[tuple[str, str, str, str], dict]:
     """Return {(norm_key, page, date, content_type): row_dict}."""
     out: dict[tuple[str, str, str, str], dict] = {}
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         for row in reader:
             content_type = (row.get("content_type") or "match information").strip().lower()

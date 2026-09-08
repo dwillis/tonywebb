@@ -277,7 +277,7 @@ def recompute_pages_column(csv_path: Path) -> int:
     page's row stays in the CSV so nothing is silently dropped). Returns the
     number of rows whose value changed.
     """
-    with csv_path.open(newline="", encoding="utf-8") as f:
+    with csv_path.open(newline="", encoding="utf-8-sig") as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         rows = list(reader)
@@ -387,7 +387,7 @@ def run_index_extraction(
     global_seen: dict[tuple[str, str, str], int] = {}
     if csv_path.exists():
         try:
-            with csv_path.open(newline="", encoding="utf-8") as f:
+            with csv_path.open(newline="", encoding="utf-8-sig") as f:
                 reader = csv.DictReader(f)
                 for row in reader:
                     try:

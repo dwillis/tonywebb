@@ -378,7 +378,7 @@ class ClubRegistry:
         path = Path(csv_path)
         if not path.exists():
             return
-        with path.open(newline="", encoding="utf-8") as f:
+        with path.open(newline="", encoding="utf-8-sig") as f:
             for row in csv.DictReader(f):
                 canon = row["canonical_name"].strip()
                 if not canon:
