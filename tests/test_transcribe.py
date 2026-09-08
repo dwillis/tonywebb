@@ -2,7 +2,7 @@
 
 import pytest
 
-from tonywebb.transcribe import transcribe_page
+from tonywebb.transcribe import _strip_thinking, transcribe_page
 
 
 class _FakeResponse:
@@ -45,6 +45,50 @@ class TestTranscribePage:
         model = _FakeModel()
         result = transcribe_page(model, 1, b"fake-bytes", "image/jpeg")
         assert result == "transcribed text"
+
+
+class TestStripThinking:
+    def test_clean_transcription_untouched(self):
+        # No reasoning markers -> passed through verbatim.
+        text = "KENSWORTH v. DUNSTABLE.\nPlayed on Saturday.\nScores: 120 and 98."
+        assert _strip_thinking(text) == text
+
+    def test_orphaned_think_tag_split(self):
+        # GLM emits a closing </think> with no opening tag; keep the tail.
+        text = "Let me read this. The image shows a scorecard.</think>Bedfordshire Standard: Kensworth won."
+        assert _strip_thinking(text) == "Bedfordshire Standard: Kensworth won."
+
+    def test_marker_lines_above_threshold_stripped(self):
+        # >= 3 reasoning-marker lines -> everything after the last is the answer.
+        text = (
+            "Hmm, let me look at this.\n"
+            "I think the first team is Kensworth.\n"
+            "The image shows two columns.\n"
+            "Wait, I should transcribe as printed.\n"
+            "Kensworth v Dunstable\n"
+            "Scores: 120 all out."
+        )
+        assert _strip_thinking(text) == "Kensworth v Dunstable\nScores: 120 all out."
+
+    def test_incidental_marker_below_threshold_untouched(self):
+        # A genuine transcription may incidentally contain one marker phrase
+        # ("looks like"); below the 3-line threshold it must be left alone.
+        text = (
+            "The bowling looks like it was hostile that afternoon.\n"
+            "Kensworth won by 20 runs.\n"
+            "A fine game."
+        )
+        assert _strip_thinking(text) == text
+
+    def test_salvages_answer_joined_at_capital_boundary(self):
+        # Reasoning runs straight into the answer on the boundary line at a
+        # ".Capital" seam (period directly followed by a capital, no space).
+        text = (
+            "Hmm, let me look.\n"
+            "I think the layout is two columns.\n"
+            "I'll go with the printed order.Kensworth v Dunstable: scores 120 all out."
+        )
+        assert _strip_thinking(text) == "Kensworth v Dunstable: scores 120 all out."
 
     def test_contains_two_column_side_by_side_rule(self):
         # Regression test: qwen3.5:397b's real page-1 transcription split

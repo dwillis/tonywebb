@@ -12,6 +12,7 @@ Two output modes:
 """
 
 import logging
+import re
 import sys
 import time
 from pathlib import Path
@@ -60,8 +61,11 @@ def build_user_prompt(page_num: int, season: str = config.SEASON) -> str:
         f"IMPORTANT: Transcribe ONLY what you can actually see in this image. "
         f"Do NOT use your knowledge of cricket history to fill in or invent any names, "
         f"scores, or statistics. If text is unclear or illegible, write [unclear]. "
-        f"Return only the transcribed text with no additional commentary, "
-        f"formatting, or markup.\n\n"
+        f"IMPORTANT: Begin your response IMMEDIATELY with the first word visible "
+        f"on the page. Do NOT write any introduction, reasoning, planning, or "
+        f"description of what you see. Your very first word must be the first "
+        f"readable word on the page. Return only the transcribed text with no "
+        f"additional commentary, formatting, or markup.\n\n"
         f"NOTE on cricket averages: batting and bowling averages are decimal numbers, "
         f"for example '27.62' or '13.02' — not '27-62' or '13-02'. If you see a number "
         f"that looks like two parts separated by a period or dot in an averages column, "
@@ -84,6 +88,59 @@ def build_user_prompt(page_num: int, season: str = config.SEASON) -> str:
     )
 
 
+# Reasoning markers: phrases that appear in the model's chain-of-thought but
+# never in a verbatim newspaper transcription. Used to locate the boundary
+# between the model's thinking and its final answer when no </think> tag is
+# emitted.
+_REASONING_MARKERS = re.compile(
+    r"\b(hmm|wait,|let me|i'?ll |i'?ve |i can|i think|i'?d |i should|"
+    r"the image shows|the rendering|the ocr|could be|might be|looks like|"
+    r"let's|final answer|transcribe (?:as|it|what|the)|the user (?:wants|said)|"
+    r"the sum|check[:\s]|not out\)?\.?\s*—?\s*\d|i'?m not sure|"
+    r"given (?:the |un)|actually,|i'?ll go with|i'?ll write|per instructions)\b",
+    re.IGNORECASE,
+)
+
+
+def _strip_thinking(text: str) -> str:
+    """Strip model reasoning that precedes the actual transcription.
+
+    GLM (via Ollama) ignores think=False and emits its chain-of-thought in the
+    content field. Two forms have been observed:
+
+    1. A closing ``</think>`` marker separates thinking from the answer. Note
+       it is usually *orphaned* (no opening ``<think>``), so we split on the
+       last ``</think>`` rather than matching a paired tag.
+    2. No marker at all -- the reasoning runs straight into the answer, often
+       concatenated mid-line ("...I'll transcribe with the dash.Bedfordshire
+       Standard..."). Here we scan for the last line carrying a reasoning
+       marker and treat everything after it as the answer, salvaging any clean
+       tail joined onto that line at a ".Capital" boundary (a period directly
+       followed by a capital with no space -- a telltale reasoning/answer join).
+    """
+    if "</think>" in text:
+        return text.rsplit("</think>", 1)[1].strip()
+
+    lines = text.split("\n")
+    marker_lines = [i for i, line in enumerate(lines) if _REASONING_MARKERS.search(line)]
+    # Require several marker-bearing lines before treating this as reasoning:
+    # a genuine transcription may incidentally contain one ("looks like",
+    # "could be") in article prose, but the model's chain-of-thought carries
+    # dozens. Below the threshold, leave the text alone.
+    if len(marker_lines) < 3:
+        return text.strip()
+    last_reasoning = marker_lines[-1]
+
+    boundary = lines[last_reasoning]
+    # Salvage a clean answer tail concatenated onto the boundary line, e.g.
+    # "...with the dash.Bedfordshire Standard: ..." -> "Bedfordshire Standard: ..."
+    tail_parts = re.split(r"(?<=[a-z])\.(?=[A-Z])", boundary)
+    salvaged = tail_parts[-1].strip() if len(tail_parts) > 1 else ""
+    rest = lines[last_reasoning + 1:]
+    result = ([salvaged] if salvaged else []) + rest
+    return "\n".join(result).strip()
+
+
 def transcribe_page(
     model, page_num: int, image_bytes: bytes, media_type: str, season: str = config.SEASON
 ) -> str:
@@ -96,7 +153,7 @@ def transcribe_page(
     response = model.prompt(
         user_prompt, attachments=[attachment], system=SYSTEM_PROMPT, **no_thinking_kwargs(model)
     )
-    return response.text().strip()
+    return _strip_thinking(response.text().strip())
 
 
 def _transcribe_with_retry(
