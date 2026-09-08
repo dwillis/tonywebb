@@ -472,9 +472,10 @@ class TestBuildUserPrompt:
         # information" entries -- these must be skipped entirely, not just
         # re-tagged under a different content_type.
         prompt = build_user_prompt(1, "Some text")
+        norm = " ".join(prompt.split())
         assert "Old Higher Grade v Camden" in prompt
         assert "no entry of any kind" in prompt.lower()
-        assert "will again be fought out" in prompt
+        assert "fought out by the Old Higher Grade" in norm
 
     def test_contains_shared_roundup_date_rule(self):
         # Regression test: page 59's "CRICKET NOTES" roundup states "on
@@ -497,8 +498,11 @@ class TestBuildUserPrompt:
         # "statistics" -- the model was treating "team aggregates" as only
         # ever a second entry alongside player stats.
         prompt = build_user_prompt(1, "Some text")
+        norm = " ".join(prompt.split())
         assert "Royal Berks Seed Establishment team aggregates" in prompt
-        assert "WHETHER OR NOT" in prompt
+        # team aggregates with no separate player-averages table are still
+        # "statistics", not "team information".
+        assert "no player table to pair it" in norm
 
     def test_contains_generic_headline_rule(self):
         # Regression test: page 3's "MESSRS FORDAM'S EMPLOYEES" headline is
