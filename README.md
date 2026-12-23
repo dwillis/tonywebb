@@ -1,10 +1,10 @@
 # Tony Webb Minor Counties Cricket Collection
 
-Tools for transcribing and indexing the [Tony Webb minor counties cricket newspaper cuttings (1895)](https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1895/) using LLMs, packaged as a single `tonywebb` CLI.
+Tools for transcribing and indexing the Tony Webb minor counties cricket newspaper cuttings using LLMs, packaged as a single `tonywebb` CLI. Two collections have been processed so far: [1895](https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1895/) (247 pages) and [1939](https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1939/index.html) (77 pages).
 
 ## Overview
 
-The collection is a 247-page FlippingBook archive of Victorian cricket newspaper cuttings. Every command also accepts a `--collection <url-or-slug>` flag to point at a different Tony Webb collection instead — e.g. the 1939 collection (`https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1939/index.html`, 77 pages) — and defaults to the 1895 collection described here when omitted. The pipeline has three stages:
+Each collection is a FlippingBook archive of scanned scrapbook pages of cricket newspaper cuttings. Every command takes a `--collection <url-or-slug>` flag (for example `tw_newspaper_cuttings_1939`) and defaults to the 1895 collection when it is omitted. The pipeline has three stages, plus a review desk for checking the results by hand:
 
 1. **Transcription** (`tonywebb transcribe`) — fetches each page image and asks a vision LLM to transcribe the text verbatim, saving one `.txt` file per page. `tonywebb clean-transcriptions` fixes OCR-layer artifacts (dot leaders, soft-wrap hyphens, known typos) in the result. `tonywebb reconcile` runs 2–3 models over the collection and reconciles them with an image referee, auto-accepting agreements and adjudicating only the lines where they disagree — a drop-in higher-accuracy input for the extraction stage.
 2. **Extraction** — reads the transcribed text and asks an LLM to pull out structured data:
@@ -17,10 +17,11 @@ The collection is a 247-page FlippingBook archive of Victorian cricket newspaper
    - `tonywebb willis-compare` — page-by-page comparison of any model against the collection's reference index (Willis for 1895), with a model-switching dropdown.
    - `tonywebb evaluate` — score a model's index against the collection's reference index.
    - `tonywebb consensus` — merge every `match_index_*.csv` into one submittable index via majority vote.
+   - `tonywebb ocr-eval` — score transcriptions themselves against pages you have corrected by hand.
    - `tonywebb promote-reviewed` — append your accepted review-queue rows into the Willis ground truth.
    - `tonywebb clubs` — regenerate the canonical team-name registry (`clubs.csv`).
 
-Every command takes `--collection`. Each collection's files live under `data/<season>/` (see [Data file layout](#data-file-layout)), and commands read and write there by default, so two collections never mix. The stage 3 commands were written around the 1895 Willis index; they run against any collection's reference index (for 1939, the Noakes index), but wording in their reports still says "Willis" in places.
+Each collection's files live under `data/<season>/` (see [Data file layout](#data-file-layout)), and commands read and write there by default, so two collections never mix. The stage 3 commands were written around the 1895 Willis index; they run against any collection's reference index (for 1939, the Noakes index), but wording in their reports still says "Willis" in places.
 
 ## Setup
 
@@ -336,7 +337,7 @@ uv run tonywebb extract-matches --collection tw_newspaper_cuttings_1939 \
 Accepts either a directory of per-page `.txt` files or a single concatenated text file. Already-processed pages are skipped on re-runs.
 
 Output:
-- `data/<season>/indexes/match_index_{model}.csv` — one row per entry found (18 content types: match reports, statistics, biographies, etc.)
+- `data/<season>/indexes/match_index_{model}.csv` — one row per entry found (20 content types: match reports, statistics, biographies, etc.)
 - `data/<season>/raw_responses/raw_responses_{model}.jsonl` — raw LLM output per page for diagnostics
 
 For any collection other than the default 1895 one, both filenames get a season suffix instead — `match_index_{model}_{season}.csv` / `raw_responses_{model}_{season}.jsonl` — so outputs from different collections don't collide; an explicit `--output`/`-o` overrides the CSV name. The same convention applies to `extract-stats`, `index-stats`, and `index-scorecards`.
@@ -413,9 +414,9 @@ weekday references, bank holidays).
 | `--output` / `-o` | `stats_index_{model}.csv` / `scorecard_index_{model}.csv` in `data/<season>/stats/` | Output CSV path |
 | `--pages` | — | Specific pages, e.g. `1,3,5-10` |
 
-## Stage 3: Evaluate against the Willis ground truth
+## Stage 3: Evaluate against the reference index
 
-`data/1895/truth/match_index_willis.csv` is a manually-built index covering pages 1–61 (377 rows) — a partial ground truth, not a complete one. `tonywebb evaluate` scores a model's output against it:
+`data/1895/truth/match_index_willis.csv` is a manually-built index covering pages 1–61 (377 rows) — a partial ground truth, not a complete one. `tonywebb evaluate` scores a model's output against it. The 1939 collection is scored the same way against `data/1939/truth/noakes_1939.csv` (1,353 rows over all 77 pages):
 
 ```bash
 uv run tonywebb evaluate data/1895/indexes/match_index_qwen3.5_cloud.csv
@@ -428,7 +429,7 @@ Because Willis is partial, the headline metric is **coverage** (recall against t
 `--pages` restricts scoring to only the pages you actually ran (useful for a partial/test run, so coverage isn't diluted by pages you never attempted), and `--content-types` restricts it to only certain content types — use this to score a focused index like `stats_index_*.csv` (`--content-types statistics`) or `scorecard_index_*.csv` (`--content-types "match information"`) against Willis's full mix of content types:
 
 ```bash
-uv run tonywebb evaluate stats_index_qwen3.5_397b-cloud.csv --content-types statistics
+uv run tonywebb evaluate data/1895/stats/stats_index_qwen3.5_397b-cloud.csv --content-types statistics
 ```
 
 ## Stage 3b: Score transcriptions against hand-corrected pages
@@ -531,4 +532,6 @@ the 1939 reference by accident.
 uv run pytest
 ```
 
-Package layout: `tonywebb/pipeline.py` holds the shared page-iteration/retry/resume scaffolding used by every extraction command; `tonywebb/indexing.py` holds the shared prompt fragments (style rules, 1895 calendar, date-context builder) and CLI runner used by every *index*-producing command (`extract-matches`, `index-stats`, `index-scorecards`); `tonywebb/normalize.py` holds matchup/date normalization and the club registry. `compare.py` at the repo root (field-level diff report) predates the CLI and is kept standalone.
+Package layout: `tonywebb/pipeline.py` holds the shared page-iteration/retry/resume scaffolding used by every extraction command; `tonywebb/indexing.py` holds the shared prompt fragments (style rules, 1895 calendar, date-context builder) and CLI runner used by every *index*-producing command (`extract-matches`, `index-stats`, `index-scorecards`); `tonywebb/normalize.py` holds matchup/date normalization and the club registry. `tonywebb/config.py` holds the `Collection` class, which maps a `--collection` value to its archive URLs and its folders under `data/<season>/`; add new default locations there, not as string defaults in a command. `tonywebb/reconcile.py` holds the line alignment, normalization and arithmetic checks that `tonywebb/ocr_eval.py` reuses. `tonywebb/review.py` and `tonywebb/review_store.py` are the review desk's server and SQLite store.
+
+Design documents and plans are in `docs/plans/`, including the plan for testing open-weights OCR models on these cuttings (`2026-12-23-open-weights-ocr-plan.md`).
