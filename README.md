@@ -500,14 +500,15 @@ Generated data and reports live in subfolders, not the repo root. Only `clubs.cs
 
 | Folder | Contents |
 |--------|----------|
-| `match_indexes/` | `match_index_*.csv` model outputs and `match_index_willis.csv` (ground truth) |
-| `eval/` | `eval_*.md` evaluation reports |
+| `match_indexes/` | `match_index_*.csv` model outputs (1939 runs carry a `_1939` suffix), `match_index_willis.csv` (1895 ground truth) and `noakes_1939.csv` (1939 reference index) |
+| `eval/` | `eval_*.md` evaluation reports: 1895 indexes scored against Willis, `_1939` indexes against Noakes; `ocr_eval.md` from `ocr-eval` |
 | `raw_responses/` | `raw_responses_*.jsonl` raw LLM response logs |
 | `transcripts/` | `full_text_output_*.txt` concatenated transcriptions |
 | `stats/` | `player_stats_*.json`, `stats_index_*.csv`, `scorecard_index_*.csv`, `scorecards_*.json` |
-| `reports/` | `compare_results.md`, `notes.md`, `llm-indexing-report.md` |
+| `reports/` | findings: `compare_results.md`, `compare_results_1939.md`, `notes.md`, `llm-indexing-report.md` |
 | `browser/` | `compare_browser.html`, `willis_compare.html` |
-| `docs/` | reference documents (e.g. the indexing guide draft) |
+| `docs/plans/` | dated design documents and implementation plans (tracked) |
+| `docs/` | local reference documents, not tracked (the indexing guide draft, the Noakes 1939 spreadsheet) |
 | `review/` | `resolved_low_conf_entries.csv` review queue |
 
 Because the CLI resolves paths relative to the working directory, commands that
@@ -516,7 +517,10 @@ folders:
 
 - `consensus`, `compare`, `browse`, `clubs` → `--pattern match_indexes/match_index_*.csv`
 - `evaluate` → pass explicit CSV paths under `match_indexes/`, and
-  `--truth match_indexes/match_index_willis.csv`
+  `--truth match_indexes/match_index_willis.csv` (or `--truth match_indexes/noakes_1939.csv`
+  for a `_1939` index), with `--report eval/eval_<label>.md`. Avoid `--all` across both
+  collections: it scores every index against the one truth file, which is how 1895
+  reports once ended up scored against Noakes at 0%
 - `promote-reviewed` → `--truth match_indexes/match_index_willis.csv`
 - Extraction commands → `-i transcripts/full_text_output_gemini31pro.txt` (the default
   input now lives in `transcripts/`) and `-o <folder>/<file>` for the main CSV/JSON

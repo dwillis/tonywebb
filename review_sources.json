@@ -12,7 +12,7 @@
     },
     {
       "collection": "tw_newspaper_cuttings_1939",
-      "reference_index": "noakes_1939.csv",
+      "reference_index": "match_indexes/noakes_1939.csv",
       "index_patterns": ["match_indexes/match_index_*_1939.csv"],
       "transcript_dir": "reconcile-1939",
       "transcript_prefix": "tw_newspaper_cuttings_1895",

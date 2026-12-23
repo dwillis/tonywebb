@@ -17,7 +17,9 @@ wheels/
 raw_responses/
 jpgs/
 older/
-docs/
+# docs/ holds local reference material; only the plans are tracked
+docs/*
+!docs/plans/
 stats/scorecards_*.json
 
 *.DS_Store

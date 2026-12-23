@@ -8,7 +8,7 @@ into "review a few flagged lines per page."
 
 The first run directory passed on the CLI is the reference (best model first);
 its line breaks and ornaments are preserved in the output. Other runs are
-aligned to it. See ``docs/ocr_review_plan.md`` for the full design.
+aligned to it. See ``docs/plans/2026-08-02-ocr-review-plan.md`` for the full design.
 """
 
 from __future__ import annotations
