@@ -566,3 +566,62 @@ class TestCollectionSupport:
         system, user = build_referee_prompt(1, [], season="1939")
         assert "1939" in system or "1939" in user
         assert "1895" not in system and "1895" not in user
+
+class TestArithmeticFlagsLabelledTotals:
+    SCORES = [
+        "J. Kelynack, b Nunn .. 9",
+        "W. Polglase, c Quick b Nunn .. 12",
+        "T. Roscorla, run out .. 0",
+        "E. Dyer, b Oats .. 6",
+        "H. Tregenza, not out .. 21",
+        "R. Donaldson, b Oats .. 3",
+        "Extras .. 4",
+    ]  # sum 55
+
+    def test_labelled_total_mismatch_flagged(self):
+        flags = arithmetic_flags(self.SCORES + ["Total .................. 80"], page=7)
+        assert [(f.page, f.line_index, f.computed_sum, f.printed_total) for f in flags] == [(7, 7, 55, 80)]
+
+    def test_labelled_total_match_not_flagged(self):
+        assert arithmetic_flags(self.SCORES + ["Total .. 55"]) == []
+
+    def test_total_with_wickets_note(self):
+        flags = arithmetic_flags(self.SCORES + ["Total (for 6 wkts) .. 60."])
+        assert [(f.computed_sum, f.printed_total) for f in flags] == [(55, 60)]
+
+    def test_two_innings_back_to_back(self):
+        lines = self.SCORES + ["Total .. 55", "HELSTON."] + self.SCORES + ["Total .. 54"]
+        flags = arithmetic_flags(lines)
+        assert [(f.line_index, f.computed_sum, f.printed_total) for f in flags] == [(16, 55, 54)]
+
+    def test_interleaved_totals_line_not_checked(self):
+        assert arithmetic_flags(self.SCORES + ["Totals 26 and 88"]) == []
+
+    def test_run_on_innings_mismatch_flagged(self):
+        line = ("Ickwell.-D. Humphries 11; G. Reeks 4; G. Brunt 1; G. Dilley 0; "
+                "A. Elliman 0; N. Dunger 5; extras 1; total 31.")
+        flags = arithmetic_flags(["Played on Saturday.", line])
+        assert [(f.line_index, f.computed_sum, f.printed_total) for f in flags] == [(1, 22, 31)]
+        assert arithmetic_flags([line.replace("total 31", "total 22")]) == []
+
+    def test_run_on_two_innings_entries_not_checked(self):
+        line = ("W Brown, c Haviland b Coleman 9, and c Trussell b Attwood 5; W Robinson, b Coleman 1; "
+                "W Wren 0; A Hucklesby 8; H Bottoms 2; F Darby 0; extras 5; total 26.")
+        assert arithmetic_flags([line]) == []
+
+    def test_run_on_short_or_without_extras_not_checked(self):
+        assert arithmetic_flags(["A. Smith 4; B. Jones 5; total 20."]) == []
+
+    def test_side_by_side_innings_not_summed(self):
+        lines = [
+            "P. Hughes, run out ............. 0",
+            "G. Giffin, b Walker............. 0",
+            "M. Fitzgerald, l b w, b Walker 1",
+            "C. Rymer, b Walker ........... 11",
+            "J. Mickenna, c H. Beamiss, b Hicks .... 13",
+            "C. O'Neal, c H. Beamiss, b Walker..... 0",
+            "L. Dunlevy, not out ........... 0",
+            "Extras................... 2 Extras .............. 11",
+            "Total .................... 53 Total ................. 53",
+        ]
+        assert arithmetic_flags(lines) == []

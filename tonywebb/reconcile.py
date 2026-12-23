@@ -912,6 +912,59 @@ def rebuild_output(rec: PageReconciliation) -> None:
 _SCORE_LINE = re.compile(r".+\s\d+$")        # "... b Oats 9" but not a bare "9"
 _EXTRAS = re.compile(r"^extras\b", re.IGNORECASE)
 _TOTAL = re.compile(r"^(?:total\s+)?\d+$", re.IGNORECASE)
+# A labelled total: "Total 80", "Total (for 6 wkts) 103". Not "Totals 26 and 88"
+# (two innings interleaved), which cannot be checked against one column of scores.
+_LABELLED_TOTAL = re.compile(r"^total\b(?!.*\band\b).*?(\d+)\.?$", re.IGNORECASE)
+MIN_INNINGS_SCORES = 6
+# Two innings printed side by side come through as one line holding two
+# entries ("E. Beamiss, b Giffin 1 not out 2", "Extras 2 Extras 8", "Total 49
+# Total 47"). Their figures belong to different columns, so such lines end a
+# block instead of being summed.
+_TWO_COLUMN = re.compile(r"\d\s+\D*[A-Za-z]\D*\s\d+$")
+
+
+def _is_labelled_total(key: str) -> bool:
+    return bool(_LABELLED_TOTAL.fullmatch(key)) and len(re.findall(r"\btotal\b", key, re.IGNORECASE)) == 1
+
+
+def _is_score(key: str) -> bool:
+    return bool(_SCORE_LINE.fullmatch(key)) and not _TWO_COLUMN.search(key)
+
+
+def _run_on_innings(line: str) -> tuple[int, int] | None:
+    """(sum of scores, printed total) for an innings written on one line.
+
+    "Ickwell.-D. Humphries 11; G. Reeks 4; ...; extras 1; total 31." Returns
+    None unless the line has 6+ single scores including extras and one total.
+    """
+    if ";" not in line:
+        return None
+    scores: list[int] = []
+    has_extras = False
+    total: int | None = None
+    for segment in line.split(";"):
+        segment = segment.strip().rstrip(".,:").strip()
+        if not segment:
+            continue
+        if re.match(r"totals\b", segment, re.IGNORECASE):
+            return None
+        if _LABELLED_TOTAL.fullmatch(segment):
+            if total is not None:
+                return None
+            total = int(_LABELLED_TOTAL.fullmatch(segment).group(1))
+            continue
+        if total is not None:
+            return None   # scores after the total: a second innings on the same line
+        value = _trailing_int(segment)
+        if value is None or not re.search(r"\s\d+$", segment):
+            return None
+        if re.search(r"\d\D+\d+$", segment):
+            return None   # "9, and c Trussell b Attwood 5": two innings in one entry
+        has_extras = has_extras or bool(re.search(r"\bextras\b", segment, re.IGNORECASE))
+        scores.append(value)
+    if total is None or not has_extras or len(scores) < MIN_INNINGS_SCORES:
+        return None
+    return sum(scores), total
 _TRAILING_INT = re.compile(r"(-?\d+)\s*$")
 
 
@@ -925,7 +978,9 @@ def arithmetic_flags(lines: list[str], page: int = 0) -> list[ArithFlag]:
 
     An innings block is ≥6 consecutive score-pattern lines that include an
     Extras line, followed by a total line within 2 lines (ornaments allowed in
-    between). The sum of the scores (Extras included) is compared with the
+    between). The total may be a bare number ("146") or labelled ("Total ..
+    146"). An innings written on a single line with semicolons ("...; extras
+    1; total 31.") is checked the same way. The sum of the scores (Extras included) is compared with the
     printed total; a mismatch emits an :class:`ArithFlag`. This is the only
     detector for correlated same-family errors (e.g. both Geminis misreading the
     same digit). It never alters text and never triggers the referee in v1.
@@ -935,7 +990,13 @@ def arithmetic_flags(lines: list[str], page: int = 0) -> list[ArithFlag]:
     flags: list[ArithFlag] = []
     i = 0
     while i < n:
-        if not (_SCORE_LINE.fullmatch(norm[i]) or _EXTRAS.match(norm[i])):
+        run_on = _run_on_innings(norm[i])
+        if run_on is not None:
+            if run_on[0] != run_on[1]:
+                flags.append(ArithFlag(page, i, run_on[0], run_on[1]))
+            i += 1
+            continue
+        if _is_labelled_total(norm[i]) or not _is_score(norm[i]):
             i += 1
             continue
         # Gather the consecutive score/extras block (skip ornament/blank lines within it).
@@ -945,6 +1006,8 @@ def arithmetic_flags(lines: list[str], page: int = 0) -> list[ArithFlag]:
         last_score = i
         while j < n:
             ln = norm[j]
+            if _is_labelled_total(ln) or ";" in ln or _TWO_COLUMN.search(ln):
+                break   # the block's total, a run-on innings, or a two-column row
             if _EXTRAS.match(ln):
                 has_extras = True
                 v = _trailing_int(ln)
@@ -962,14 +1025,15 @@ def arithmetic_flags(lines: list[str], page: int = 0) -> list[ArithFlag]:
                 j += 1
             else:
                 break
-        if has_extras and len(score_vals) >= 6:
+        if has_extras and len(score_vals) >= MIN_INNINGS_SCORES:
             # Find a total line within 2 lines after the last score (j..j+2),
             # skipping blank/ornament lines.
             total: int | None = None
             total_idx = None
             for k in range(j, min(j + 3, n)):
-                if _TOTAL.fullmatch(norm[k]):
-                    total = int(_trailing_int(norm[k]))
+                labelled = _LABELLED_TOTAL.fullmatch(norm[k]) if _is_labelled_total(norm[k]) else None
+                if labelled or _TOTAL.fullmatch(norm[k]):
+                    total = int(labelled.group(1)) if labelled else int(_trailing_int(norm[k]))
                     total_idx = k
                     break
             if total is not None and total != sum(score_vals):
