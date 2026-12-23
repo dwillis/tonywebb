@@ -18,7 +18,7 @@ Each collection is a FlippingBook archive of scanned scrapbook pages of cricket 
    - `tonywebb evaluate` — score a model's index against the collection's reference index.
    - `tonywebb consensus` — merge every `match_index_*.csv` into one submittable index via majority vote.
    - `tonywebb ocr-eval` — score transcriptions themselves against pages you have corrected by hand.
-   - `tonywebb promote-reviewed` — append your accepted review-queue rows into the Willis ground truth.
+   - `tonywebb promote-reviewed` — add your approved entries to the reference index and update the rows they correct.
    - `tonywebb clubs` — regenerate the canonical team-name registry (`clubs.csv`).
 
 Each collection's files live under `data/<season>/` (see [Data file layout](#data-file-layout)), and commands read and write there by default, so two collections never mix. The stage 3 commands were written around the 1895 Willis index; they run against any collection's reference index (for 1939, the Noakes index), but wording in their reports still says "Willis" in places.
@@ -467,12 +467,19 @@ Groups every `match_index_*.csv` row by (normalized matchup, page, content type)
 
 ## Promoting reviewed entries
 
-`match_index_willis.csv` only covers pages 1–61. `tonywebb browse` has an "Export Reviewed CSV" button that writes whatever you've accepted in the review queue as `match_index_reviewed.csv`; `tonywebb promote-reviewed` appends the rows from that export that aren't already in Willis, so your review decisions expand the ground truth past page 61 instead of being a one-time manual index:
+`match_index_willis.csv` only covers pages 1–61. `tonywebb promote-reviewed` feeds your review decisions back into it: new entries are added, and entries you corrected (date, title or content type) update the existing row.
 
 ```bash
-uv run tonywebb promote-reviewed match_index_reviewed.csv --dry-run   # preview what's new
-uv run tonywebb promote-reviewed match_index_reviewed.csv             # then append it
+uv run tonywebb review export
+uv run tonywebb promote-reviewed review/exports/<snapshot>/tw_newspaper_cuttings_1895/approved_index.csv --dry-run   # preview
+uv run tonywebb promote-reviewed review/exports/<snapshot>/tw_newspaper_cuttings_1895/approved_index.csv             # then write
 ```
+
+Use `approved_index.csv`, not `corrected_index.csv`, which includes unreviewed model readings. Leave it in its export folder: the files beside it record which reference row each entry came from, which is how a corrected date is told apart from a second fixture between the same teams.
+
+The preview marks updates `~`, additions `+` and conflicts `!`. Conflicts are never written: for example, when the reference row has changed since the export. Rejecting an entry in the review desk does not remove it from the reference index.
+
+The `match_index_reviewed.csv` from `tonywebb browse`'s "Export Reviewed CSV" button also works, but carries no history, so a differing date is always reported as a conflict.
 
 ## Other analysis commands
 

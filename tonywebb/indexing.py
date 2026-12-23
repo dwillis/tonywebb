@@ -281,6 +281,10 @@ def recompute_pages_column(csv_path: Path) -> int:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
         rows = list(reader)
+    # A stray trailing comma parses as a None column, which DictWriter rejects
+    # -- after the file has already been opened for writing and emptied.
+    for row in rows:
+        row.pop(None, None)
 
     pages_by_key: dict[tuple[str, str, str], set[int]] = {}
     for row in rows:
