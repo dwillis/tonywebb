@@ -15,6 +15,7 @@ EXPECTED_SUBCOMMANDS = {
     "consensus",
     "promote-reviewed",
     "reconcile",
+    "review",
     "compare",
     "browse",
     "willis-compare",

@@ -1,0 +1,24 @@
+{
+  "collections": [
+    {
+      "collection": "tw_newspaper_cuttings_1895",
+      "reference_index": "match_indexes/match_index_willis.csv",
+      "index_patterns": ["match_indexes/match_index_*.csv"],
+      "exclude_index_suffixes": ["_1939.csv"],
+      "transcript_dir": "reconciled-1895",
+      "transcript_sources": ["qwen3.5:397b", "gemini-31-pp", "minimax-m3", "paddleocr-1895"],
+      "conflicts": "reconcile_conflicts.jsonl",
+      "conflict_labels": ["qwen3.5:397b", "gemini-31-pp", "minimax-m3", "paddleocr-1895"]
+    },
+    {
+      "collection": "tw_newspaper_cuttings_1939",
+      "reference_index": "noakes_1939.csv",
+      "index_patterns": ["match_indexes/match_index_*_1939.csv"],
+      "transcript_dir": "reconcile-1939",
+      "transcript_prefix": "tw_newspaper_cuttings_1895",
+      "transcript_sources": ["qwen-1939", "kimi-1939", "minimax-1939", "paddleocr-1939"],
+      "conflicts": "reconcile_conflicts.jsonl",
+      "conflict_labels": ["qwen-1939", "kimi-1939", "minimax-1939"]
+    }
+  ]
+}

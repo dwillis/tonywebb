@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tony Webb · Review desk</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="monogram">TW</span><div><p class="eyebrow">THE NEWSPAPER CUTTINGS COLLECTION</p><h1>Review desk</h1></div></div>
+    <div class="header-actions"><span id="save-state">Saved on this computer</span><button id="reason-report" disabled>Correction reasons</button><button id="batch-history">Date batch history</button><button id="refresh">Refresh sources view</button><button id="export" class="primary">Regenerate outputs</button></div>
+  </header>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <section class="overview" aria-label="Review progress">
+    <div><strong id="count-open">—</strong><span>Awaiting review</span></div>
+    <div><strong id="count-approved">—</strong><span>Approved</span></div>
+    <div><strong id="count-deferred">—</strong><span>Deferred</span></div>
+    <div><strong id="count-recheck">—</strong><span>Evidence changed</span></div>
+    <p>Read the source. Settle the difference.<br><span>Your decisions carry forward into every export.</span></p>
+  </section>
+  <main>
+    <aside class="queue-panel">
+      <div class="queue-heading"><h2>Review queue</h2><span id="queue-count"></span></div>
+      <label>Collection<select id="collection"><option value="tw_newspaper_cuttings_1895">1895 cuttings</option><option value="tw_newspaper_cuttings_1939">1939 cuttings</option></select></label>
+      <div class="filter-pair"><label>Review type<select id="kind"><option value="index">Index entries</option><option value="transcript">Transcriptions</option><option value="all">Both</option></select></label><label>Status<select id="status"><option value="open">Needs attention</option><option value="pending">Pending</option><option value="deferred">Deferred</option><option value="needs_recheck">Evidence changed</option><option value="date_confirmed">Date confirmed</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All active</option><option value="inactive">Removed sources</option></select></label></div>
+      <label>Review focus<select id="focus"><option value="">All reasons</option><option value="Date conflict">Conflicting dates</option><option value="Title variants">Title variants</option><option value="One source only">Single-source entries</option><option value="Repeated matchup">Repeated matchups</option><option value="unresolved OCR">Unresolved OCR</option><option value="arithmetic flags">Score totals to check</option><option value="spot check">Spot checks</option></select></label>
+      <label>Find an entry<input id="search" type="search" placeholder="Team, title, or page number"></label>
+      <div id="queue" aria-label="Review items"></div><button id="more" hidden>Show 100 more</button>
+      <details class="import-info"><summary>Sources & storage</summary><div id="import-info"></div></details>
+    </aside>
+    <section id="workspace" class="workspace"><div class="empty"><p class="eyebrow">READY WHEN YOU ARE</p><h2>Select an entry to begin</h2><p>Compare readings with the scan, save your decision, and move on.</p></div></section>
+  </main>
+  <footer>Local review workspace <span>Approvals apply to one index entry or one complete transcription page. Original files are preserved.</span></footer>
+  <dialog id="reason-dialog" aria-labelledby="reason-heading">
+    <button id="reason-back" hidden>← All reasons</button>
+    <h2 id="reason-heading" tabindex="-1">Date correction reasons</h2>
+    <label>Collection<select id="reason-collection"><option value="">All collections</option></select></label>
+    <p id="reason-intro">Ranked by tagged entry decisions, including earlier decisions later revised. A batch counts as one review action and one decision per tagged entry.</p>
+    <div id="reason-counts" aria-live="polite"></div>
+    <div class="actions"><button id="reason-close">Close</button></div>
+  </dialog>
+  <dialog id="undo-dialog" aria-labelledby="undo-heading">
+    <h2 id="undo-heading">Undo a date batch</h2>
+    <label>Approved batch<select id="undo-batches"></select></label>
+    <p id="undo-message" role="status"></p>
+    <div id="undo-results"></div>
+    <div class="actions"><button id="undo-preview">Refresh preview</button>
+      <button id="undo-confirm" class="primary" disabled>Undo batch</button><button id="undo-close">Close</button></div>
+  </dialog>
+  <dialog id="cutting-dialog" aria-labelledby="cutting-heading">
+    <h2 id="cutting-heading">Review cutting dates</h2>
+    <p id="cutting-location"></p>
+    <p id="cutting-error" role="alert"></p>
+    <section id="cutting-choose">
+      <div class="field-grid"><label>Cutting date<input type="date" id="cutting-date" required></label>
+      <label>Cutting description (optional)<input id="cutting-label" maxlength="300" placeholder="Newspaper or headline"></label></div>
+      <div id="cutting-reason"></div>
+      <p>Tick the entries that belong to this cutting. A page can contain several cuttings. Choose a previous weekday for an event reported after it took place.</p>
+      <details><summary>Read the page transcription</summary><pre id="cutting-text"></pre></details>
+      <div class="actions"><button id="cutting-all">Select all eligible entries on page</button><button id="cutting-none">Clear selection</button></div>
+      <div id="cutting-members"></div>
+    </section>
+    <section id="cutting-preview" hidden><h3 id="cutting-preview-title"></h3>
+      <table><thead><tr><th>Entry</th><th>Current date</th><th>Proposed date</th><th>After approval</th></tr></thead><tbody id="cutting-changes"></tbody></table>
+      <p>Each selected entry receives a date decision. Entries awaiting full review stay in the review queue.</p>
+    </section>
+    <div class="actions"><button id="cutting-show" class="primary">Preview corrections</button><button id="cutting-apply" class="primary" hidden>Approve dates</button><button id="cutting-back" hidden>Edit selection</button><button id="cutting-close">Cancel</button></div>
+  </dialog>
+  <dialog id="export-dialog"><h2>Outputs regenerated</h2><p>Saved a new snapshot on this computer:</p><code id="export-path"></code><div id="export-summary"></div><p class="muted">Corrected files include pending proposals and deferred edits. Approved-only files contain current explicit approvals. The snapshot includes decision history and a pending list.</p><button id="close-dialog" class="primary">Done</button></dialog>
+</body>
+</html>

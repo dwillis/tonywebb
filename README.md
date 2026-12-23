@@ -37,6 +37,167 @@ llm keys set ollama      # paste your Ollama API key
 
 Run any command with `uv run tonywebb <command> --help`.
 
+## Durable review desk (1895 and 1939)
+
+The local review desk imports existing index candidates and reconciled
+transcriptions, saves human decisions in SQLite, and regenerates corrected
+outputs without modifying the source files. It does not call an LLM.
+
+From the repository directory:
+
+```bash
+uv run tonywebb review import
+uv run tonywebb review serve
+```
+
+Open <http://127.0.0.1:8765>. Choose a collection, search by team/title or page,
+and select an index entry or transcription page. Use **Review focus** to work
+through one issue at a time, such as conflicting dates or unresolved OCR.
+The scan loads from the ACS
+archive, so viewing images requires an internet connection. The text evidence,
+saved decisions, and exports work locally.
+
+- **Index entries:** choose a candidate reading or edit the title, date, and
+  content type. Dates accept `YYYYMMDD`, `YYYYMM00`, `YYYY0000`, or blank.
+  The source page is fixed so the decision stays attached to its evidence.
+- **Transcriptions:** edit the working page text, inspect logged OCR disputes,
+  and apply a candidate passage when it has one exact, whole-line match in the
+  editor. Ambiguous/missing passages require manual editing. Alternative
+  full-page transcriptions are also available. Historical machine resolutions
+  are evidence, not human approvals; approving a transcription approves the
+  complete page, not just the last passage edited.
+- **Approve & next** records a decision and advances. **Save draft / defer**
+  saves unfinished corrections without approving them. **Reject entry** excludes
+  an index candidate from corrected output. Transcription pages cannot be
+  rejected. `Ctrl/Cmd+Enter` approves; `Ctrl/Cmd+S` saves a draft without advancing.
+- Use the status filter to revisit decisions. **Reopen review** returns to the
+  imported baseline. Earlier values remain in **Decision history** and can be
+  restored into the editor and saved as a new decision.
+- **Regenerate outputs** writes a new versioned snapshot. This can also run
+  without the browser: `uv run tonywebb review export`.
+
+### Resolving dates for one cutting
+
+Open an entry or transcription page and choose **Review dates for this cutting**.
+Enter the date printed on the cutting. Use the scan and transcription to tick
+the entries belonging to that cutting. A page may contain multiple cuttings.
+For each selected entry choose the cutting date or the previous occurrence of
+a named weekday. On a Saturday, “previous Saturday” means seven days earlier.
+
+**Preview corrections** shows every selected entry, its current and proposed
+index date, and its resulting review status. **Edit selection** returns to
+the choices. **Approve dates** saves the entire preview in one transaction.
+If any selected entry has changed, reopen the cutting for a fresh preview.
+
+A batch changes only the dates. A previously approved entry retains approval
+when its evidence is current. Other selected entries are marked **Date confirmed**
+and remain available for full review. Their dates appear in the corrected
+index. Each decision records the cutting date, rule, before/after values, and
+shared batch ID in the entry history. Rejected entries cannot be selected.
+
+Select **Date batch history** to undo a batch in the current collection.
+Choose a cutting to preview every entry’s current date and review status
+alongside the values it would have after undo. Later saves (including
+note-only edits), changed evidence, removed entries, and previous undos are
+flagged and skipped. **Undo entries** restores all eligible entries together.
+If someone saves while the preview is open, use **Refresh preview** and
+check the updated list. Regenerate outputs to include the reversal.
+
+After an undo, expand an entry under **Review skipped entries** in Date batch
+history. Compare the title, date, type, review status, and note at batch approval
+with their current values. **Keep current date** records the choice for this
+batch. **Restore earlier date** applies the date recorded immediately before
+batch approval to the current entry. Later text, type, and note edits survive.
+A reopened pending entry becomes date-confirmed on restore and remains open for
+full review. Removed entries and completed reversals appear in the overview.
+Exports include these choices in the database backup and in
+`skipped_date_reviews.jsonl`, linked to the decision history by sequence number.
+
+Choose an optional **Date correction reason** when reviewing an index entry.
+Click the selected reason again to clear it. In a batch, the reason applies
+to every selected entry and appears in the approval preview. You can also tag
+an undo or a skipped-entry decision. Each reason belongs to that particular
+save and travels with it in the exported review history.
+
+Open **Correction reasons** to see the most frequent reasons across both
+collections or for one year. **Entry decisions** counts every tagged save,
+including later-reversed decisions. **Review actions** counts a batch as one
+action, so you can distinguish a recurring problem from a single large cutting.
+Select a reason to see the original and corrected date for each saved decision,
+grouped by cutting batch. Individual decisions appear under **Cutting unrecorded**
+on their source page. **Unknown** means the entry had a blank date. **Not recorded**
+means the historical date could not be recovered. Use **All reasons** to return
+to the ranking with the same collection selected.
+
+### Saved decisions and exports
+
+Decisions live in `review/review.sqlite3`, not browser storage. This is durable
+user data, ignored by Git: **back it up rather than deleting/regenerating it**.
+Every successful save appends a timestamped decision with its evidence version;
+two browser tabs cannot silently overwrite each other's work. Unsaved editor
+changes are not automatically persisted.
+
+Each export creates a fresh directory under `review/exports/`, containing:
+
+| File or directory | Meaning |
+|---|---|
+| `<collection>/corrected_index.csv` | Working draft: imported proposals plus saved corrections; rejected candidates excluded |
+| `<collection>/approved_index.csv` | Only explicit human approvals whose evidence is still current |
+| `<collection>/corrected_transcripts/` | All imported pages with saved transcription edits applied |
+| `<collection>/approved_transcripts/` | Only complete pages explicitly approved against current evidence |
+| `<collection>/pending.csv` | Pending, deferred, and changed-evidence items |
+| `manifest.json` | Source/import summary, counts, and export semantics |
+| `decisions.jsonl`, `items.jsonl` | Full decision history and candidate/evidence snapshots, including inactive items |
+| `review.sqlite3` | Portable database backup of that exact export snapshot |
+
+Corrected files are **drafts**, including deferred edits and preserved decisions
+whose evidence changed. An outdated rejection stays excluded from draft output
+but appears in the recheck list. Approved-only files exclude stale approvals.
+No imported reference entry is automatically labeled human-approved by this desk.
+The `pages` column is recomputed separately for each exported index.
+
+To recover from a snapshot without replacing your current database:
+
+```bash
+uv run tonywebb review serve --db review/exports/<snapshot>/review.sqlite3
+```
+
+### Importing new processing results
+
+Re-run `uv run tonywebb review import` after updating source files, then use
+**Refresh sources view** in the browser. Import is atomic: missing required
+sources cancel the import; malformed individual rows are reported and skipped.
+Identical reimports preserve approvals. Changed candidate or transcription
+evidence marks affected decisions **Evidence changed** and retains your edited
+value for rechecking. Editing a transcription also invalidates existing index
+approvals on its source page; it does not automatically run extraction again.
+
+The importer reads `review_sources.json`, whose paths are relative to the manifest.
+It explicitly maps the 1895 and 1939 reference indexes, model files, baseline
+transcripts, and conflict-log labels. This matters because the shared legacy
+conflict log has no collection field, and `reconcile-1939/` contains files with
+an `1895` filename prefix. The importer assigns those through the configured
+1939 profile, and exports them with correct 1939 filenames. Model files with
+another explicit season suffix are excluded from a collection's input glob.
+
+Candidate identity uses the original collection, page, content type, and
+normalized title, not your corrected title/date. If a source itself renames an
+entry or changes its type, the old candidate is retained under **Removed sources**
+and the new candidate requires review; fuzzy matching never silently moves an
+approval. When a source lists the same teams on multiple dates on one page,
+those occurrences are kept separate rather than collapsed into one match.
+
+This first increment approves complete index entries and transcription pages.
+Field approvals beyond dates, automated crop locations, other bulk rules, missing-entry
+creation, duplicate linking/merging, and automatic downstream extraction are not
+yet included. Corrected transcript folders can already be passed to
+`extract-matches --input <folder> --collection <slug> -o <new-output.csv>`.
+
+The local server binds only to `127.0.0.1`; `--port`, `--db`, and `--output-dir`
+allow separate workspaces. Stop it with Ctrl-C. The original comparison browser
+and its browser-local decisions are separate; those earlier approvals are not
+silently imported as verified decisions.
+
 ## Stage 1: Transcribe pages
 
 ```bash

@@ -15,6 +15,7 @@ from . import (
     index_stats,
     promote_reviewed,
     reconcile,
+    review,
     transcribe,
     willis_compare,
 )
@@ -38,6 +39,7 @@ def build_parser() -> argparse.ArgumentParser:
         consensus,
         promote_reviewed,
         reconcile,
+        review,
         compare,
         build_browser,
         willis_compare,

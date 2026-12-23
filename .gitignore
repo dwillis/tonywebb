@@ -21,3 +21,7 @@ docs/
 stats/scorecards_*.json
 
 *.DS_Store
+
+# Local review state is durable user data: back it up, never regenerate/delete it.
+review/*.sqlite3*
+review/exports/
