@@ -299,7 +299,7 @@ The **first** run directory is the reference (best model first); its line breaks
 
 Classification precedence: **unanimous** → accept; **2-of-3 majority** → accept the majority text and log the dispute (majorities are never re-adjudicated — two independent models outrank one referee); otherwise **conflict** → the referee reads the page. The referee is told to transcribe what is *printed* even when the arithmetic looks wrong (1895 compositor errors are real), to write `[unclear]` for illegible text, and that its reading need not match any offered version. Missing-line disputes (one run has a line the reference lacks) are resolved as `ABSENT` if the referee sees nothing printed there. No markers are injected into the output text — the downstream `extract-matches` feeds it to an LLM, and disputes are fully recoverable from the JSONL by `(page, ref_line_start)`.
 
-Arithmetic attention-flags detect innings blocks (≥6 score lines including an Extras line, followed by a total within 2 lines) where the printed total disagrees with the sum of the scores — the only detector for correlated same-family errors (e.g. both Geminis misreading the same digit). Flags are report-only in v1; they never alter text or trigger the referee.
+Arithmetic attention-flags detect innings blocks (≥6 score lines including an Extras line, followed by a total within 2 lines — a bare number or a labelled `Total .. 80` — or a whole innings on one semicolon-separated line) where the printed total disagrees with the sum of the scores. Rows from two innings printed side by side are skipped. The flags are the only detector for correlated same-family errors (e.g. both Geminis misreading the same digit). Flags are report-only in v1; they never alter text or trigger the referee.
 
 **Outputs**
 - `reconciled/tw_newspaper_cuttings_1895_{page}.txt` — drop-in input for `clean-transcriptions`/`extract-matches`, same naming as a transcribe run.
@@ -431,6 +431,29 @@ Because Willis is partial, the headline metric is **coverage** (recall against t
 ```bash
 uv run tonywebb evaluate stats_index_qwen3.5_397b-cloud.csv --content-types statistics
 ```
+
+## Stage 3b: Score transcriptions against hand-corrected pages
+
+`evaluate` scores an index; `ocr-eval` scores the transcribed text itself against pages you have corrected and approved in the review desk. It is the measuring stick for comparing OCR models, including open-weights ones (see `docs/plans/2026-12-23-open-weights-ocr-plan.md`).
+
+```bash
+uv run tonywebb review export
+uv run tonywebb ocr-eval gemini-31-pp minimax-m3 paddleocr-1895 \
+  --gold review/exports/<snapshot>/tw_newspaper_cuttings_1895/approved_transcripts
+```
+
+Each run directory is scored on the gold pages only (a page the run lacks scores as empty) and the report goes to `eval/ocr_eval.md` (`-o` to change, `--pages` to restrict). All text is compared after the same normalization `reconcile` uses, so line wrapping and dot-leader style do not count as errors.
+
+| Measure | Meaning |
+|---|---|
+| Figures right | Every figure in the gold text, with the words leading up to it, found in the run with the same figure. Independent of line layout. The headline scorecard measure. |
+| Items exact | The same, but the leading words must also match exactly (names, dismissals, punctuation). |
+| CER / WER | Character and word error rate over the whole page, in reading order. |
+| Recall / over-extraction | Order-insensitive: share of gold words the run produced, and share of the run's words not in the gold. A run that reads every cutting correctly in a different order has a poor CER and a good recall. |
+| Loop rate | Pages where the run fell into a repetition loop. |
+| Printed errors kept | Of the innings whose printed total disagrees with the printed scores, how many the run reproduced instead of silently correcting. |
+
+Ranges are 95% bootstrap intervals (CER over pages, figures over items); treat overlapping ranges as a tie. Each run's section lists its wrong figures as `gold → run` for checking against the scan.
 
 ## Stage 4: Merge into a consensus index
 

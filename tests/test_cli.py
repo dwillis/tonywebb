@@ -12,6 +12,7 @@ EXPECTED_SUBCOMMANDS = {
     "index-stats",
     "index-scorecards",
     "evaluate",
+    "ocr-eval",
     "consensus",
     "promote-reviewed",
     "reconcile",
