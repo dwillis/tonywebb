@@ -240,7 +240,8 @@ def register_parser(subparsers):
         "extract-stats",
         help="Extract end-of-season player/team statistics from transcribed page text.",
     )
-    p.add_argument("--input", "-i", default=config.DEFAULT_TEXT_INPUT)
+    p.add_argument("--input", "-i", default=None,
+                   help="Transcription directory or concatenated file (default: the collection's reconciled/ directory).")
     p.add_argument("--model", "-m", default=config.DEFAULT_EXTRACT_STATS_MODEL)
     p.add_argument("--output", "-o", default=None)
     config.add_collection_arg(p)
@@ -256,23 +257,21 @@ def register_parser(subparsers):
 def run(args) -> None:
     collection = config.Collection.from_arg(args.collection)
 
-    input_path = Path(args.input)
+    input_path = Path(args.input) if args.input else collection.reconciled_dir
     if not input_path.exists():
         raise SystemExit(f"Input not found: {input_path}")
 
     pages = load_pages(input_path)
 
     safe_model = config.safe_model_name(args.model)
-    json_default = (
-        f"player_stats_{safe_model}.json" if collection == config.DEFAULT_COLLECTION
-        else f"player_stats_{safe_model}_{collection.season}.json"
+    json_path = (
+        Path(args.output) if args.output
+        else collection.stats_dir / collection.suffixed(f"player_stats_{safe_model}", ".json")
     )
-    json_path = Path(args.output) if args.output else Path(json_default)
-    raw_log_default = (
-        f"raw_responses_stats_{safe_model}.jsonl" if collection == config.DEFAULT_COLLECTION
-        else f"raw_responses_stats_{safe_model}_{collection.season}.jsonl"
+    json_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_log_path = collection.raw_responses_dir / collection.suffixed(
+        f"raw_responses_stats_{safe_model}", ".jsonl"
     )
-    raw_log_path = Path(raw_log_default)
     raw_log = RawResponseLog(raw_log_path)
 
     page_filter = parse_page_spec(args.pages)

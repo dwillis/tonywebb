@@ -1,8 +1,8 @@
 # Reconcile report
 
-Pages reconciled: 83.
+Pages reconciled: 77.
 Unresolved disputes: 1286.
-Referee-novel readings: 42.
+Referee-novel readings: 0.
 Arithmetic flags: 7.
 
 ## Unresolved disputes
@@ -1300,48 +1300,7 @@ Arithmetic flags: 7.
 
 | Page | ID | Ref line | Referee reading |
 |------|----|----------|-----------------|
-| 82 | 2 | 1 | CAPTAIN NICHOLL'S-XI. v. MR J. A. BROOK'S XI. |
-| 82 | 3 | 5 | A. Smith and H. Hodgson started for Carlisle after the luncheon interval; but Pye quickly disposed of the first named, clean bowling him for a "duck." With Jackson in, runs came freely, both men batting confidently. At 36 Goodband relieved Butler, and carried Hodgson's bails away with his first delivery. Downey and Todd quickly followed in, and out, but J. G. Hodgson and Jackson made another good stand. At length, in trying to pull one from Goodband, Jackson got his leg in front of the wicket, and was out. His 40 was a capital display of cricket, for he played well all round, being equally as strong on the leg side as on the off; and he drove well along the ground. When Jackson fell the total stood at 99, and with the "century" up Irwin followed him out. Immediately afterwards J. G. Wilson missed Hodgson; and for a time it looked as if this mistake would cost the Tynesiders the match, but at 110 Pye beat Stordy, and two runs later got rid of McIlvena. Then Goodband joined in, and getting Quirk and Brooks for "blobs," finished off the innings for 115, leaving the home team victorious by eight runs. There were about 1,000 people on the ground during the afternoon. Score:— |
-| 82 | 4 | 7 | T Murphy, b Smith, b Mc-    A Smith, b Pye ......... 0 |
-| 82 | 7 | 16 | R Pye, b Smith ......... 6    J A Brooks, c Reed, b Good- |
-| 82 | 9 | 24 | St. George's.—1st innings. |
-| 82 | 15 | 63 | City Asylum : H Skae, not out, 30; J W Brodie, not out, 32; Halford, D Brodie, jun., Stainthorpe, Fell, Mitcheson, D Brodie, sen., Dryden, Deane, and A N Other, to bat—total (for no wickets), 62. Wesley Chapel : H Lamb, c Stainthorpe, b D Brodie, sen., 28; Errington, b D Brodie, jun., 2; J Green, b D Brodie, jun., 0; Slater, run out, 8; A. Blacklock, st Stainthorpe, b Halford, 29; S Brewitt, c Skae, b D Brodie, sen., 0; Brownsmith, c and b Halford, 12; F Hudson, b D Brodie, jun., 5; T Hawkins, c and b Halford, 3; W. Allan, b D Brodie, sen., 5; A Harbottle, not out, 5; extras, 11; total, 108. |
-| 82 | 16 | 64 | Ouston Wanderers v Craghead Colliery.—At Craghead, and resulted in a win for the home team. Score:—Craghead : H Young, b Barnes, 7; G Potts, b Barnes, 1; N Musgrove, b Moody, 2; J Hunter, b Barnes, 3; George Hunter, c Carr, b Barnes, 0; M Liddle, run out, 5; R Holmes, b Barnes, 2; W Cummings, b Barnes, 7; A Halgarth, not out, 16; M Dodds, c and b Barrass, 0; M Muncaster, st Carr, b Barrass, 6; extras, 7—total, 56. Ouston : J Heel, b Dodds, 0; J Goddart, b Young, 0; J Carr, b Young, 0; A Barrass, b Young, 0; J McDermott, b Dodds, 2; J Robson, l b w, b Young, 3; M Moody, b Young, 0; B Barnes, b Halgarth, 13; W Lavender, c Musgrove, b Halgarth, 0; F Clark, b Young, 1; J Elliott, not out, 1; extras, 3—total, 24. |
-| 82 | 17 | 65 | Delaval Hall v. Seghill.—At Seghill, and resulted in an easy win for the home team. Score:—Delaval Hall: E Thompson, c Landreth, b Fryar, 15; J Davison, b Fryar, 1; A Manderson, b Towns, 18; F Smith, b Towns, 5; A Carter, b Towns, 0; T McCall, b Fryar, 0; F Marshall, b Fryar, 0; B Young, b Fryar, 3; T Marshall, b Fryar, 0; G Johnson, b Fryar, 2; J Atchinson, not out, 0; extras, 5—total, 49. Seghill: Geo. Miles, b Manderson, 14; R Felton, c and b Thompson, 14; W Brady, c and b Thompson, 9; J Landreth, b Landreth, 9; C Barrass, not out, 17; J H Fryar, not out, 30; T Mulby, T Taylor, J Towns, R Murton, and M Peel to bat; extras, 2—total (for 4 wickets), 95. |
-| 82 | 19 | 71 | T B Mowbray, b Holmes .... 10    J Rankin, b G Cheeseman .. 16 |
-| 82 | 20 | 72 | G Cheeseman, b Holmes .... 9    T Asquith, not out ........ 5 |
-| 89 | 3 | 5 | Who is the very superior young man who writes on Northum- ⏎ berland cricket for ' P. I. '? Is he a player ? In his opinion there ⏎ is only one good team—the Borderers—in the county, and but ⏎ one competent critic of the game—himself. If rumour speaks ⏎ the truth, it is a well-known member of a prominent local club, ⏎ who some years ago came from the south with a great reputation ⏎ as a bowler; but with each succeeding season his reputation has ⏎ grown less, until now, not being able to score off his opponents on ⏎ the field with either bat or ball, he has taken to the pen, in the ⏎ hope, I suppose, of playing a winning game. Northumbrian ⏎ batsmen may not be Graces nor Stoddarts; but they are able to ⏎ hold their own with the bowlers which south have, up to now, ⏎ sent us, if we take the Borderers' "Knight of the pen" as a ⏎ specimen. |
-| 89 | 4 | 6 | It is pure moonshine for any one to talk of the Borderers as re- ⏎ presenting the best cricketing talent in the county; and no ⏎ difficulty would be experienced in getting together a much ⏎ stronger eleven than they put into the field  In fact, what ⏎ victories they have gained here have been chiefly over school ⏎ boys, and were the best team chosen to play for Northumberland ⏎ probably only one Borderer—K Spencer—would be sure of a ⏎ place in it  At the present time several prominent county gentle- ⏎ men are trying to improve cricket in these parts. Towards this ⏎ end they are inviting strong southern teams to visit them; and ⏎ sarcastic remarks about those connected with the game, and the ⏎ players, from the pen of the Borderers' superior young man will ⏎ not help them much. Perhaps, after all, it is not county so much ⏎ as afternoon tea party cricket that this critic patronises, while ⏎ his own falling off in bowling he attributes to the weakness of ⏎ local batsmen, as he can only bowl well against good men. ⏎ What a pity he cannot play in the south. ⏎ Some time ago a committee was formed with the intention of ⏎ resuscitating county cricket in Northumberland; but as the ⏎ Corporation have refused to grant a field, and negotiations with ⏎ landowners for one have fallen through, Mr R. G. Mortimer ⏎ will, I believe, call a general meeting shortly, and lay the matter ⏎ before it. ⏎ I notice that the Elswick Works Club has fixed their match with ⏎ Benwell on July 27 as Lisey's benefit game. A more capable and ⏎ painstaking professional cannot be found than Lisey, and as a ⏎ player he ranks among the best in the north. His bowling has ⏎ pulled the club through many of their engagements, and I am ⏎ sure every member will do his best to increase the fund to be ⏎ handed over to their professional, who, by his ability on the field ⏎ and conduct off, does as much as any one connected with it to ⏎ uphold its honour and dignity. ⏎ I hope my readers will not forget that the game between ⏎ South Northumberland and Elswick Works, at Gosforth, on ⏎ Saturday, is for the benefit of the professional Goodband. This ⏎ player is certainly one of the best we have ever had in the North ⏎ of England, and deserves a bumper gate. ⏎ On Saturday Stockton visited Darlington, and, thanks to ⏎ McDonald's 75 not out, defeated the home team easily. Lieut. ⏎ Coates had another day out against Durham School, and had ⏎ hard lines in missing his century by 7 runs; while his batting ⏎ was followed up by some good bowling on the part of Fergu- ⏎ son. The matches between South Shields and Tynemouth for ⏎ Copeland's benefit, furnished some good cricket, but ended in a ⏎ draw. Wallsend could do little with the bowling of Simpson (5 ⏎ for 13) and Goodband (4 for 12), and were all out for 31. What ⏎ was the matter with North Durham on Saturday ? Did they all ⏎ get the "hump" together, for there was certainly something ⏎ wrong with them. For six of them to go down without scoring re- ⏎ quires some explanation. ⏎ Sunderland, though they succeeded in beating Consett at Con- ⏎ sett, could do no better than draw on Saturday at Sunderland; ⏎ though as the full five hours were not played I believe they ⏎ intend to claim the match. One of the best performances of the ⏎ day was that of Eley in the match against the Royal Grammar ⏎ School; for after taking seven wickets for 14 runs he came out ⏎ top scorer of his side with a well-played 28. Up to the beginning ⏎ of this month he had got 57 wickets for less than 6 runs each—a ⏎ bowling feat that will take some beating. ⏎ St. George's and Northumberland met on Saturday, in fine ⏎ weather, before a small gate. Northumberland batted first, and ⏎ were got rid of very cheaply for 113. Moss took five wickets; ⏎ Bell, three; and V. Thompson, two for 1 run. Hoare batted well ⏎ for 32. On St. George's going in a complete rot took place, and ⏎ they were all out in less than an hour for 38. Not the best form ⏎ was shown. Everyone seemed to think that because Thompson ⏎ got a duck there was no necessity for their getting any either. ⏎ This won't do. Their cracks cannot come off every time, and the ⏎ rest of the team must make up their minds to do a fair share in ⏎ the run getting. The fielding on both sides was very good. |
-| 89 | 6 | 15 | Lanchester v Burnopside Hall.—At Lanchester, and ⏎ resulted in a win for the visitors.  Score:—Lanchester, ⏎ 33; Burnopside Hall, 78. |
-| 89 | 8 | 17 | HAMSTEELS.                          LANGLEY PARK. ⏎ A Bailes, b J Lowes .......... 28   J Lowes, b J H Johnson ...... 25 ⏎ A Dodds, run out .......... 4       T Eccleston, b J B Johnson 15 ⏎ J H Johnson, c & b F Moss .. 3      H Peel, c & b J B Johnson .. 14 ⏎ J Johnston, c J Lowes .......... 2  T Morland, b J Johnston .. 6 ⏎ G Fordham, b G Lowes .......... 4   J R Moss, b J B Johnson ...... 7 ⏎ W Appleby, lbw, b T Eccleston 1     Dr Graham, b J B Johnson .. 16 ⏎ R Barkas, c G Lowes .......... 5    T Dixon, b Barkas .......... 12 ⏎ G Richardson, run out .......... 5  F Moss, b J B Johnson ...... 33 ⏎ T Jones, c Morland .......... 1     E Eccleston, b J B Johnson 18 ⏎ W Bailes, b T Eccleston .......... 3 J Peel, b J H Johnson ...... 0 ⏎ H Ogle, not out .......... 6        G Lowes, not out .......... 17 ⏎        Extras .......... 8                 Extras .......... 5 ⏎        Total .......... 70                 Total .......... 168 |
-| 89 | 9 | 33 | Score:— ⏎ CONSTABLE BURTON.                           DARLINGTON. ⏎ Parke, b Lees .......... 2 H Ensor, c Parke, b Taylor 1 ⏎ Woodhouse, b Marsden .. 16 W Farrer, b Taylor ...... 1 ⏎ Crossley, b Marsden ...... 10 R Robinson, b Sharpe ...... 62 ⏎ Sharpe, b Marsden  .......... 4  W Atkinson, b Taylor  ...... 19 ⏎ Blenkinsop, b Marsden .... 33 M Marsden, b Sharpe ...... 79 ⏎ Ward, b Marsden ........ 30 J Lees, b Sharpe ........ 6 ⏎ Taylor, b Lees .......... 35 C Simpson, c Parke, b Sharpe 0 ⏎ Sharples, b Marsden ...... 16 A Robinson, b Sharpe .... 9 ⏎ Hutchinson, l b w, b Lees .. 12 J Robinson, c Crossley, b Sharpe 32 ⏎ Stockdale, b Marsden .... 0 J Sinclair, not out ........ 7 ⏎ McLaren, not out ........ 0 J Walker, b Sharpe ...... 5 ⏎       Extras  .......... 7            Extras  .......... 11 ⏎ Total .......... 165 Total .......... 232 |
-| 89 | 11 | 50 | Score:— ⏎ BELSAY.                              WOOLSINGTON. ⏎ A G Firth, l b w, b Walsham 8 C Clevely, c Pullan, b Atkin- ⏎ W J Robson, c sub, b Wals- son .......... 0 ⏎ ham .......... 0 J Kipling, b Pullan ...... 1 ⏎ R Tulip, b Worth .......... 21    C L Bell, b Pullan .......... 11 ⏎ A Pullan, run out ........ 42 J C Walsham, c Atkinson, b ⏎ T Davidson, c Bell, b Walsham 0 Pullan .......... 1 ⏎ T W Atkinson, b Worth .... 2 C S Coxe, c Richardson, b ⏎ R Pye, c Clevely, b Walsham 1 Atkinson ........ 15 ⏎ W Richardson, b Walsham 9 W Pearson, b Atkinson .... 0 ⏎ F Dean, b Walsham ...... 5 W Hunter, run out ...... 3 ⏎ E Best, c Bell, b Walsham.. 9 T Worth, b Atkinson ...... 6 ⏎ G McNair, not out ........ 0 E Rotchester, c Davidson, ⏎                                      b Atkinson ........ 3 ⏎                                    T W Pearson, b Pullan .... 0 ⏎                                    T White, not out ........ 0 ⏎ Extras .......... 11 Extras .......... 6 ⏎ Total ..........108 Total .......... 46 ⏎ CONSETT WEDNESDAY v. CHESTER-LE- ⏎ STREET WEDNESDAY. ⏎ Beautiful weather favoured this match, which came off ⏎ at Chester-le-Street yesterday. Both teams were fairly ⏎ strong, especially in bowling, which held the upper hand ⏎ all through—a fact in great part due to the crumbling ⏎ wicket. Child both bowled and batted well for the home ⏎ club; while James and Joseph Andrews batted and bowled ⏎ in good form for Consett, who won an interesting game ⏎ by 17 runs. Score:— |
-| 89 | 42 | 109 | H J Salmon, c Fust, b Mortimer .......... 7 |
-| 89 | 44 | 113 | Extras .......... 50 |
-| 89 | 45 | 115 | NORTHERN NOMADS. ⏎ 1st innings. 2nd innings. ⏎ F C H Clayton, b Guttridge ...... 21 b Guttridge ...... 10 ⏎ H C Mortimer, b Guttridge ...... 12 b Guttridge ...... 6 ⏎ H E Severn, b Walters .......... 3 c and b Guttridge .. 9 ⏎ H Jenner Fust, b Guttridge ...... 0 c Farmer, b Mewburn 2 ⏎ P Ashworth, b Guttridge  .. .. .. 40          c Butler, b Mewburn  .. 14 ⏎ H C Armstrong, b Walters ........ 0 c Butler, b Mewburn 4 ⏎ C Jordan, b Walters .......... 3 run out .......... 2 ⏎ P H Morton, b Robertson ........ 29 not out .......... 4 ⏎ J S Ashworth, b Robertson ...... 0 st Salmon, b Mewburn 0 ⏎ W Garnett, b Guttridge ........ 3 b Mewburn ...... 0 ⏎ R E Heane, not out .......... 8 absent .......... ⏎ Extras .......... 26 Extras .......... 1 ⏎ Total ..........145 Total .......... 49 |
-| 106 | 3 | 4 | T. H. Williams, c Ridgeway, L. T. C. Lewis, not out .. 7 ⏎   b Webster .. .. .. 4 H. Bishop, ⏎ W. Pitt, b Pritchard .. .. 49 A. Pritchard, ⏎ P. Levason, b Morgan .. 4 A. Fry, ⏎ A. Rogers, b Bishop .. 11      F. Webster,        Did not ⏎ G. Miles, c Pritchard, b Lord Burt,          bat. ⏎   Bishop .. .. .. 0 J. Prosser, ⏎ H. Lowe, b Lewis .. .. 0 R. Ridgeway, ⏎ Wm Miles, b Lodge .. .. 12 J. Johnstone, |
-| 106 | 5 | 17 | DILWYN v SHOBDON.—Played at Shobdon, on Saturday, ⏎ resulting in a win for the latter by four runs on the first ⏎ innings, though time alone saved them from defeat in the ⏎ end. For Dilwyn, Dr Hall batted steadily and carried ⏎ his bat throughout each innings, while Andrews took 11 ⏎ wickets in the match and contributed 22 by some very hard ⏎ hitting in the second innings. Score :— ⏎                                 1st innings.    DILWYN.    2nd innings. ⏎ T. L. Hall, not out .. .. 13 not out .. .. 17 ⏎ H. J. Andrews, b Smith .. .. 0 c Jenkins, b Smith .. 22 ⏎ Rev J. Basker, b Smith .. 1 ⏎ J. Carson, b Smith .. .. 0 run out .. .. 2 ⏎ J. Simmonds, run out .. .. 0 run out .. .. 2 ⏎ K. Auchmuty, c Sankey, b |
-| 106 | 11 | 61 | A. Newman, not out .. .. 2 c Wiltshire, b Beach .. 1 ⏎ Extras  .. .. .. .. 15        Extras  .. .. 5 ⏎   80   *42 ⏎                                 1st innings.    HAREWOOD END.    2nd innings. ⏎ E. C. Muxloe, b Giles .. .. 3 c Masters, b Adams.. 7 ⏎ C. Scudamore, b Giles .. .. 0 c Noakes, b Giles .. 3 ⏎ Dr Black, b Giles .. .. .. 0 b Adams .. .. .. 2 ⏎ A. Rooker, not out .. .. .. 16 b Giles .. .. .. 0 ⏎ W. Wiltshire, b Giles .. .. 0 st Gammidge,bEckley 14 ⏎ W. Beach, c Master, b Giles .. 1 b Giles .. .. .. 25 ⏎ Rev. A. H. Mynors, b Eckley .. 0 b Giles .. .. .. 1 ⏎ H. P. Walker, run out .. .. 0 b Adams .. .. .. 13 ⏎ J. Miles, b Giles .. .. .. 0 c Eckley, b Giles .. 2 ⏎ W. Banks, l b w, b Eckley .. 1 not out .. .. .. 1 ⏎ C. Price, b Giles .. .. .. 5 not out .. .. .. 0 ⏎   Extras .. .. .. .. 11   Extras .. .. 15 ⏎   36   83 |
-| 106 | 15 | 83 | PRESTEIGN.                            WORCESTER ST. JOHN'S. ⏎ F. L. Evelyn (captain).               W. A. Young (captain). ⏎ E. C. Evelyn.                         A. W. Isaac. ⏎ Rev. H. O. Green-Price.               H. C. Isaac. ⏎ Rev. A. Green-Price.                  E. G. M. Carmichael. ⏎ Whitmore Green-Price.                 H. V. Plum. ⏎ Philip Davies.                        R. M. M. Beach-Hicks. ⏎ G. W. Haines.                         E. Poole. ⏎ C. W. Gammidge.                       W. J. Curtis. ⏎ W. T. Williams.                       J. S. L. Dodson. ⏎ W. Thomas.                            J. W. Lightwood. ⏎ W. Burt.                              H. A. Leggott. ⏎ W. White.                             E. L. Harkness. ⏎ E. H. Greenly                         J. Walker. |
-| 106 | 16 | 97 | Ross Newbery. |
-| 244 | 13 | 17 | Extras.................... 11               Extras.................... 19 |
-| 244 | 22 | 29 | J. Koolhoven b Powys-Keck.... 4 b Foley.......................... 0 ⏎ D. Vander Berg b Foley............ 7 not out.......................... 8 ⏎ F. W. Sikman c Simpson b ⏎    Foley....................................... 8 b Foley.......................... 0 ⏎ Extras.................... 16               Extras.................... 2 |
-| 244 | 24 | 36 | CLUB AND GROUND.                        BROMSGROVE. ⏎ Bowley lbw b Sandford ... 65          R. Perkins st Straw b ⏎ Burrows b J. E. Perkins .. 89            Burrows ................... 16 ⏎ Hunt b J. E. Perkins .... 9           Rolleston b Burrows .... 0 ⏎ Straw lbw b Rolleston .... 5          W. H. Scott c Wallace b ⏎ W. S. Caldwell c Rolles-                 Hunt .......................... 31 ⏎    ton b E. Perkins ... 29            J. G. Green b Burrows .. 0 ⏎ Rev. F. A. Bickmore not               J. R. Harrison b Burrows 2 ⏎    out .......................... 24  C. R. Leeson c Caldwell b ⏎ H. P. Onslow b E. Perkins 17             Burrows ................... 35 ⏎                                       J. E. Perkins not out .... 26 |
-| 244 | 25 | 45 | Rev. H. J. Ferrall  \ |
-| 244 | 26 | 46 | E. Sandford          } did ⏎ G. H. Steele        / not ⏎                       bat. ⏎ Extras .................. 19  Extras .................. 7 ⏎                     *258                        117 ⏎   * Innings declared closed. |
-| 244 | 27 | 53 | o.  m.  r.  w.                  o.  m.  r.  w. ⏎ Burrows ........... 30  14  52   5 \| Bowley .............  8   1  15   0 |
-| 244 | 28 | 57 | o.  m.  r.  w.                  o.  m.  r.  w. ⏎ Rolleston ......... 18   1  41   1 \| E. Perkins ... 17.3   0  66   1 ⏎ Harrison ............  4   0  25   0 \| Steele ..............  4   0  20   0 ⏎ J. E. Perkins ..... 19   3  64   2 \| Sandford ........ 12   4  22   1 |
-| 244 | 34 | 72 | H. Walt b Morgans .................... 0 b Chadd ........................ 0 |
-| 244 | 38 | 82 | W. Somers c Walt b Hon. W. Coventry .. 0 |
-| 244 | 43 | 91 | 46 ⏎ CATHEDRAL GUILD v. MR. CONACHER'S XI.— ⏎ Played at Diglis, on Saturday, and resulted in a ⏎ decisive win for the Guild by 46 runs. The scratch ⏎ eleven, winning the toss, elected to bat, but, with the ⏎ exception of Mr. C. Riley, could make no stand ⏎ against the bowling of S. Smith and Phillips, the ⏎ former taking four wickets for 15, and the latter six ⏎ for 21. The total absence of extras proved that ⏎ Harford as the wickets was well up to his work. On ⏎ going to bat, the Guild fared badly, no one reaching ⏎ double figures till the eighth wicket was down, but ⏎ Walker, Darby, and Morgan put a different com- ⏎ plexion on the game, the captain playing extremely ⏎ well for his 22. Next Saturday the Guild play their ⏎ last fixture with St. John's at Diglis. Score:— ⏎ 	GUILD.				CONACHER'S XI. ⏎ Bartlett b Cross ............... 5	Sandford b Smith ........... 7 ⏎ Rushton b Thorpe ............ 1	J. Harlow b Phillips ....... 8 ⏎ S. Smith stumped ............ 7	C. Riley b Smith ............ 12 ⏎ Harford c Conacher b		Telfer b Phillips ............ 5 ⏎    Thorpe ........................... 6	Braithwaite c Cullis b ⏎ Wall b Cross .................... 1	   Phillips ........................ 1 ⏎ W. Blair run out .............. 1	Thorpe b Phillips ........... 0 ⏎ Phillips b Caldwell .......... 4	Caldwell b Phillips ........ 1 ⏎ H. Cullis b Sandford ....... 4	Conacher c and b Phillips 0 ⏎ Watkins (capt.) b Brath-		Shrimpton c Cullis b ⏎    waite ............................. 22	   Smith ............................ 0 ⏎ Darby c Braithwaite b		Cross b Smith ................ 1 ⏎    Thorpe ........................... 12	Lunn not out ................... 1 ⏎ Morgan not out ............... 10 ⏎ Extras ............... 7	Extras ............... 0 ⏎                      ---				     --- ⏎                       82				      36 ⏎  ⏎ BOUGHTON PARK v. MALVERN LONG VACATION.— ⏎ Played at the County Ground on Saturday, and ⏎ resulted in a win for the home team. Score:— ⏎ 	MALVERN L. V.			BOUGHTON PARK. ⏎ H. V. Plum c and b C. W.	G. R. B. Martin b ⏎    Bennett ........................... 44	   Boucher ...................... 58 ⏎ E. Beecher c G. Martin b	E. G. M. Carmichael lbw ⏎    Beach Hicks ................... 0	   b Willoughby .............. 52 ⏎ P. Lushington b Beach		Rev. C. W. Bennett b ⏎    Hicks .............................. 4	   Lushington .................. 51 ⏎ M. L. Banks lbw b G.		Rev. C. F. Bennett b ⏎    Martin ............................ 4	   Lushington .................. 33 ⏎ T. M. Pike b H. Bennett .. 32	H. G. Isaac b M. L. Banks  3 ⏎ C. Smith b G. Martin ....... 26	Hon. R. Coventry b M. L. ⏎ E. W. Neale b H. Bennett  9	   Banks ..............................  0 ⏎ Willoughby b H. Bennett  16	R. M. Beach Hicks c ⏎ A. L. Waugh b H. Bennett  0	   Boucher b Lushington  0 ⏎ Robinson not out ............. 0	E. P. Gem c Plum b ⏎ 					   Lushington .....................  0 ⏎ 					Rev. W. C. Melville not ⏎ 					   out ..................................  2 ⏎ 					J. V. Isaac b M. L. Banks  4 ⏎ Extras ........ 31	Extras ........ 9 ⏎                    ---				     --- ⏎                    187				     222 ⏎  ⏎ Mr. R. B. Porch, late of Malvern College, ⏎ who plays for Somerset, is tenth in the batting averages ⏎ of that club with an average of 16.11. He has scored ⏎ 203 in 14 innings. ⏎  ⏎ St. John's, in their match on Thursday at Boughton, ⏎ against the Club and Ground, took a strong lead after ⏎ going in first. They made a capital stand, although ⏎ the bowling against them was rather warm. Burrows, ⏎ Willoughby, and Ryder shared between them what ⏎ wickets fell, before Mr. Young declared with nine ⏎ wickets down. Mr. H. V. Plum batted very steadily ⏎ for 48. Messrs. Curtis and Mansell also performed ⏎ creditably, and 123 was the total. This score looked ⏎ like being wiped off, for Burrows was in his smiting ⏎ humour and hit up 57 in lively fashion. The County ⏎ lot were only 13 behind and six wickets down when ⏎ time put a stop to proceedings. ⏎  ⏎ Mr. E. P. Gem bossed the team very well, and I ⏎ should think he has acted in a similar capacity before, ⏎ although I have not known him do so. ⏎  ⏎ It was rather funny that Straw should have been ⏎ objected to by the St. John's captain, because I have ⏎ an inkling that he has resorted to similar measures ⏎ before, viz., when he has been short of players he has ⏎ done the best he could to fill the vacancies. Although ⏎ he had a right to object to Straw, who had not fielded, ⏎ I think he might have given way, but I suppose it ⏎ was his customary zeal in trying to win the match that ⏎ made him forget previous circumstances. |
-| 244 | 44 | 128 | The improved state of the ground struck me as soon ⏎ as I got there. I subsequently learned that the ⏎ brothers J. E. and E. Perkins, both of whom are ⏎ independent gentlemen, set to work and levelled 14,000 ⏎ feet with their own hands last winter. This sub- ⏎ stantiates what I have said of them before, that they ⏎ are the right men in the right place. This is ⏎ enthusiasm indeed, as those who have had a spell at ⏎ that sort of work know very well. The wicket was a ⏎ perfect one, and, after all the runs which were made, ⏎ was just as good at the close. |
-| 244 | 45 | 129 | I had forgotten to say that there is about £45 yet ⏎ to be got to clear the pavilion debt, and I notice a match ⏎ will be played there between 22 ladies and 11 gentle- ⏎ men. This ought to wipe some of it off, for the ⏎ tickets are going off well. If the weather is fine there ⏎ will be a good gate and plenty of fun. |
-| 247 | 1 | 1 | COUNTY WICKLOW v. LAND COMMISSION.—This match ⏎ was played at Bray, and resulted in a win for County ⏎ Wicklow by 129 runs. Score:— |
-| 247 | 3 | 12 | H. S. Brown c Le Fanu  A. E. White not out... 4 ⏎ b Howard ... ... 2     S. J. Gilligan c Welles- ⏎ C. V. Rooke c Welles-    ley b Blount ... ... 2 ⏎ ley b Blount ... 5     S. R. Saunderson c Le ⏎ F. Crosbie b Howard 8    Fanu b Blount ... 2 ⏎ W. M'Alister b         G. A. Swain absent ⏎ Howard ... ... 0       hurt ⏎ W. J. Shaw b Howard 0  Extras ... ... 10 ⏎ W. E. Callan c and b     - ⏎ Howard ... ... 3       Total ... ... 41 ⏎ DUNDRUM v. PEMBROKE.—This match was played on ⏎ the Dundrum ground, and resulted in a draw, very ⏎ much in favour of Dundrum. Score:— |
-| 247 | 6 | 33 | J. M. Magee not out... 40 T. Watters b Brown- ⏎ J. Watters b B. Hamil-   ing ... ... ... 3 ⏎ ton ... ... ... 11     A. West b Browning... 0 ⏎ P. Mossop c Kirkpat-   C. Mitchell c Hamilton ⏎ rick b Perrott ... 1   b Browning ... ... 0 ⏎ F. Procter c Walker b  P. Grant } To ⏎ Perrott ... ... 1      S. Boylan } bat ⏎ H. Thornton c Walker     Extras ... ... 11 ⏎ b Browning ... 12        - ⏎ B. Robinson b Brown-     Total (for 8 wkts) ... 81 ⏎ ing ... ... ... 2 ⏎ DUBLIN Y.M.C.A. C.C., LOWER ABBEY STREET.- ⏎ Special match practices Wednesday and Friday on ⏎ Public Cricket Ground. Members and friends please ⏎ attend.-H. Chandler, hon. sec., &c. ⏎ FIXTURES. ⏎ June 12-Leinster v. Athy. Rathmines. ⏎ June 12-Co. Clare v. St. Flannan's College. Claureen. ⏎ June 12—County Meath v. Pembroke. Navan. ⏎ June 13-County Meath v. Dublin Garrison. Navan. ⏎ June 13-Phoenix v. Athy. Phoenix ground. ⏎ June 13, 14, and 15-Dublin University v. Leicester- ⏎ ROYAL MUNSTER FUSILIERS V ARMY SERVICE CORPS. ⏎ BATTING EXTRAORDINARY-THE RECORD BEATEN. ⏎ Captain W. Caspe Oates, Royal Munster Fusiliers, ⏎ the popular Captain of the Curragh District C.C., and ⏎ Private Fitzgerald, of the same battalion, yesterday ⏎ had the distinction of topping the batting record by ⏎ compiling the immense score of 623 runs during their ⏎ partnership, and as both batsmen were not out at the ⏎ call of "time," when they seemed good for another 600, ⏎ it is impossible to estimate what might have happened ⏎ had the game been prolonged. The building up of this ⏎ huge score occupied exactly 4½ hours, yielding an ave- ⏎ rage of 131 runs per hour. 605 is supposed to have been ⏎ the previous record, that being the score credited to ⏎ Messrs A. H. Trevor and G. F. Vernon in a match, ⏎ Orleans Club v Rickley Green, some years ago, but it is ⏎ understood both batsmen were "out." Captain Oates, ⏎ who has done so much for cricket, especially for the ⏎ ground on which the immense score has been compiled, ⏎ richly merits the distinction of having contributed the ⏎ lion's share towards this remarkable performance, and ⏎ it bears eloquent testimony to the value of the improve- ⏎ ments to the ground inaugurated by him eight months ⏎ ago, that this new record score should have followed so ⏎ closely the score of over 400 runs, recently made by the ⏎ Curragh District against Dublin University. Score:- ⏎ ARMY SERVICE CORPS. ⏎ S.S.M. M'Bride run     Corporal Gooding not ⏎ out ... ... ... 0      out ... ... ... 3 ⏎ Private Rowley b       S.S. Geast b Broad- ⏎ Broadway ... ... 8     way ... ... ... 0 ⏎ C.S.M. Flood b Broad-  Driver Biddle b Broad- ⏎ way ... ... ... 20     way ... ... ... 4 ⏎ C. H. Lewis c Rickard  Private Perry b Broad- ⏎ b Fitzgerald ... ... 1 way ... ... ... 0 ⏎ C. S. M. Frost b Broad- Private Lane absent... - ⏎ way ... ... ... 6      Extras ... ... 5 ⏎ Driver M'Vicar b         - ⏎ Broadway ... ... 0       Total ... ... 52 ⏎ ROYAL MUNSTER FUSILIERS. ⏎ Captain W. Caspe Oates not out ... ... 313 ⏎ W. A. Hutchinson b Lewis ... 28 ⏎ Private Fitzgerald not out ... ... 227 ⏎ C. M. Jervis } ⏎ G. A. Webb } ⏎ Major Clough } ⏎ V. Rickard } To bat ⏎ Sergeant Ashleigh } ⏎ Sergeant Broadway } ⏎ Private Brough } ⏎ Private O'Neill } ⏎ Extras ... ... ... ... 30 ⏎ Total ... ... ... 598 ⏎ IRISH CRICKET UNION. ⏎ A meeting of the committee of the Leinster branch of ⏎ the Irish Union was held last evening in the Wicklow ⏎ Hotel, when there were present:-Mr C. W. Frizell (in the ⏎ chair), Mr F. Stokes (Dundrum), Mr H. Thornton (Pem- ⏎ broke), Mr C. Mitchell (Pembroke), Mr J. Cotter (Dun- ⏎ drum), Mr F. H. Browning (Dublin University), hon. ⏎ sec. ; Mr J. Foxall (Leinster), hon. treasurer. Mr ⏎ Foxall announced that the receipts at the recent Gentle- ⏎ men of Ireland v M.C.C. match amounted to £52, and ⏎ after the discharge of all liabilities a balance of close on ⏎ £30 remained to the credit of the union-a very satis- ⏎ factory state of affairs. The Junior Cup competition ⏎ was discussed, and it was decided that clubs, in order ⏎ to be eligible, should be affiliated with the Leinster ⏎ branch by July 1st. Entries for the cup close on July ⏎ 14th. ⏎ RICHMOND ASYLUM V. OLD GALWEGIANS.-This ⏎ match was played on the Richmond ground on Tuesday ⏎ evening, and resulted in an easy win for the visitors by ⏎ 7 wickets and 38 runs. R. Moriarty batted well for 23, ⏎ as did Collison and Rowan for the Old Galwegians. ⏎ Score- ⏎ RICHMOND ASYLUM. ⏎ Captain M'Cann b R.    T. Byrne c Rowan b ⏎ Rowan ... ... 5        Johnson ... ... 4 ⏎ Attendant P. Baker c   Attendant O'Brien c ⏎ Collison b Rowan ... 4 Johnson b Collison 5 ⏎ Attendant W. Baker c   S. Kellett c and b ⏎ Rowan ... ... ... 6    Johnson ... ... 9 ⏎ Dr. Brown b Rowan ... 0 C. M. Henchy not out 3 ⏎ J. Hanraad b Rowan... 0  Extras ... ... 2 ⏎ W. M'Auley b Rowan 2     - ⏎ R. Moriarty c and b      Total ... ... 63 ⏎ Johnson ... ... 23 ⏎ OLD GALWEGIANS. ⏎ H. Collison not out ... 45 S. B. Murray, F. } ⏎ C. M. Price l b w b      M. Hodson, B. } ⏎ Browne ... ... 0       Irwin, and H. S. } To ⏎ T. Rowan c Moriarty      Lever } bat ⏎ b Browne ... ... 27      Extras ... ... 4 ⏎ R. P. Rowan c W.         - ⏎ Baker b P. Baker ... 8   Total (for 3 wkts) 101 ⏎ shire. Leicester. |
-| 247 | 7 | 92 | LEINSTER v. ATHY.—Athy paid a visit to Leinster yes- ⏎ terday, and made a very creditable show against a fairly ⏎ strong team of the home club. With the exception of a ⏎ couple of very heavy showers, the day was fine, and with ⏎ the wicket playing well some interesting batting was ⏎ witnessed. Score:— |
-| 247 | 9 | 103 | J. Curran c Keys b     C. W. Frith did not bat ⏎ Pennycook ... ... 41   Rev. W. Birrell c Flem- ⏎ J. W. Walsh c E. Ex-     ing b Keys ... ... 6 ⏎ ham b Fitzgerald ... 4 J. J. Richardson did ⏎ J. H. Smith c E. Exham   not bat ⏎ b Fleming ... ... 59   R. Stuart b Pennycook 3 ⏎ R. H. Lambert st       R. Rooke not out ... 6 ⏎ Hannon b Fleming... 33   Extras ... ... 13 ⏎ G. T. Keating c sub. b   - ⏎ Keys ... ... ... 39      Total (for 8 wkts) 215 ⏎ W. J. Jameson b Keys 11 ⏎ MELRONE v. CLONTARF.—This match, which was ⏎ fixed for the 15th inst., has been declared off owing to ⏎ the latter club being unable to raise a team on account ⏎ of the College races. |
-| 247 | 12 | 114 | June 15—Fermoy College v. Doneraile, Doneraile Park. ⏎ June 15—Phoenix v. Pembroke, Phoenix ground. ⏎ June 15—Civil Service v. Dundrum, C. N. ground. ⏎ June 15—Land Commission v. St. Columba's College, ⏎ Rathfarnham. ⏎ June 15—University Second XI. v. Great Southern and ⏎ Western Railway, College Park. |
+| — | — | — | — |
 
 ## Arithmetic flags
 
@@ -1359,74 +1318,67 @@ Sum of scores ≠ printed total — compositor error OR misread digit. Check the
 
 ## Page notes
 
-- page 1: reference: qwen-1939 (elected over kimi-1939)
-- page 2: reference: qwen-1939 (elected over kimi-1939)
-- page 4: reference: qwen-1939 (elected over kimi-1939)
-- page 5: reference: qwen-1939 (elected over kimi-1939)
-- page 6: reference: qwen-1939 (elected over kimi-1939)
-- page 7: reference: qwen-1939 (elected over kimi-1939)
-- page 8: reference: qwen-1939 (elected over kimi-1939)
-- page 10: reference: minimax-1939 (elected over kimi-1939)
-- page 11: reference: qwen-1939 (elected over kimi-1939)
-- page 12: reference: minimax-1939 (elected over kimi-1939)
-- page 13: reference: qwen-1939 (elected over kimi-1939)
-- page 14: reference: qwen-1939 (elected over kimi-1939)
-- page 15: reference: qwen-1939 (elected over kimi-1939)
-- page 16: reference: qwen-1939 (elected over kimi-1939)
-- page 17: reference: qwen-1939 (elected over kimi-1939)
-- page 18: reference: qwen-1939 (elected over kimi-1939)
-- page 19: reference: qwen-1939 (elected over kimi-1939)
-- page 20: reference: minimax-1939 (elected over kimi-1939)
-- page 20: qwen-1939: sections reordered to match reference order
-- page 21: reference: minimax-1939 (elected over kimi-1939)
-- page 23: reference: qwen-1939 (elected over kimi-1939)
-- page 24: reference: qwen-1939 (elected over kimi-1939)
-- page 25: reference: qwen-1939 (elected over kimi-1939)
-- page 26: reference: minimax-1939 (elected over kimi-1939)
-- page 27: reference: qwen-1939 (elected over kimi-1939)
-- page 28: reference: minimax-1939 (elected over kimi-1939)
-- page 29: reference: qwen-1939 (elected over kimi-1939)
-- page 30: reference: qwen-1939 (elected over kimi-1939)
-- page 32: reference: minimax-1939 (elected over kimi-1939)
-- page 33: reference: minimax-1939 (elected over kimi-1939)
-- page 34: reference: minimax-1939 (elected over kimi-1939)
-- page 36: reference: minimax-1939 (elected over kimi-1939)
-- page 38: reference: minimax-1939 (elected over kimi-1939)
-- page 39: reference: qwen-1939 (elected over kimi-1939)
-- page 40: reference: qwen-1939 (elected over kimi-1939)
-- page 41: reference: qwen-1939 (elected over kimi-1939)
-- page 42: reference: qwen-1939 (elected over kimi-1939)
-- page 43: reference: qwen-1939 (elected over kimi-1939)
-- page 44: reference: qwen-1939 (elected over kimi-1939)
-- page 45: reference: qwen-1939 (elected over kimi-1939)
-- page 46: reference: qwen-1939 (elected over kimi-1939)
-- page 48: reference: qwen-1939 (elected over kimi-1939)
-- page 49: reference: qwen-1939 (elected over kimi-1939)
-- page 50: reference: qwen-1939 (elected over kimi-1939)
-- page 51: reference: qwen-1939 (elected over kimi-1939)
-- page 51: kimi-1939: dropped (quick_ratio < 0.5)
-- page 51: minimax-1939: dropped (quick_ratio < 0.5)
+- page 1: reference: qwen (elected over kimi)
+- page 2: reference: qwen (elected over kimi)
+- page 4: reference: qwen (elected over kimi)
+- page 5: reference: qwen (elected over kimi)
+- page 6: reference: qwen (elected over kimi)
+- page 7: reference: qwen (elected over kimi)
+- page 8: reference: qwen (elected over kimi)
+- page 10: reference: minimax (elected over kimi)
+- page 11: reference: qwen (elected over kimi)
+- page 12: reference: minimax (elected over kimi)
+- page 13: reference: qwen (elected over kimi)
+- page 14: reference: qwen (elected over kimi)
+- page 15: reference: qwen (elected over kimi)
+- page 16: reference: qwen (elected over kimi)
+- page 17: reference: qwen (elected over kimi)
+- page 18: reference: qwen (elected over kimi)
+- page 19: reference: qwen (elected over kimi)
+- page 20: reference: minimax (elected over kimi)
+- page 20: qwen: sections reordered to match reference order
+- page 21: reference: minimax (elected over kimi)
+- page 23: reference: qwen (elected over kimi)
+- page 24: reference: qwen (elected over kimi)
+- page 25: reference: qwen (elected over kimi)
+- page 26: reference: minimax (elected over kimi)
+- page 27: reference: qwen (elected over kimi)
+- page 28: reference: minimax (elected over kimi)
+- page 29: reference: qwen (elected over kimi)
+- page 30: reference: qwen (elected over kimi)
+- page 32: reference: minimax (elected over kimi)
+- page 33: reference: minimax (elected over kimi)
+- page 34: reference: minimax (elected over kimi)
+- page 36: reference: minimax (elected over kimi)
+- page 38: reference: minimax (elected over kimi)
+- page 39: reference: qwen (elected over kimi)
+- page 40: reference: qwen (elected over kimi)
+- page 41: reference: qwen (elected over kimi)
+- page 42: reference: qwen (elected over kimi)
+- page 43: reference: qwen (elected over kimi)
+- page 44: reference: qwen (elected over kimi)
+- page 45: reference: qwen (elected over kimi)
+- page 46: reference: qwen (elected over kimi)
+- page 48: reference: qwen (elected over kimi)
+- page 49: reference: qwen (elected over kimi)
+- page 50: reference: qwen (elected over kimi)
+- page 51: reference: qwen (elected over kimi)
+- page 51: kimi: dropped (quick_ratio < 0.5)
+- page 51: minimax: dropped (quick_ratio < 0.5)
 - page 51: single-source (no usable runs); reference copied through
-- page 52: reference: qwen-1939 (elected over kimi-1939)
-- page 57: reference: qwen-1939 (elected over kimi-1939)
-- page 58: reference: minimax-1939 (elected over kimi-1939)
-- page 59: reference: minimax-1939 (elected over kimi-1939)
-- page 60: reference: qwen-1939 (elected over kimi-1939)
-- page 61: reference: qwen-1939 (elected over kimi-1939)
-- page 62: reference: qwen-1939 (elected over kimi-1939)
-- page 63: reference: minimax-1939 (elected over kimi-1939)
-- page 66: reference: minimax-1939 (elected over kimi-1939)
-- page 68: reference: qwen-1939 (elected over kimi-1939)
-- page 70: reference: qwen-1939 (elected over kimi-1939)
-- page 71: reference: qwen-1939 (elected over kimi-1939)
-- page 72: reference: qwen-1939 (elected over kimi-1939)
-- page 73: reference: qwen-1939 (elected over kimi-1939)
-- page 74: reference: qwen-1939 (elected over kimi-1939)
-- page 77: reference: qwen-1939 (elected over kimi-1939)
-- page 82: reference: gemini-31-pp (elected over qwen3.5:397b)
-- page 82: qwen3.5:397b: dropped (quick_ratio < 0.5)
-- page 89: reference: minimax-m3 (elected over qwen3.5:397b)
-- page 106: reference: minimax-m3 (elected over qwen3.5:397b)
-- page 190: reference: minimax-m3 (elected over qwen3.5:397b)
-- page 244: reference: gemini-31-pp (elected over qwen3.5:397b)
-- page 247: reference: minimax-m3 (elected over qwen3.5:397b)
+- page 52: reference: qwen (elected over kimi)
+- page 57: reference: qwen (elected over kimi)
+- page 58: reference: minimax (elected over kimi)
+- page 59: reference: minimax (elected over kimi)
+- page 60: reference: qwen (elected over kimi)
+- page 61: reference: qwen (elected over kimi)
+- page 62: reference: qwen (elected over kimi)
+- page 63: reference: minimax (elected over kimi)
+- page 66: reference: minimax (elected over kimi)
+- page 68: reference: qwen (elected over kimi)
+- page 70: reference: qwen (elected over kimi)
+- page 71: reference: qwen (elected over kimi)
+- page 72: reference: qwen (elected over kimi)
+- page 73: reference: qwen (elected over kimi)
+- page 74: reference: qwen (elected over kimi)
+- page 77: reference: qwen (elected over kimi)

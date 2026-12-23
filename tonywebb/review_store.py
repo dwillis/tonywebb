@@ -524,7 +524,7 @@ def import_sources(store: ReviewStore, manifest_path: Path):
             raise ValueError(f"No baseline transcripts found in {baseline_dir}; import cancelled")
         logs = {}
         labels = set(profile.get("conflict_labels", []))
-        log_path = root / profile.get("conflicts", "reconcile_conflicts.jsonl")
+        log_path = root / profile.get("conflicts", str(collection.conflicts_path))
         if log_path.exists() and labels:
             for line_no, line in enumerate(log_path.open(encoding="utf-8"), 1):
                 if not line.strip():

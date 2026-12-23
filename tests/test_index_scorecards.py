@@ -170,5 +170,5 @@ class TestEndToEnd:
                 "--output", str(out_csv),
             ])
 
-        raw_log = tmp_path / "raw_responses_scorecard_index_fake-model.jsonl"
+        raw_log = tmp_path / "data" / "1895" / "raw_responses" / "raw_responses_scorecard_index_fake-model.jsonl"
         assert raw_log.exists()

@@ -306,7 +306,7 @@ class TestRunPagesFilterCLI:
         truth_path, model_path = self._setup(tmp_path)
         monkeypatch.chdir(tmp_path)
         run(_make_ns(csv_path=str(model_path), truth=str(truth_path), pages="1"))
-        report = (tmp_path / "eval_test.md").read_text()
+        report = (tmp_path / "data" / "1895" / "eval" / "eval_test.md").read_text()
         assert "Restricted to pages [1]" in report
 
     def test_pages_filter_with_no_matching_truth_rows_exits(self, tmp_path, monkeypatch):
@@ -348,7 +348,7 @@ class TestRunContentTypesFilterCLI:
         truth_path, model_path = self._setup(tmp_path)
         monkeypatch.chdir(tmp_path)
         run(_make_ns(csv_path=str(model_path), truth=str(truth_path), content_types="statistics"))
-        report = (tmp_path / "eval_test.md").read_text()
+        report = (tmp_path / "data" / "1895" / "eval" / "eval_test.md").read_text()
         assert "Restricted to content type(s) ['statistics']" in report
 
     def test_content_types_filter_case_insensitive(self, tmp_path, monkeypatch, capsys):
@@ -369,7 +369,7 @@ class TestRunContentTypesFilterCLI:
         truth_path, model_path = self._setup(tmp_path)
         monkeypatch.chdir(tmp_path)
         run(_make_ns(csv_path=str(model_path), truth=str(truth_path), content_types="statistics"))
-        assert (tmp_path / "eval_test.md").exists()
+        assert (tmp_path / "data" / "1895" / "eval" / "eval_test.md").exists()
 
 
 class TestLabel:

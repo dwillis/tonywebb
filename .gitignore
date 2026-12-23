@@ -14,13 +14,13 @@ wheels/
 
 # Generated data and bulky artifacts — organized under folders but not tracked
 # (regenerable by re-running the tonywebb CLI, or local-only reference images)
-raw_responses/
-jpgs/
-older/
+data/*/raw_responses/
+data/*/images/
+data/*/older/
 # docs/ holds local reference material; only the plans are tracked
 docs/*
 !docs/plans/
-stats/scorecards_*.json
+data/*/stats/scorecards_*.json
 
 *.DS_Store
 

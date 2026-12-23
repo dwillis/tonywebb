@@ -13,6 +13,8 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+from . import config
+
 
 def normalize_apostrophes(name: str) -> str:
     return name.replace("‘", "'").replace("’", "'").replace("“", '"').replace("”", '"')
@@ -182,11 +184,14 @@ def register_parser(subparsers):
         "clubs",
         help="Generate clubs.csv (canonical team names + aliases) from match_index_*.csv files.",
     )
-    p.add_argument("--pattern", default="match_index_*.csv")
+    config.add_collection_arg(p)
+    p.add_argument("--pattern", default=None,
+                   help="Glob of model indexes (default: the collection's indexes/match_index_*.csv).")
     p.add_argument("--output", "-o", default="clubs.csv")
     p.set_defaults(func=run)
     return p
 
 
 def run(args) -> None:
-    generate_clubs(args.pattern, args.output)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    generate_clubs(args.pattern or collection.index_pattern, args.output)

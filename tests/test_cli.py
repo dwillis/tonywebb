@@ -40,14 +40,15 @@ class TestSubcommandsRegistered:
 
 
 class TestBackwardCompatibleDefaults:
-    """Default output filenames must match the pre-refactor scripts so
-    existing match_index_*.csv / player_stats_*.json files stay comparable."""
+    """Path defaults are None at parse time and resolved in run() from
+    --collection (see config.Collection); model defaults are unchanged."""
 
     def test_extract_matches_default_model(self):
         parser = build_parser()
         args = parser.parse_args(["extract-matches"])
         assert args.model == "qwen3.5:397b-cloud"
-        assert args.input == "full_text_output_gemini31pro.txt"
+        assert args.input is None
+        assert args.collection is None
 
     def test_extract_stats_default_model(self):
         parser = build_parser()
@@ -78,20 +79,21 @@ class TestBackwardCompatibleDefaults:
     def test_evaluate_default_truth_file(self):
         parser = build_parser()
         args = parser.parse_args(["evaluate", "match_index_foo.csv"])
-        assert args.truth == "match_index_willis.csv"
+        assert args.truth is None
+        assert args.collection is None
         assert args.pages is None
         assert args.content_types is None
 
     def test_compare_default_pattern_and_output(self):
         parser = build_parser()
         args = parser.parse_args(["compare"])
-        assert args.pattern == "match_index_*.csv"
-        assert args.output == "compare_results.md"
+        assert args.pattern is None
+        assert args.output is None
 
     def test_browse_default_output(self):
         parser = build_parser()
         args = parser.parse_args(["browse"])
-        assert args.output == "compare_browser.html"
+        assert args.output is None
 
     def test_clubs_default_output(self):
         parser = build_parser()
@@ -101,16 +103,16 @@ class TestBackwardCompatibleDefaults:
     def test_consensus_default_pattern_truth_and_output(self):
         parser = build_parser()
         args = parser.parse_args(["consensus"])
-        assert args.pattern == "match_index_*.csv"
-        assert args.truth == "match_index_willis.csv"
-        assert args.output == "consensus_index.csv"
-        assert args.report == "consensus_report.md"
+        assert args.pattern is None
+        assert args.truth is None
+        assert args.output is None
+        assert args.report is None
         assert args.min_agreement == 1
 
     def test_promote_reviewed_default_truth(self):
         parser = build_parser()
         args = parser.parse_args(["promote-reviewed", "match_index_reviewed.csv"])
-        assert args.truth == "match_index_willis.csv"
+        assert args.truth is None
         assert args.dry_run is False
 
     def test_clean_transcriptions_defaults(self):

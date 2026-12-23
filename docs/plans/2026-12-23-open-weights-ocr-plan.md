@@ -148,6 +148,6 @@ Score a run once pages are approved and exported:
 
 ```bash
 uv run tonywebb review export
-uv run tonywebb ocr-eval gemini-31-pp minimax-m3 paddleocr-1895 \
+uv run tonywebb ocr-eval gemini-31-pp minimax-m3 paddleocr-vl-1.6 \
   --gold review/exports/<snapshot>/tw_newspaper_cuttings_1895/approved_transcripts
 ```

@@ -670,11 +670,17 @@ def register_parser(subparsers):
         "browse",
         help="Generate a self-contained HTML browser for match_index_*.csv comparisons.",
     )
-    p.add_argument("--pattern", default="match_index_*.csv")
-    p.add_argument("--output", "-o", default="compare_browser.html")
+    config.add_collection_arg(p)
+    p.add_argument("--pattern", default=None,
+                   help="Glob of model indexes (default: the collection's indexes/match_index_*.csv).")
+    p.add_argument("--output", "-o", default=None,
+                   help="Default: browser/compare_browser.html (season-suffixed for other collections).")
     p.set_defaults(func=run)
     return p
 
 
 def run(args) -> None:
-    run_browser(args.pattern, args.output)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    output = args.output or str(Path("browser") / collection.suffixed("compare_browser", ".html"))
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    run_browser(args.pattern or collection.index_pattern, output)

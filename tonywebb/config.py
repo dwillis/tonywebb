@@ -4,10 +4,16 @@ import logging
 import os
 import re
 from dataclasses import dataclass
+from pathlib import Path
 
 COLLECTION_NAME = "Tony Webb minor counties collection"
 SEASON = "1895"
 CLUBS_CSV_PATH = "clubs.csv"
+
+# Everything generated or used as reference lives under data/<season>/.
+DATA_ROOT = Path("data")
+# Used when a collection's truth/ folder is empty.
+DEFAULT_TRUTH_FILENAME = "match_index_willis.csv"
 
 BASE_JPG = (
     "https://archive.acscricket.com/research/tw/"
@@ -52,6 +58,92 @@ class Collection:
     def page_filename(self, page_num: int) -> str:
         """Per-page transcription filename, e.g. tw_newspaper_cuttings_1939_3.txt."""
         return f"{self.slug}_{page_num}.txt"
+
+    # ── Where this collection's files live ──────────────────────────────────
+
+    @property
+    def data_dir(self) -> Path:
+        return DATA_ROOT / self.season
+
+    @property
+    def transcripts_dir(self) -> Path:
+        """Parent of the per-run transcription directories."""
+        return self.data_dir / "transcripts"
+
+    def run_dir(self, run: str) -> Path:
+        """Directory for one transcription run, named after the model."""
+        return self.transcripts_dir / safe_model_name(run)
+
+    def resolve_run_dir(self, arg: str) -> Path:
+        """A run given as a path, or as a bare run name under transcripts/."""
+        path = Path(arg)
+        if path.is_dir():
+            return path
+        for candidate in (self.transcripts_dir / arg, self.run_dir(arg), self.data_dir / arg):
+            if candidate.is_dir():
+                return candidate
+        return path
+
+    @property
+    def reconciled_dir(self) -> Path:
+        return self.data_dir / "reconciled"
+
+    @property
+    def conflicts_path(self) -> Path:
+        return self.data_dir / "reconcile" / "conflicts.jsonl"
+
+    @property
+    def reconcile_report_path(self) -> Path:
+        return self.data_dir / "reconcile" / "report.md"
+
+    @property
+    def indexes_dir(self) -> Path:
+        return self.data_dir / "indexes"
+
+    @property
+    def index_pattern(self) -> str:
+        """Glob for this collection's model indexes."""
+        return str(self.indexes_dir / "match_index_*.csv")
+
+    @property
+    def truth_dir(self) -> Path:
+        return self.data_dir / "truth"
+
+    def truth_path(self) -> Path:
+        """The collection's reference index: the one CSV in truth/.
+
+        Falls back to truth/match_index_willis.csv when the folder is empty,
+        and exits when it holds several, since guessing would score against
+        the wrong reference.
+        """
+        found = sorted(self.truth_dir.glob("*.csv"))
+        if len(found) == 1:
+            return found[0]
+        if not found:
+            return self.truth_dir / DEFAULT_TRUTH_FILENAME
+        raise SystemExit(
+            f"{self.truth_dir} holds {len(found)} CSV files; pass --truth to choose one."
+        )
+
+    @property
+    def eval_dir(self) -> Path:
+        return self.data_dir / "eval"
+
+    @property
+    def stats_dir(self) -> Path:
+        return self.data_dir / "stats"
+
+    @property
+    def raw_responses_dir(self) -> Path:
+        return self.data_dir / "raw_responses"
+
+    def suffixed(self, stem: str, ext: str) -> str:
+        """A filename that carries the season for every collection but the default.
+
+        suffixed("compare_results", ".md") -> "compare_results.md" for 1895,
+        "compare_results_1939.md" for 1939.
+        """
+        return f"{stem}{ext}" if self == DEFAULT_COLLECTION else f"{stem}_{self.season}{ext}"
 
     @classmethod
     def from_arg(cls, arg: str | None) -> "Collection":
@@ -118,7 +210,6 @@ DEFAULT_EXTRACT_STATS_MODEL = "qwen3.5:397b-cloud"
 DEFAULT_INDEX_STATS_MODEL = "qwen3.5:397b-cloud"
 DEFAULT_INDEX_SCORECARDS_MODEL = "qwen3.5:397b-cloud"
 
-DEFAULT_TEXT_INPUT = "full_text_output_gemini31pro.txt"
 
 VALID_CONTENT_TYPES = {
     "article",

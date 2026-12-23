@@ -1,6 +1,6 @@
 # Proposal: organise data by collection
 
-Status: proposal, not started. Follows the tidy in commit `d9c0fbf`.
+Status: carried out on 2026-12-23 (branch `tidy-repo`). Follows the tidy in commit `d9c0fbf`. Differences from the proposal are listed at the end.
 
 ## Recommendation
 
@@ -107,3 +107,11 @@ Colons in file names become hyphens (`match_index_mistral-large-3-675b-cloud.csv
 ## Effort
 
 About one working session: the moves and log split are mechanical; most of the time goes on CLI defaults, the stage-3 `--collection` flag and its tests.
+
+## As carried out
+
+- Done as proposed: the moves, the conflict-log split and relabel, path helpers on `Collection`, collection-derived defaults, `--collection` on the stage-3 commands and `ocr-eval`, the manifest, and the README.
+- `conflict_labels` stays in `review_sources.json` (the importer requires it); `transcript_prefix` and `exclude_index_suffixes` are gone.
+- Index and raw-log filenames keep their `_1939` suffix; only their folders changed.
+- New runs are named with `safe_model_name`, which turns `:` into `_`; the existing `qwen3.5-397b` run keeps its hyphen.
+- Verified: review import gives the same item ids, counts, disputes and alternatives as before; regenerated eval reports are byte-identical apart from the renamed mistral label.

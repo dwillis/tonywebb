@@ -1,4 +1,4 @@
-# Evaluation: mistral-large-3:675b-cloud vs Willis ground truth
+# Evaluation: mistral-large-3-675b-cloud vs Willis ground truth
 
 Willis pages covered: 58 (pages 1-61; no claim made about pages outside this range)
 

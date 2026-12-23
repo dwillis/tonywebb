@@ -4,8 +4,11 @@ import csv
 import glob
 import os
 from itertools import combinations
+from pathlib import Path
 
 from .normalize import matchup_key, normalize_date, title_key
+
+from . import config
 
 
 def load_keys(path: str) -> set[tuple[str, str, str, str]]:
@@ -164,11 +167,17 @@ def register_parser(subparsers):
         "compare",
         help="Compare match_index_*.csv files and write an agreement matrix.",
     )
-    p.add_argument("--pattern", default="match_index_*.csv")
-    p.add_argument("--output", "-o", default="compare_results.md")
+    config.add_collection_arg(p)
+    p.add_argument("--pattern", default=None,
+                   help="Glob of model indexes (default: the collection's indexes/match_index_*.csv).")
+    p.add_argument("--output", "-o", default=None,
+                   help="Default: reports/compare_results.md (season-suffixed for other collections).")
     p.set_defaults(func=run)
     return p
 
 
 def run(args) -> None:
-    run_compare(args.pattern, args.output)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    output = args.output or str(Path("reports") / collection.suffixed("compare_results", ".md"))
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    run_compare(args.pattern or collection.index_pattern, output)

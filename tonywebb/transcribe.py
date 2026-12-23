@@ -232,11 +232,8 @@ def run(args) -> None:
     if args.output is not None:
         _run_concatenated(engine, page_nums, local_dir, session, args.output, collection)
     else:
-        default_dir = (
-            model_name if collection == config.DEFAULT_COLLECTION
-            else f"{model_name}-{collection.season}"
-        )
-        _run_bulk(engine, page_nums, local_dir, session, args.output_dir or default_dir, collection)
+        output_dir = args.output_dir or str(collection.run_dir(model_name))
+        _run_bulk(engine, page_nums, local_dir, session, output_dir, collection)
 
 
 def _build_engine(engine_name: str, model_arg: str | None, session):

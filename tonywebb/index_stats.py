@@ -118,7 +118,8 @@ def register_parser(subparsers):
         "index-stats",
         help="Index pages containing end-of-season player/team statistics tables.",
     )
-    p.add_argument("--input", "-i", default=config.DEFAULT_TEXT_INPUT)
+    p.add_argument("--input", "-i", default=None,
+                   help="Transcription directory or concatenated file (default: the collection's reconciled/ directory).")
     p.add_argument("--model", "-m", default=config.DEFAULT_INDEX_STATS_MODEL)
     p.add_argument("--output", "-o", default=None)
     config.add_collection_arg(p)

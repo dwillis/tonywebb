@@ -68,6 +68,7 @@ class RawResponseLog:
         self.path = path
 
     def write(self, page: int, raw: str, **fields) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.path.open("a", encoding="utf-8") as f:
             f.write(json.dumps({"page": page, "raw": raw, **fields}, ensure_ascii=False) + "\n")
 

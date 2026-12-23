@@ -35,6 +35,8 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import config
+
 from rapidfuzz import fuzz
 from rapidfuzz.distance import Levenshtein
 
@@ -460,16 +462,20 @@ def register_parser(subparsers):
             "loop rate and printed-error fidelity, with bootstrap ranges."
         ),
     )
-    p.add_argument("run_dirs", nargs="+", type=Path, help="Run directories of per-page .txt files")
+    p.add_argument("run_dirs", nargs="+",
+                   help="Runs to score, as directories or as run names under the collection's "
+                        "transcripts/ folder")
+    config.add_collection_arg(p)
     p.add_argument("--gold", type=Path, required=True, help="Directory of gold per-page .txt files")
     p.add_argument("--pages", default=None, help="Restrict to these gold pages, e.g. 1,5-10")
-    p.add_argument("--output", "-o", type=Path, default=Path("eval/ocr_eval.md"),
-                   help="Markdown report path (default: eval/ocr_eval.md)")
+    p.add_argument("--output", "-o", type=Path, default=None,
+                   help="Markdown report path (default: ocr_eval.md in the collection's eval/ folder)")
     p.set_defaults(func=run)
     return p
 
 
 def run(args) -> None:
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
     gold = dict(load_pages_from_dir(args.gold))
     wanted = parse_page_spec(args.pages)
     if wanted is not None:
@@ -479,12 +485,14 @@ def run(args) -> None:
         sys.exit(f"No gold pages found in {args.gold}")
 
     runs = []
-    for run_dir in args.run_dirs:
+    for run_arg in args.run_dirs:
+        run_dir = collection.resolve_run_dir(str(run_arg))
         if not run_dir.is_dir():
             sys.exit(f"Not a directory: {run_dir}")
         runs.append(score_run(run_dir.name, gold, dict(load_pages_from_dir(run_dir))))
 
     report = format_report(args.gold.name, gold, runs)
+    args.output = args.output or collection.eval_dir / "ocr_eval.md"
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(report, encoding="utf-8")
 

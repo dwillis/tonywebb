@@ -450,7 +450,8 @@ def register_parser(subparsers):
         "extract-matches",
         help="Extract match/content index entries from transcribed page text.",
     )
-    p.add_argument("--input", "-i", default=config.DEFAULT_TEXT_INPUT)
+    p.add_argument("--input", "-i", default=None,
+                   help="Transcription directory or concatenated file (default: the collection's reconciled/ directory).")
     p.add_argument("--model", "-m", default=config.DEFAULT_EXTRACT_MATCHES_MODEL)
     p.add_argument("--output", "-o", default=None)
     config.add_collection_arg(p)

@@ -2,23 +2,31 @@
   "collections": [
     {
       "collection": "tw_newspaper_cuttings_1895",
-      "reference_index": "match_indexes/match_index_willis.csv",
-      "index_patterns": ["match_indexes/match_index_*.csv"],
-      "exclude_index_suffixes": ["_1939.csv"],
-      "transcript_dir": "reconciled-1895",
-      "transcript_sources": ["qwen3.5:397b", "gemini-31-pp", "minimax-m3", "paddleocr-1895"],
-      "conflicts": "reconcile_conflicts.jsonl",
-      "conflict_labels": ["qwen3.5:397b", "gemini-31-pp", "minimax-m3", "paddleocr-1895"]
+      "reference_index": "data/1895/truth/match_index_willis.csv",
+      "index_patterns": ["data/1895/indexes/match_index_*.csv"],
+      "transcript_dir": "data/1895/reconciled",
+      "transcript_sources": [
+        "data/1895/transcripts/qwen3.5-397b",
+        "data/1895/transcripts/gemini-31-pp",
+        "data/1895/transcripts/minimax-m3",
+        "data/1895/transcripts/paddleocr-vl-1.6"
+      ],
+      "conflicts": "data/1895/reconcile/conflicts.jsonl",
+      "conflict_labels": ["qwen3.5-397b", "gemini-31-pp", "minimax-m3", "paddleocr-vl-1.6"]
     },
     {
       "collection": "tw_newspaper_cuttings_1939",
-      "reference_index": "match_indexes/noakes_1939.csv",
-      "index_patterns": ["match_indexes/match_index_*_1939.csv"],
-      "transcript_dir": "reconcile-1939",
-      "transcript_prefix": "tw_newspaper_cuttings_1895",
-      "transcript_sources": ["qwen-1939", "kimi-1939", "minimax-1939", "paddleocr-1939"],
-      "conflicts": "reconcile_conflicts.jsonl",
-      "conflict_labels": ["qwen-1939", "kimi-1939", "minimax-1939"]
+      "reference_index": "data/1939/truth/noakes_1939.csv",
+      "index_patterns": ["data/1939/indexes/match_index_*_1939.csv"],
+      "transcript_dir": "data/1939/reconciled",
+      "transcript_sources": [
+        "data/1939/transcripts/qwen",
+        "data/1939/transcripts/kimi",
+        "data/1939/transcripts/minimax",
+        "data/1939/transcripts/paddleocr-vl-1.6"
+      ],
+      "conflicts": "data/1939/reconcile/conflicts.jsonl",
+      "conflict_labels": ["qwen", "kimi", "minimax"]
     }
   ]
 }

@@ -1271,10 +1271,12 @@ def register_parser(subparsers):
         help="Reconcile 2+ OCR runs; auto-accept agreements, referee disagreements.",
     )
     p.add_argument("run_dirs", nargs="+",
-                   help="2 or more run directories; FIRST is the reference (best model first).")
+                   help="2 or more runs, as directories or as run names under the collection's "
+                        "transcripts/ folder; FIRST is the reference (best model first).")
     config.add_collection_arg(p)
-    p.add_argument("--output-dir", default="reconciled/",
-                   help="Directory for reconciled per-page .txt files.")
+    p.add_argument("--output-dir", default=None,
+                   help="Directory for reconciled per-page .txt files "
+                        "(default: data/<season>/reconciled/).")
     p.add_argument("--referee-model", default=config.DEFAULT_RECONCILE_MODEL,
                    help="Vision model used to adjudicate disputes (not an ensemble member).")
     p.add_argument("--no-referee", action="store_true",
@@ -1283,10 +1285,12 @@ def register_parser(subparsers):
                    help="Comma-separated page numbers or ranges, e.g. '1,5-10'.")
     p.add_argument("--local-dir", default=None,
                    help="Directory of local JPG images (local-first fetch).")
-    p.add_argument("--report", default="reconcile_report.md",
-                   help="Path for the regenerated Markdown report.")
-    p.add_argument("--conflicts", default="reconcile_conflicts.jsonl",
-                   help="Append-only JSONL of per-page disputes/stats.")
+    p.add_argument("--report", default=None,
+                   help="Path for the regenerated Markdown report "
+                        "(default: data/<season>/reconcile/report.md).")
+    p.add_argument("--conflicts", default=None,
+                   help="Append-only JSONL of per-page disputes/stats "
+                        "(default: data/<season>/reconcile/conflicts.jsonl).")
     p.add_argument("--dry-run", action="store_true",
                    help="Align + classify + stats only; no writes, no referee.")
     p.set_defaults(func=run)
@@ -1306,7 +1310,7 @@ def run(args) -> None:
     # Load pages per directory.
     run_label_pages: list[tuple[str, dict[int, str]]] = []
     for d in args.run_dirs:
-        path = Path(d)
+        path = collection.resolve_run_dir(d)
         if not path.is_dir():
             raise SystemExit(f"Not a directory: {d}")
         pages = dict(load_pages_from_dir(path))
@@ -1331,16 +1335,19 @@ def run(args) -> None:
     if page_filter:
         all_pages &= page_filter
 
-    out_dir = Path(args.output_dir)
-    conflicts_path = Path(args.conflicts)
-    report_path = Path(args.report)
+    out_dir = Path(args.output_dir) if args.output_dir else collection.reconciled_dir
+    conflicts_path = Path(args.conflicts) if args.conflicts else collection.conflicts_path
+    report_path = Path(args.report) if args.report else collection.reconcile_report_path
     if not dry_run:
         out_dir.mkdir(parents=True, exist_ok=True)
+        conflicts_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
 
     raw_log = None
     if not no_referee:
         raw_log = RawResponseLog(
-            Path(f"raw_responses_reconcile_{config.safe_model_name(args.referee_model)}.jsonl")
+            collection.raw_responses_dir
+            / f"raw_responses_reconcile_{config.safe_model_name(args.referee_model)}.jsonl"
         )
 
     model = None

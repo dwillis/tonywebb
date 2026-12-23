@@ -177,13 +177,18 @@ def register_parser(subparsers):
         "consensus",
         help="Merge match_index_*.csv files into one consensus index via majority vote.",
     )
-    p.add_argument("--pattern", default="match_index_*.csv")
+    config.add_collection_arg(p)
+    p.add_argument("--pattern", default=None,
+                   help="Glob of model indexes (default: the collection's indexes/match_index_*.csv).")
     p.add_argument(
-        "--truth", default="match_index_willis.csv",
-        help="Ground truth file, treated as authoritative for any row it has. Pass '' to disable.",
+        "--truth", default=None,
+        help="Ground truth file, treated as authoritative for any row it has "
+             "(default: the collection's truth file). Pass '' to disable.",
     )
-    p.add_argument("--output", "-o", default="consensus_index.csv")
-    p.add_argument("--report", default="consensus_report.md")
+    p.add_argument("--output", "-o", default=None,
+                   help="Default: consensus_index.csv in the collection's indexes/ folder.")
+    p.add_argument("--report", default=None,
+                   help="Default: consensus_report.md in the collection's eval/ folder.")
     p.add_argument(
         "--min-agreement", type=int, default=1,
         help="Drop non-Willis rows found by fewer than this many model files, instead of "
@@ -194,7 +199,15 @@ def register_parser(subparsers):
 
 
 def run(args) -> None:
-    truth_path = Path(args.truth) if args.truth else None
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    args.pattern = args.pattern or collection.index_pattern
+    if args.truth is None:
+        default_truth = collection.truth_path()
+        truth_path = default_truth if default_truth.exists() else None
+    else:
+        truth_path = Path(args.truth) if args.truth else None
+    args.output = args.output or str(collection.indexes_dir / "consensus_index.csv")
+    args.report = args.report or str(collection.eval_dir / "consensus_report.md")
     paths = sorted(
         p for p in glob.glob(args.pattern)
         if not (truth_path and Path(p).resolve() == truth_path.resolve())

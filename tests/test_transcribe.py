@@ -137,8 +137,8 @@ def test_transcribe_parser_accepts_paddleocr_engine():
 @pytest.mark.parametrize(
     "collection_arg, expected_dir",
     [
-        (None, "PaddleOCR-VL-1.6"),
-        ("tw_newspaper_cuttings_1939", "PaddleOCR-VL-1.6-1939"),
+        (None, "data/1895/transcripts/PaddleOCR-VL-1.6"),
+        ("tw_newspaper_cuttings_1939", "data/1939/transcripts/PaddleOCR-VL-1.6"),
     ],
 )
 def test_run_paddleocr_default_output_dir(monkeypatch, collection_arg, expected_dir):
@@ -205,17 +205,17 @@ def test_user_prompt_mentions_collection_season():
     [
         # --collection omitted: from_arg(None) short-circuits to the
         # DEFAULT_COLLECTION singleton.
-        (None, "gpt-5.4"),
+        (None, "data/1895/transcripts/gpt-5.4"),
         # --collection explicitly set to the default collection's slug/URL:
         # from_arg() constructs a NEW Collection instance here, == but not
         # `is` DEFAULT_COLLECTION -- regression test for that distinction.
-        ("tw_newspaper_cuttings_1895", "gpt-5.4"),
+        ("tw_newspaper_cuttings_1895", "data/1895/transcripts/gpt-5.4"),
         (
             "https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1895/index.html",
-            "gpt-5.4",
+            "data/1895/transcripts/gpt-5.4",
         ),
         # A genuinely different collection still gets its own directory.
-        ("tw_newspaper_cuttings_1939", "gpt-5.4-1939"),
+        ("tw_newspaper_cuttings_1939", "data/1939/transcripts/gpt-5.4"),
     ],
 )
 def test_run_default_output_dir(monkeypatch, collection_arg, expected_dir):

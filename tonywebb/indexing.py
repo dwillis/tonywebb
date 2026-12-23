@@ -344,25 +344,26 @@ def run_index_extraction(
     which content_type values are kept -- fixed for the focused commands
     (index-stats, index-scorecards), or CLI-driven for extract-matches.
     """
-    input_path = Path(args.input)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+
+    input_path = Path(args.input) if args.input else collection.reconciled_dir
     if not input_path.exists():
         raise SystemExit(f"Input not found: {input_path}")
 
-    collection = config.Collection.from_arg(getattr(args, "collection", None))
-
     pages = load_pages(input_path)
 
+    # match_index_* files go to the collection's indexes/; the focused
+    # stats/scorecard indexes go to stats/. Raw logs go to raw_responses/.
     safe_model = config.safe_model_name(args.model)
-    csv_default = (
-        f"{csv_prefix}_{safe_model}.csv" if collection == config.DEFAULT_COLLECTION
-        else f"{csv_prefix}_{safe_model}_{collection.season}.csv"
+    out_dir = collection.indexes_dir if csv_prefix == "match_index" else collection.stats_dir
+    csv_path = (
+        Path(args.output) if args.output
+        else out_dir / collection.suffixed(f"{csv_prefix}_{safe_model}", ".csv")
     )
-    csv_path = Path(args.output) if args.output else Path(csv_default)
-    raw_log_default = (
-        f"{raw_log_prefix}_{safe_model}.jsonl" if collection == config.DEFAULT_COLLECTION
-        else f"{raw_log_prefix}_{safe_model}_{collection.season}.jsonl"
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
+    raw_log_path = collection.raw_responses_dir / collection.suffixed(
+        f"{raw_log_prefix}_{safe_model}", ".jsonl"
     )
-    raw_log_path = Path(raw_log_default)
     raw_log = RawResponseLog(raw_log_path)
 
     page_filter = parse_page_spec(args.pages)

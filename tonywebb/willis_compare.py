@@ -9,6 +9,8 @@ import glob
 import json
 from pathlib import Path
 
+from . import config
+
 from . import evaluate
 from .build_browser import label
 
@@ -92,8 +94,8 @@ def build_comparison_rows(
 
 
 def run_willis_compare(
-    pattern: str = "match_indexes/match_index_*.csv",
-    truth_path: str = "match_indexes/match_index_willis.csv",
+    pattern: str = config.DEFAULT_COLLECTION.index_pattern,
+    truth_path: str = str(config.DEFAULT_COLLECTION.truth_dir / config.DEFAULT_TRUTH_FILENAME),
     output_path: str = "browser/willis_compare.html",
     fuzzy_threshold: float = 0.8,
 ) -> None:
@@ -335,13 +337,24 @@ def register_parser(subparsers):
         help="Generate a self-contained HTML page comparing match_index_*.csv "
              "files against match_index_willis.csv, page by page.",
     )
-    p.add_argument("--pattern", default="match_indexes/match_index_*.csv")
-    p.add_argument("--truth", default="match_indexes/match_index_willis.csv")
-    p.add_argument("--output", "-o", default="browser/willis_compare.html")
+    config.add_collection_arg(p)
+    p.add_argument("--pattern", default=None,
+                   help="Glob of model indexes (default: the collection's indexes/match_index_*.csv).")
+    p.add_argument("--truth", default=None, help="Default: the collection's truth file.")
+    p.add_argument("--output", "-o", default=None,
+                   help="Default: browser/willis_compare.html (season-suffixed for other collections).")
     p.add_argument("--fuzzy-threshold", type=float, default=0.8)
     p.set_defaults(func=run)
     return p
 
 
 def run(args) -> None:
-    run_willis_compare(args.pattern, args.truth, args.output, args.fuzzy_threshold)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    output = args.output or str(Path("browser") / collection.suffixed("willis_compare", ".html"))
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
+    run_willis_compare(
+        args.pattern or collection.index_pattern,
+        args.truth or str(collection.truth_path()),
+        output,
+        args.fuzzy_threshold,
+    )

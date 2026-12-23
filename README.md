@@ -14,13 +14,13 @@ The collection is a 247-page FlippingBook archive of Victorian cricket newspaper
    - `tonywebb index-scorecards` — a focused pass that indexes *which match reports* include a full scorecard.
 3. **Analysis and assembly** — comparing model outputs, scoring them against a manually-built ground truth, and merging them into one deliverable index:
    - `tonywebb compare` / `tonywebb browse` — cross-model agreement.
-   - `tonywebb willis-compare` — page-by-page comparison of any model against `match_index_willis.csv`, with a model-switching dropdown.
-   - `tonywebb evaluate` — score a model's index against `match_index_willis.csv`.
+   - `tonywebb willis-compare` — page-by-page comparison of any model against the collection's reference index (Willis for 1895), with a model-switching dropdown.
+   - `tonywebb evaluate` — score a model's index against the collection's reference index.
    - `tonywebb consensus` — merge every `match_index_*.csv` into one submittable index via majority vote.
    - `tonywebb promote-reviewed` — append your accepted review-queue rows into the Willis ground truth.
    - `tonywebb clubs` — regenerate the canonical team-name registry (`clubs.csv`).
 
-**Known limitation:** stage 3's commands (`compare`, `browse`, `willis-compare`, `evaluate`, `consensus`, `promote-reviewed`, `clubs`) and `build-browser` don't accept `--collection` and remain 1895-only — they depend on the hand-built `match_index_willis.csv` ground truth, which only exists for the 1895 collection. Running them against another collection's output isn't supported.
+Every command takes `--collection`. Each collection's files live under `data/<season>/` (see [Data file layout](#data-file-layout)), and commands read and write there by default, so two collections never mix. The stage 3 commands were written around the 1895 Willis index; they run against any collection's reference index (for 1939, the Noakes index), but wording in their reports still says "Willis" in places.
 
 ## Setup
 
@@ -173,12 +173,10 @@ value for rechecking. Editing a transcription also invalidates existing index
 approvals on its source page; it does not automatically run extraction again.
 
 The importer reads `review_sources.json`, whose paths are relative to the manifest.
-It explicitly maps the 1895 and 1939 reference indexes, model files, baseline
-transcripts, and conflict-log labels. This matters because the shared legacy
-conflict log has no collection field, and `reconcile-1939/` contains files with
-an `1895` filename prefix. The importer assigns those through the configured
-1939 profile, and exports them with correct 1939 filenames. Model files with
-another explicit season suffix are excluded from a collection's input glob.
+It maps each collection to its reference index, model indexes, baseline
+transcripts, alternative transcription runs, and conflict log under
+`data/<season>/`. Model files with another explicit season suffix are excluded
+from a collection's input glob.
 
 Candidate identity uses the original collection, page, content type, and
 normalized title, not your corrected title/date. If a source itself renames an
@@ -204,11 +202,11 @@ silently imported as verified decisions.
 uv run tonywebb transcribe --model claude-sonnet-4.6 --start-page 1 --end-page 247
 ```
 
-Output is saved to `{model}/tw_newspaper_cuttings_1895_{page}.txt` (bulk mode). Already-completed pages are skipped automatically on re-runs. If you omit both `--pages` and `--end-page`, the CLI no longer stops at page 61 — it auto-detects the collection's actual page count from the archive and transcribes the whole thing; an explicit `--end-page` (as in the example above) still overrides that.
+Output is saved to `data/1895/transcripts/{model}/tw_newspaper_cuttings_1895_{page}.txt` (bulk mode). Already-completed pages are skipped automatically on re-runs. If you omit both `--pages` and `--end-page`, the CLI no longer stops at page 61 — it auto-detects the collection's actual page count from the archive and transcribes the whole thing; an explicit `--end-page` (as in the example above) still overrides that.
 
 To use locally-saved JPGs instead of fetching from the archive:
 ```bash
-uv run tonywebb transcribe --model claude-sonnet-4.6 --pages 24 --local-dir jpgs/
+uv run tonywebb transcribe --model claude-sonnet-4.6 --pages 24 --local-dir data/1895/images/
 ```
 
 To transcribe a different Tony Webb collection, pass `--collection`:
@@ -218,11 +216,11 @@ uv run tonywebb transcribe --model claude-sonnet-4.6 \
   --collection https://archive.acscricket.com/research/tw/tw_newspaper_cuttings_1939/index.html
 ```
 
-For any collection other than the default 1895 one, the bulk-mode output directory also defaults to `{model}-{season}/` instead of `{model}/` (e.g. `claude-sonnet-4.6-1939/` above), so outputs from different seasons don't mix; an explicit `--output-dir` overrides this.
+Each collection writes under its own `data/<season>/transcripts/`, so outputs from different seasons never mix; an explicit `--output-dir` overrides this.
 
 To write a single concatenated file (the `full_text_output_*.txt` format) instead of per-page files:
 ```bash
-uv run tonywebb transcribe --model gpt-5.4 --pages 1,3,5-10 --output full_text_output_gpt54.txt
+uv run tonywebb transcribe --model gpt-5.4 --pages 1,3,5-10 --output data/1895/transcripts-legacy/full_text_output_gpt54.txt
 ```
 
 **Options**
@@ -235,7 +233,7 @@ uv run tonywebb transcribe --model gpt-5.4 --pages 1,3,5-10 --output full_text_o
 | `--collection` | 1895 collection | Collection URL or slug, e.g. `tw_newspaper_cuttings_1939` |
 | `--start-page` / `--end-page` | `1` / auto-detected | Page range (bulk mode); explicit `--end-page` overrides auto-detection |
 | `--local-dir` | — | Directory of local JPGs to use instead of fetching |
-| `--output-dir` | `{model}/` (`{model}-{season}/` for non-default `--collection`) | Per-page output directory (bulk mode) |
+| `--output-dir` | `data/<season>/transcripts/{model}/` | Per-page output directory (bulk mode) |
 | `--output` / `-o` | — | Write a single concatenated file/stdout instead of per-page files |
 
 ### PaddleOCR engine
@@ -269,14 +267,13 @@ uv run tonywebb transcribe --engine paddleocr \
   --collection tw_newspaper_cuttings_1939 --pages 10-12
 ```
 
-Output goes to `PaddleOCR-VL-1.6/` (or `PaddleOCR-VL-1.6-{season}/` for a
-non-default `--collection`), same as any other model.
+Output goes to `data/<season>/transcripts/PaddleOCR-VL-1.6/`, same as any other model.
 
 ## Stage 1b: Clean transcriptions
 
 ```bash
-uv run tonywebb clean-transcriptions --input qwen3.5:397b/ --dry-run   # preview counts first
-uv run tonywebb clean-transcriptions --input qwen3.5:397b/             # then write in place
+uv run tonywebb clean-transcriptions --input data/1895/transcripts/qwen3.5-397b/ --dry-run   # preview counts first
+uv run tonywebb clean-transcriptions --input data/1895/transcripts/qwen3.5-397b/             # then write in place
 ```
 
 Fixes three things in already-transcribed page text: soft line-wrap hyphens that split a word across two lines (`per-\nformances` → `performances`), dot-leader runs in averages tables (`Curtis........... 9 196` → `Curtis .. 9 196`), and a handful of known misreadings (`Ex ras` → `Extras`). The hyphen join is guarded — it skips the join when either side is numeric or the right side starts with a capital letter, so real hyphenated surnames split at a line wrap (`Tasker-\nEvans`, `GRANT-\nCHESTER`) are left alone, with a narrow exception for `Mc-`/`Mac-` prefixes (`Mc-\nGuire` → `McGuire`, which genuinely is one name split by the wrap).
@@ -289,10 +286,10 @@ No single transcription model is error-free — each makes occasional line-level
 
 ```bash
 # Calibrate first — no tokens spent: per-page dispute stats over all pages.
-uv run tonywebb reconcile qwen3.5:397b gemini-31-pp minimax-m3 --no-referee --dry-run
+uv run tonywebb reconcile qwen3.5-397b gemini-31-pp minimax-m3 --no-referee --dry-run
 
 # Full reconciliation with the image referee (gemini-3.5-flash, not an ensemble member):
-uv run tonywebb reconcile qwen3.5:397b gemini-31-pp minimax-m3 --local-dir jpgs/
+uv run tonywebb reconcile qwen3.5-397b gemini-31-pp minimax-m3 --local-dir data/1895/images/
 ```
 
 The **first** run directory is the reference (best model first); its line breaks, dot-leaders, and ornaments are preserved in the output. Other runs are aligned to it. Where the runs disagree, a `replace` opcode is wrap-repaired (one long paragraph line in qwen equals several column-width-wrapped lines in gemini → treated as agreement), and unsplittable cores become a single multi-line dispute sent to the referee in **one** vision call per page.
@@ -302,22 +299,22 @@ Classification precedence: **unanimous** → accept; **2-of-3 majority** → acc
 Arithmetic attention-flags detect innings blocks (≥6 score lines including an Extras line, followed by a total within 2 lines — a bare number or a labelled `Total .. 80` — or a whole innings on one semicolon-separated line) where the printed total disagrees with the sum of the scores. Rows from two innings printed side by side are skipped. The flags are the only detector for correlated same-family errors (e.g. both Geminis misreading the same digit). Flags are report-only in v1; they never alter text or trigger the referee.
 
 **Outputs**
-- `reconciled/tw_newspaper_cuttings_1895_{page}.txt` — drop-in input for `clean-transcriptions`/`extract-matches`, same naming as a transcribe run.
-- `reconcile_conflicts.jsonl` — append-only, one record per page (notes, stats, disputes, arithmetic flags).
-- `reconcile_report.md` — regenerated in full from the JSONL each run: unresolved disputes, referee-novel readings, arithmetic flags, page notes.
+- `data/<season>/reconciled/<slug>_{page}.txt` — drop-in input for `clean-transcriptions`/`extract-matches`, same naming as a transcribe run.
+- `data/<season>/reconcile/conflicts.jsonl` — append-only, one record per page (notes, stats, disputes, arithmetic flags).
+- `data/<season>/reconcile/report.md` — regenerated in full from the JSONL each run: unresolved disputes, referee-novel readings, arithmetic flags, page notes.
 
 **Options**
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `run_dirs` (positional, 2+) | — | Run directories; **first** is the reference |
-| `--output-dir` | `reconciled/` | Reconciled per-page `.txt` output |
+| `run_dirs` (positional, 2+) | — | Runs, as directories or as run names under the collection's `transcripts/`; **first** is the reference |
+| `--output-dir` | `data/<season>/reconciled/` | Reconciled per-page `.txt` output |
 | `--referee-model` | `gemini/gemini-3.5-flash` | Vision model adjudicating disputes (warns if it shares a family prefix with a run) |
 | `--no-referee` | — | Majority/flag only; do not call a referee model |
 | `--pages` | — | Specific pages/ranges, e.g. `1,5-10` |
 | `--local-dir` | — | Local JPG directory (local-first fetch) |
-| `--report` | `reconcile_report.md` | Regenerated Markdown report path |
-| `--conflicts` | `reconcile_conflicts.jsonl` | Append-only JSONL of per-page disputes |
+| `--report` | `data/<season>/reconcile/report.md` | Regenerated Markdown report path |
+| `--conflicts` | `data/<season>/reconcile/conflicts.jsonl` | Append-only JSONL of per-page disputes |
 | `--dry-run` | — | Align + classify + stats only; no writes, no referee |
 
 Already-reconciled pages (non-empty output `.txt`) are skipped on re-runs; the report is rebuilt from the JSONL each time. The rate-limit delay fires only after referee calls.
@@ -325,21 +322,22 @@ Already-reconciled pages (non-empty output `.txt`) are skipped on re-runs; the r
 ## Stage 2: Extract match records
 
 ```bash
-uv run tonywebb extract-matches --input claude-sonnet-4.6/ --model gpt-5.4
+uv run tonywebb extract-matches --model gpt-5.4                 # reads data/1895/reconciled/
+uv run tonywebb extract-matches --input data/1895/transcripts/claude-sonnet-4.6/ --model gpt-5.4
 ```
 
 To extract from a different collection, pass the same `--collection` value used for transcription:
 ```bash
 # Extract its match index
 uv run tonywebb extract-matches --collection tw_newspaper_cuttings_1939 \
-  -i claude-sonnet-4.6-1939/
+  -i data/1939/transcripts/claude-sonnet-4.6/
 ```
 
 Accepts either a directory of per-page `.txt` files or a single concatenated text file. Already-processed pages are skipped on re-runs.
 
 Output:
-- `match_index_{model}.csv` — one row per entry found (18 content types: match reports, statistics, biographies, etc.)
-- `raw_responses_{model}.jsonl` — raw LLM output per page for diagnostics
+- `data/<season>/indexes/match_index_{model}.csv` — one row per entry found (18 content types: match reports, statistics, biographies, etc.)
+- `data/<season>/raw_responses/raw_responses_{model}.jsonl` — raw LLM output per page for diagnostics
 
 For any collection other than the default 1895 one, both filenames get a season suffix instead — `match_index_{model}_{season}.csv` / `raw_responses_{model}_{season}.jsonl` — so outputs from different collections don't collide; an explicit `--output`/`-o` overrides the CSV name. The same convention applies to `extract-stats`, `index-stats`, and `index-scorecards`.
 
@@ -356,20 +354,20 @@ Penzance v Helston, 62, 18950809, match information, Tony Webb minor counties co
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--input` / `-i` | `full_text_output_gemini31pro.txt` | Input file or directory |
+| `--input` / `-i` | `data/<season>/reconciled/` | Input file or directory |
 | `--model` / `-m` | `qwen3.5:397b-cloud` | LLM model ID |
 | `--collection` | 1895 collection | Collection URL or slug, e.g. `tw_newspaper_cuttings_1939` |
-| `--output` / `-o` | `match_index_{model}.csv` (`_{season}` suffix for non-default `--collection`) | Output CSV path |
+| `--output` / `-o` | `data/<season>/indexes/match_index_{model}.csv` (`_{season}` suffix for non-default `--collection`) | Output CSV path |
 | `--pages` | — | Specific pages, e.g. `1,3,5-10` |
 | `--content-types` | all | Filter by type, e.g. `match information,statistics` |
 
 ## Stage 2b: Extract season statistics
 
 ```bash
-uv run tonywebb extract-stats --input full_text_output_gemini31pro.txt --model qwen3.5:397b-cloud
+uv run tonywebb extract-stats --model qwen3.5:397b-cloud
 ```
 
-Extracts end-of-season batting/bowling averages tables (not individual match scorecards) into `player_stats_{model}.json`.
+Extracts end-of-season batting/bowling averages tables (not individual match scorecards) into `data/<season>/stats/player_stats_{model}.json`.
 
 ## Stage 2c: Index statistics tables and scorecards
 
@@ -383,8 +381,8 @@ unreliable. These two commands instead answer a much more reliable question
 — "does this exist on this page" — which is what an ACS-style index needs.
 
 ```bash
-uv run tonywebb index-stats      --input qwen3.5:397b/ --model qwen3.5:397b-cloud
-uv run tonywebb index-scorecards --input qwen3.5:397b/ --model qwen3.5:397b-cloud
+uv run tonywebb index-stats      --model qwen3.5:397b-cloud
+uv run tonywebb index-scorecards --model qwen3.5:397b-cloud
 ```
 
 - `index-stats` finds end-of-season batting/bowling averages tables and
@@ -393,14 +391,14 @@ uv run tonywebb index-scorecards --input qwen3.5:397b/ --model qwen3.5:397b-clou
   bowling), matching the Willis convention of one entry per team, not per
   table. A `"Team Name team aggregates"` row is added when the team also has
   separate aggregate figures (season record, runs for/against as a team).
-  Output: `stats_index_{model}.csv` + `raw_responses_stats_index_{model}.jsonl`.
+  Output: `stats_index_{model}.csv` in `data/<season>/stats/` + `raw_responses_stats_index_{model}.jsonl` in `data/<season>/raw_responses/`.
 - `index-scorecards` finds match reports that include a full scorecard
   (individual batting lines with dismissals and runs, plus an innings total)
   as opposed to a prose-only result, and writes ordinary
   `"Team A v Team B"` / `match information` rows. The file itself — not a
   special `content_type`, since the ACS controlled vocabulary has none for
   this — is what marks "these matches have scorecards."
-  Output: `scorecard_index_{model}.csv` + `raw_responses_scorecard_index_{model}.jsonl`.
+  Output: `scorecard_index_{model}.csv` in `data/<season>/stats/` + `raw_responses_scorecard_index_{model}.jsonl` in `data/<season>/raw_responses/`.
 
 Both share `extract-matches`' continuation rule (only index content that
 *begins* on the page) and full 1895 date resolution (publication date,
@@ -410,21 +408,22 @@ weekday references, bank holidays).
 
 | Flag | Default | Description |
 |------|---------|-------------|
-| `--input` / `-i` | `full_text_output_gemini31pro.txt` | Input file or directory |
+| `--input` / `-i` | `data/<season>/reconciled/` | Input file or directory |
 | `--model` / `-m` | `qwen3.5:397b-cloud` | LLM model ID |
-| `--output` / `-o` | `stats_index_{model}.csv` / `scorecard_index_{model}.csv` | Output CSV path |
+| `--output` / `-o` | `stats_index_{model}.csv` / `scorecard_index_{model}.csv` in `data/<season>/stats/` | Output CSV path |
 | `--pages` | — | Specific pages, e.g. `1,3,5-10` |
 
 ## Stage 3: Evaluate against the Willis ground truth
 
-`match_index_willis.csv` is a manually-built index covering pages 1–61 (388 rows) — a partial ground truth, not a complete one. `tonywebb evaluate` scores a model's output against it:
+`data/1895/truth/match_index_willis.csv` is a manually-built index covering pages 1–61 (377 rows) — a partial ground truth, not a complete one. `tonywebb evaluate` scores a model's output against it:
 
 ```bash
-uv run tonywebb evaluate match_index_qwen3.5_cloud.csv
-uv run tonywebb evaluate --all   # every match_index_*.csv, plus a leaderboard
+uv run tonywebb evaluate data/1895/indexes/match_index_qwen3.5_cloud.csv
+uv run tonywebb evaluate --all   # every 1895 index, plus a leaderboard
+uv run tonywebb evaluate --all --collection tw_newspaper_cuttings_1939   # 1939 indexes vs Noakes
 ```
 
-Because Willis is partial, the headline metric is **coverage** (recall against the rows Willis has), not precision — "surplus" model rows on Willis-covered pages are reported as a review list, not treated as false positives. Each run writes `eval_{label}.md` with coverage by content type, missed Willis rows, low-similarity fuzzy matches, and the surplus list, so it doubles as a human-review worksheet.
+Because Willis is partial, the headline metric is **coverage** (recall against the rows Willis has), not precision — "surplus" model rows on Willis-covered pages are reported as a review list, not treated as false positives. Each run writes `data/<season>/eval/eval_{label}.md` with coverage by content type, missed Willis rows, low-similarity fuzzy matches, and the surplus list, so it doubles as a human-review worksheet.
 
 `--pages` restricts scoring to only the pages you actually ran (useful for a partial/test run, so coverage isn't diluted by pages you never attempted), and `--content-types` restricts it to only certain content types — use this to score a focused index like `stats_index_*.csv` (`--content-types statistics`) or `scorecard_index_*.csv` (`--content-types "match information"`) against Willis's full mix of content types:
 
@@ -438,11 +437,11 @@ uv run tonywebb evaluate stats_index_qwen3.5_397b-cloud.csv --content-types stat
 
 ```bash
 uv run tonywebb review export
-uv run tonywebb ocr-eval gemini-31-pp minimax-m3 paddleocr-1895 \
+uv run tonywebb ocr-eval gemini-31-pp minimax-m3 paddleocr-vl-1.6 \
   --gold review/exports/<snapshot>/tw_newspaper_cuttings_1895/approved_transcripts
 ```
 
-Each run directory is scored on the gold pages only (a page the run lacks scores as empty) and the report goes to `eval/ocr_eval.md` (`-o` to change, `--pages` to restrict). All text is compared after the same normalization `reconcile` uses, so line wrapping and dot-leader style do not count as errors.
+Each run directory is scored on the gold pages only (a page the run lacks scores as empty) and the report goes to `data/<season>/eval/ocr_eval.md` (`-o` to change, `--pages` to restrict). All text is compared after the same normalization `reconcile` uses, so line wrapping and dot-leader style do not count as errors.
 
 | Measure | Meaning |
 |---|---|
@@ -463,7 +462,7 @@ Every command above produces one model's opinion, or a diagnostic comparison —
 uv run tonywebb consensus
 ```
 
-Groups every `match_index_*.csv` row by (normalized matchup, page, content type) and majority-votes the date and matchup text. `match_index_willis.csv`, when present, is treated as authoritative for any row it has — both spelling and date — since it's the manually-verified ground truth; otherwise the most common value among the model files wins. No group is dropped just because only one model found it (no single model has near-complete recall), but every disagreement — a date split, a matchup-text variant, a row only one model found — is flagged in `consensus_report.md` for human review rather than silently resolved. Writes `consensus_index.csv` (same 6-column format as everything else) and the report. `--min-agreement N` drops non-Willis rows found by fewer than `N` model files instead of just flagging them.
+Groups every `match_index_*.csv` row by (normalized matchup, page, content type) and majority-votes the date and matchup text. `match_index_willis.csv`, when present, is treated as authoritative for any row it has — both spelling and date — since it's the manually-verified ground truth; otherwise the most common value among the model files wins. No group is dropped just because only one model found it (no single model has near-complete recall), but every disagreement — a date split, a matchup-text variant, a row only one model found — is flagged in `consensus_report.md` for human review rather than silently resolved. Writes `consensus_index.csv` to the collection's `indexes/` folder (same 6-column format as everything else) and `consensus_report.md` to its `eval/` folder. `--min-agreement N` drops non-Willis rows found by fewer than `N` model files instead of just flagging them.
 
 ## Promoting reviewed entries
 
@@ -477,15 +476,15 @@ uv run tonywebb promote-reviewed match_index_reviewed.csv             # then app
 ## Other analysis commands
 
 ```bash
-uv run tonywebb compare --pattern match_indexes/match_index_*.csv -o reports/compare_results.md
-uv run tonywebb browse --pattern match_indexes/match_index_*.csv -o browser/compare_browser.html
-uv run tonywebb clubs --pattern match_indexes/match_index_*.csv   # writes clubs.csv in the repo root
+uv run tonywebb compare   # writes reports/compare_results.md
+uv run tonywebb browse    # writes browser/compare_browser.html
+uv run tonywebb clubs     # writes clubs.csv in the repo root
 
 uv run tonywebb willis-compare
 ```
 
-`willis-compare` defaults to `match_indexes/match_index_*.csv` vs
-`match_index_willis.csv`, writing `browser/willis_compare.html`. Where `browse`
+`willis-compare` compares the collection's indexes with its reference index,
+writing `browser/willis_compare.html`. Where `browse`
 shows cross-model agreement, `willis-compare` is a page-by-page view of one
 model against the Willis ground truth at a time, switchable via a dropdown,
 classifying every row as **matched** (Willis and the model agree), **missed**
@@ -495,41 +494,36 @@ Willis's covered range).
 
 ## Data file layout
 
-Generated data and reports live in subfolders, not the repo root. Only `clubs.csv`
-(read by default by several commands) stays in the root.
+Everything generated or used as reference lives under `data/<season>/`, one
+folder per collection. Commands resolve these locations from `--collection`
+(default 1895), so most paths never need typing.
 
 | Folder | Contents |
 |--------|----------|
-| `match_indexes/` | `match_index_*.csv` model outputs (1939 runs carry a `_1939` suffix), `match_index_willis.csv` (1895 ground truth) and `noakes_1939.csv` (1939 reference index) |
-| `eval/` | `eval_*.md` evaluation reports: 1895 indexes scored against Willis, `_1939` indexes against Noakes; `ocr_eval.md` from `ocr-eval` |
-| `raw_responses/` | `raw_responses_*.jsonl` raw LLM response logs |
-| `transcripts/` | `full_text_output_*.txt` concatenated transcriptions |
-| `stats/` | `player_stats_*.json`, `stats_index_*.csv`, `scorecard_index_*.csv`, `scorecards_*.json` |
-| `reports/` | findings: `compare_results.md`, `compare_results_1939.md`, `notes.md`, `llm-indexing-report.md` |
+| `data/<season>/transcripts/<run>/` | One directory of per-page `.txt` files per transcription run |
+| `data/<season>/reconciled/` | Current reconciled transcription (default input to the extraction commands) |
+| `data/<season>/reconcile/` | `conflicts.jsonl` and `report.md` from `reconcile` |
+| `data/<season>/indexes/` | `match_index_*.csv` model outputs, `consensus_index.csv` |
+| `data/<season>/truth/` | The collection's one reference index: `match_index_willis.csv` (1895), `noakes_1939.csv` (1939) |
+| `data/<season>/eval/` | `eval_*.md` reports, `ocr_eval.md`, `consensus_report.md` |
+| `data/<season>/stats/` | `player_stats_*.json`, `stats_index_*.csv`, `scorecard_index_*.csv`, `scorecards_*.json` |
+| `data/<season>/raw_responses/` | Raw LLM response logs (not tracked) |
+| `data/1895/images/` | Local page JPGs for `--local-dir` (not tracked) |
+| `data/1895/reconciled-v1/` | The first three-run reconciliation; older indexes derive from it |
+| `data/1895/transcripts-legacy/` | `full_text_output_*.txt` concatenated transcriptions |
+| `reports/` | Findings: `compare_results.md`, `compare_results_1939.md`, `notes.md`, `llm-indexing-report.md` |
 | `browser/` | `compare_browser.html`, `willis_compare.html` |
-| `docs/plans/` | dated design documents and implementation plans (tracked) |
-| `docs/` | local reference documents, not tracked (the indexing guide draft, the Noakes 1939 spreadsheet) |
-| `review/` | `resolved_low_conf_entries.csv` review queue |
+| `docs/plans/` | Dated design documents and implementation plans (tracked) |
+| `docs/` | Local reference documents, not tracked (the indexing guide draft, the Noakes 1939 spreadsheet) |
+| `review/` | Review database and exports (not tracked) |
 
-Because the CLI resolves paths relative to the working directory, commands that
-previously found these files in the root now need flags pointing at the new
-folders:
+`clubs.csv` stays in the repo root. A run can be named instead of given as a
+path wherever a command takes run directories (`reconcile`, `ocr-eval`):
+`gemini-31-pp` resolves to `data/<season>/transcripts/gemini-31-pp/`.
 
-- `consensus`, `compare`, `browse`, `clubs` → `--pattern match_indexes/match_index_*.csv`
-- `evaluate` → pass explicit CSV paths under `match_indexes/`, and
-  `--truth match_indexes/match_index_willis.csv` (or `--truth match_indexes/noakes_1939.csv`
-  for a `_1939` index), with `--report eval/eval_<label>.md`. Avoid `--all` across both
-  collections: it scores every index against the one truth file, which is how 1895
-  reports once ended up scored against Noakes at 0%
-- `promote-reviewed` → `--truth match_indexes/match_index_willis.csv`
-- Extraction commands → `-i transcripts/full_text_output_gemini31pro.txt` (the default
-  input now lives in `transcripts/`) and `-o <folder>/<file>` for the main CSV/JSON
-  output.
-
-Note: the four extraction commands write `raw_responses_*.jsonl` to the working
-directory by hardcoded default (no flag), so a fresh extraction run will recreate
-those logs in the root — move them into `raw_responses/` afterwards, or re-run this
-cleanup.
+`truth/` must hold exactly one CSV. `evaluate --all` scores only the
+collection's own `indexes/`, so 1895 indexes can no longer be scored against
+the 1939 reference by accident.
 
 ## Development
 

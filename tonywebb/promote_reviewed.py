@@ -35,7 +35,9 @@ def register_parser(subparsers):
         "reviewed",
         help="CSV exported from the browse review queue (default filename: match_index_reviewed.csv).",
     )
-    p.add_argument("--truth", default="match_index_willis.csv", help="Ground-truth file to append into.")
+    config.add_collection_arg(p)
+    p.add_argument("--truth", default=None,
+                   help="Ground-truth file to append into (default: the collection's truth file).")
     p.add_argument("--dry-run", action="store_true", help="Preview what would be promoted without writing.")
     p.set_defaults(func=run)
     return p
@@ -49,7 +51,7 @@ def run(args) -> None:
     if skipped_reviewed:
         print(f"Skipped {len(skipped_reviewed)} malformed row(s) in {reviewed_path}")
 
-    truth_path = Path(args.truth)
+    truth_path = Path(args.truth) if args.truth else config.Collection.from_arg(getattr(args, "collection", None)).truth_path()
     existing_keys: set[tuple[str, int, str]] = set()
     if truth_path.exists():
         existing_rows, skipped_truth = load_index(truth_path)

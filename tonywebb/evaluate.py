@@ -16,6 +16,8 @@ from dataclasses import dataclass, field
 from difflib import SequenceMatcher
 from pathlib import Path
 
+from . import config
+
 from .normalize import normalize_date, symmetric_matchup_key, title_key
 from .pipeline import parse_page_spec
 
@@ -394,7 +396,6 @@ def _truth_label(path: str) -> str:
 
 # Sentinel for `--all` with no GLOB: search these patterns.
 _ALL_DEFAULT = "\0default"
-_ALL_DEFAULT_PATTERNS = ("match_index_*.csv", "match_indexes/match_index_*.csv")
 
 
 def register_parser(subparsers):
@@ -403,15 +404,17 @@ def register_parser(subparsers):
         help="Evaluate a match_index_<model>.csv against the Willis ground-truth index.",
     )
     p.add_argument("csv_path", nargs="?", default=None, help="match_index_<model>.csv to evaluate.")
-    p.add_argument("--truth", default="match_index_willis.csv")
+    config.add_collection_arg(p)
+    p.add_argument("--truth", default=None,
+                   help="Reference index to score against (default: the collection's truth file).")
     p.add_argument("--fuzzy-threshold", type=float, default=0.8)
-    p.add_argument("--report", default=None, help="Write a Markdown report here (default: eval_<label>.md)")
+    p.add_argument("--report", default=None, help="Write a Markdown report here (default: eval_<label>.md in the collection's eval/ folder)")
     p.add_argument(
         "--all", nargs="?", const=_ALL_DEFAULT, default=None, metavar="GLOB",
         help="Evaluate every index matching GLOB (quote it so the shell doesn't expand it "
-             "first), e.g. --all 'match_indexes/*.csv'. With no GLOB, searches "
-             "match_index_*.csv and match_indexes/match_index_*.csv. The truth file is "
-             "always excluded.",
+             "first), e.g. --all 'data/1895/indexes/*.csv'. With no GLOB, evaluates the collection's "
+             "own indexes/match_index_*.csv, so collections are never mixed. The truth file "
+             "is always excluded.",
     )
     p.add_argument(
         "--pages", default=None,
@@ -431,7 +434,8 @@ def register_parser(subparsers):
 
 
 def run(args) -> None:
-    truth_path = Path(args.truth)
+    collection = config.Collection.from_arg(getattr(args, "collection", None))
+    truth_path = Path(args.truth) if args.truth else collection.truth_path()
     if not truth_path.exists():
         raise SystemExit(f"Ground truth not found: {truth_path}")
     truth_rows, skipped_truth = load_index(truth_path)
@@ -455,7 +459,7 @@ def run(args) -> None:
         print(f"Restricting to content type(s) {sorted(content_types_filter)}: {len(truth_rows)} {truth_label} row(s)")
 
     if args.all:
-        patterns = _ALL_DEFAULT_PATTERNS if args.all == _ALL_DEFAULT else (args.all,)
+        patterns = (collection.index_pattern,) if args.all == _ALL_DEFAULT else (args.all,)
         paths = sorted({
             p
             for pat in patterns
@@ -486,7 +490,11 @@ def run(args) -> None:
         print(f"{label:20s} coverage={coverage:.1%} ({len(result.matched)}/{total_truth}) "
               f"missed={len(result.missed)} surplus={len(result.surplus)}")
 
-        report_path = Path(args.report) if (args.report and not args.all) else Path(f"eval_{label}.md")
+        report_path = (
+            Path(args.report) if (args.report and not args.all)
+            else collection.eval_dir / f"eval_{label}.md"
+        )
+        report_path.parent.mkdir(parents=True, exist_ok=True)
         report = format_report(
             label, result, truth_rows, skipped_truth, skipped_model,
             pages_filter=pages_filter, content_types_filter=content_types_filter,
