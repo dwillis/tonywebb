@@ -4,6 +4,39 @@
       "collection": "tw_newspaper_cuttings_1895",
       "reference_index": "data/1895/truth/match_index_willis.csv",
       "index_patterns": ["data/1895/indexes/match_index_*.csv"],
+      "model_indexes": {
+        "DeepSeek V4 Pro": [
+          "match_index_deepseek-v4-pro.csv",
+          "match_index_deepseek-v4-pro_cloud_1895.csv",
+          "match_index_deepseekv4pro_reconciled.csv"
+        ],
+        "Gemma 4 26B": ["match_index_gemma4_26b_reconciled.csv"],
+        "GLM 5.2": [
+          "match_index_gemini_glm.csv",
+          "match_index_glm52_cleaned.csv",
+          "match_index_glm52_reconciled.csv",
+          "match_index_reconciled_glm.csv"
+        ],
+        "Kimi K2.6": ["match_index_kimi-k2.6.csv"],
+        "MiniMax M3": [
+          "match_index_minimax3_cleaned.csv",
+          "match_index_minimaxm3_reconciled.csv"
+        ],
+        "Mistral Large 3": [
+          "match_index_mistral-large-3-675b-cloud.csv",
+          "match_index_mistral_large_3_cleaned.csv"
+        ],
+        "Nemotron 3 Super": ["match_index_nemotron_3_super_cleaned.csv"],
+        "Qwen 3.5 397B": [
+          "match_index_qwen3.5_397b-cloud.csv",
+          "match_index_qwen3.5_397b-cloud_cleaned.csv",
+          "match_index_qwen3.5_397b-cloud_fixed.csv",
+          "match_index_qwen3.5_cloud.csv"
+        ],
+        "Qwen 3.5 9B": ["match_index_qwen35_9b_reconciled.csv"],
+        "Qwen 3.6 35B": ["match_index_qwen36_35b_reconciled.csv"],
+        "Sonnet 4.6": ["match_index_sonnet46_reconciled.csv"]
+      },
       "transcript_dir": "data/1895/reconciled",
       "transcript_sources": [
         "data/1895/transcripts/qwen3.5-397b",
@@ -18,6 +51,15 @@
       "collection": "tw_newspaper_cuttings_1939",
       "reference_index": "data/1939/truth/noakes_1939.csv",
       "index_patterns": ["data/1939/indexes/match_index_*_1939.csv"],
+      "model_indexes": {
+        "DeepSeek V4 Flash": ["match_index_deepseek-v4-flash_cloud_1939.csv"],
+        "DeepSeek V4 Pro": ["match_index_deepseek-v4-pro_cloud_1939.csv"],
+        "GLM 5.2": ["match_index_glm-5.2_cloud_1939.csv"],
+        "GLM 5.3 Flash": ["match_index_glm-5.3-flash_cloud_1939.csv"],
+        "GLM 5.3": ["match_index_glm-5.3_cloud_1939.csv"],
+        "Kimi K3": ["match_index_kimi-k3_cloud_1939.csv"],
+        "Nemotron 3 Ultra": ["match_index_nemotron-3-ultra_cloud_1939.csv"]
+      },
       "transcript_dir": "data/1939/reconciled",
       "transcript_sources": [
         "data/1939/transcripts/qwen",

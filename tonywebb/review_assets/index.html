@@ -16,6 +16,7 @@
     <div><strong id="count-approved">—</strong><span>Approved</span></div>
     <div><strong id="count-deferred">—</strong><span>Deferred</span></div>
     <div><strong id="count-recheck">—</strong><span>Evidence changed</span></div>
+    <div><strong id="count-pages">—</strong><span>Pages complete</span></div>
     <p>Read the source. Settle the difference.<br><span>Your decisions carry forward into every export.</span></p>
   </section>
   <main>
@@ -23,7 +24,8 @@
       <div class="queue-heading"><h2>Review queue</h2><span id="queue-count"></span></div>
       <label>Collection<select id="collection"><option value="tw_newspaper_cuttings_1895">1895 cuttings</option><option value="tw_newspaper_cuttings_1939">1939 cuttings</option></select></label>
       <div class="filter-pair"><label>Review type<select id="kind"><option value="index">Index entries</option><option value="transcript">Transcriptions</option><option value="all">Both</option></select></label><label>Status<select id="status"><option value="open">Needs attention</option><option value="pending">Pending</option><option value="deferred">Deferred</option><option value="needs_recheck">Evidence changed</option><option value="date_confirmed">Date confirmed</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All active</option><option value="inactive">Removed sources</option></select></label></div>
-      <label>Review focus<select id="focus"><option value="">All reasons</option><option value="Date conflict">Conflicting dates</option><option value="Title variants">Title variants</option><option value="One source only">Single-source entries</option><option value="Repeated matchup">Repeated matchups</option><option value="unresolved OCR">Unresolved OCR</option><option value="arithmetic flags">Score totals to check</option><option value="spot check">Spot checks</option></select></label>
+      <label>Review focus<select id="focus"><option value="">All reasons</option><option value="Date conflict">Conflicting dates</option><option value="Title variants">Title variants</option><option value="One source only">Single-source entries</option><option value="Repeated matchup">Repeated matchups</option><option value="unresolved OCR">Unresolved OCR</option><option value="arithmetic flags">Score totals to check</option><option value="spot check">Spot checks</option><option value="Added by reviewer">Added by you</option></select></label>
+      <label>Page check<select id="page-check"><option value="">All pages</option><option value="unchecked">Not marked complete</option><option value="recheck">Check again</option><option value="complete">Complete</option></select></label>
       <label>Find an entry<input id="search" type="search" placeholder="Team, title, or page number"></label>
       <div id="queue" aria-label="Review items"></div><button id="more" hidden>Show 100 more</button>
       <details class="import-info"><summary>Sources & storage</summary><div id="import-info"></div></details>

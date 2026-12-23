@@ -163,3 +163,18 @@ footer{flex-direction:column}
 .reason-table { overflow-x: auto; }
 #reason-counts .reason-group td, #reason-counts .reason-group th { text-align: left; }
 .reason-group td:nth-child(2), .reason-group td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.page-list { max-height: 260px; overflow: auto; margin-bottom: 12px; }
+.page-list button { display: block; width: 100%; text-align: left; font-size: 12px; padding: 6px 8px; border-color: transparent; }
+.page-list button.selected { border-color: #93ab99; background: #f1f2eb; }
+.page-list button.rejected span { text-decoration: line-through; }
+.page-list small { display: block; color: var(--muted); }
+#add-form { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 16px; }
+#add-form[hidden] { display: none; }
+#add-error:not(:empty) { color: var(--red); font-size: 13px; }
+#keep-scan[aria-pressed="true"] { color: white; background: var(--green); border-color: var(--green); }
+/* The scan follows the scroll; the evidence below it would otherwise slide underneath. */
+@media (min-width: 901px) {
+  .desk.keep-scan .evidence > .panel:first-child { position: sticky; top: 12px; }
+  .desk.keep-scan .evidence > :not(:first-child) { display: none; }
+}

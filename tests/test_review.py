@@ -254,6 +254,64 @@ def test_malformed_rows_are_reported(setup):
     assert len(report["warnings"]) == 2
 
 
+def test_review_uses_one_index_per_model_and_rescores_on_import(setup):
+    store, manifest, root = setup
+    spec = json.loads(manifest.read_text())
+    profile = spec["collections"][0]
+    profile["model_indexes"] = {"Alpha": ["model.csv", "best.csv"], "Beta": ["beta.csv"]}
+    manifest.write_text(json.dumps(spec))
+    write_csv(root / "1895/best.csv", [row(), row("C v D", date="18950604")])
+    write_csv(root / "1895/beta.csv", [row("C v D", date="18950603")])
+    write_csv(root / "1895/unknown.csv", [row("C v D", date="18950603")])
+    report = import_sources(store, manifest)
+    collection = report["collections"][profile["collection"]]
+    choice = collection["model_indexes"]["Alpha"]
+    assert choice["selected"] == "best.csv"
+    assert choice["excluded"] == ["model.csv"]
+    assert choice["scores"]["best.csv"] == {"correct_dates": 1, "matched": 1}
+    assert any("unknown.csv" in warning for warning in report["warnings"])
+    assert set(collection["index_files"]) == {"1895/best.csv", "1895/beta.csv", "1895/reference.csv"}
+    item = find(store, title="C v D")
+    assert item["value"]["date"] == "18950604"
+    assert len(item["payload"]["candidates"]) == 2
+    save(store, item)
+
+    write_csv(root / "1895/reference.csv", [row(date="18950602")])
+    report = import_sources(store, manifest)
+    assert report["collections"][profile["collection"]]["model_indexes"]["Alpha"]["selected"] == "model.csv"
+    updated = store.detail(item["id"])
+    assert updated["payload"]["baseline"]["date"] == "18950603"
+    assert updated["status"] == "needs_recheck"
+    assert updated["value"]["date"] == "18950604"
+    assert find(store, year="1939")["value"]["date"] == "19390601"
+
+
+def test_model_selection_fallback_and_duplicate_guard(setup):
+    store, manifest, root = setup
+    spec = json.loads(manifest.read_text())
+    profile = spec["collections"][0]
+    profile["model_indexes"] = {"Alpha": ["model.csv", "missing.csv"]}
+    manifest.write_text(json.dumps(spec))
+    report = import_sources(store, manifest)
+    assert report["collections"][profile["collection"]]["model_indexes"]["Alpha"]["selected"] == "model.csv"
+    profile["model_indexes"]["Beta"] = ["model.csv"]
+    manifest.write_text(json.dumps(spec))
+    with pytest.raises(ValueError, match="Duplicate"):
+        import_sources(store, manifest)
+    assert store.latest_import() == report
+
+
+def test_one_ballot_per_occurrence_even_with_spelling_variants(setup):
+    store, manifest, root = setup
+    write_csv(root / "1895/alpha.csv", [row("C v D", date="18950603")])
+    write_csv(root / "1895/model.csv", [row("D v C"), row("C v D")])
+    write_csv(root / "1895/zeta.csv", [row("C v D")])
+    import_sources(store, manifest)
+    item = find(store, title="C v D")
+    assert item["value"]["date"] == "18950603"
+    assert len(item["payload"]["candidates"]) == 4
+
+
 @pytest.mark.parametrize("invalid", ["18950231", "18951300", "18950012", "00000000", "1895-06-01"])
 def test_invalid_dates_are_not_silently_accepted(invalid):
     with pytest.raises(ValueError):
@@ -704,3 +762,139 @@ def test_historical_original_date_migration(setup):
     groups = store.date_reason_groups("other")
     assert [(g["entries"][0]["before"], g["entries"][0]["after"]) for g in groups] == [
         ("18950601", ""), (None, "")]
+
+
+SLUG = "tw_newspaper_cuttings_1895"
+
+
+def add(store, title="E v F", date="18950605", page=1, content_type="match information"):
+    return store.add_entry(collection=SLUG, page=page, note="Foot of column 2",
+                           value={"matchup": title, "date": date, "content_type": content_type})
+
+
+def check(store, complete=True, revision=None):
+    entries = [i["id"] for i in store.items() if i["active"] and i["kind"] == "index"
+               and i["collection"] == SLUG and i["page"] == 1 and i["status"] != "rejected"]
+    if revision is None:
+        revision = store.page_checks().get(SLUG, {}).get(1, {}).get("revision", 0)
+    return store.check_page(collection=SLUG, page=1, complete=complete, revision=revision, entries=entries)
+
+
+def test_added_entry_is_approved_survives_reimport_and_exports(setup):
+    store, manifest, root = setup
+    item = add(store)
+    assert item["status"] == "approved" and item["payload"]["reasons"] == ["Added by reviewer"]
+    import_sources(store, manifest)
+    item = store.detail(item["id"])
+    assert item["active"] and item["status"] == "approved"
+    assert item["payload"]["reasons"] == ["Added by reviewer"]
+    result = store.export(root / "exports")
+    assert [r["matchup"] for r in read_export(result, "1895", "approved_index.csv")] == ["E v F"]
+    assert not any(r["matchup"] == "E v F" for r in read_export(result, "1939"))
+
+
+def test_added_entry_is_flagged_once_a_source_finds_it(setup):
+    store, manifest, root = setup
+    item = add(store)
+    write_csv(root / "1895/model.csv", [row(), row("E v F", date="18950605")])
+    import_sources(store, manifest)
+    item = store.detail(item["id"])
+    assert item["status"] == "needs_recheck"
+    assert "Now also in the imported sources" in item["payload"]["reasons"]
+    save(store, item)
+    import_sources(store, manifest)
+    assert store.detail(item["id"])["status"] == "approved"
+
+
+def test_added_entry_must_be_new_and_valid(setup):
+    store, _, _ = setup
+    with pytest.raises(ReviewConflict, match="already has this entry"):
+        add(store, "B v A", "18950601")
+    assert add(store, "A v B", "18950629")["status"] == "approved"  # a second fixture
+    with pytest.raises(ValueError, match="not in the imported sources"):
+        add(store, page=99)
+    with pytest.raises(ValueError):
+        add(store, date="18951340")
+    with pytest.raises(ValueError):
+        add(store, title=" ")
+
+
+def test_added_entry_can_be_corrected_reopened_and_rejected(setup):
+    store, _, _ = setup
+    item = add(store)
+    item = save(store, item, value={**item["value"], "date": "18950606"})
+    assert item["value"]["date"] == "18950606"
+    item = save(store, item, "pending")
+    assert item["value"]["date"] == "18950605"
+    assert save(store, item, "rejected")["status"] == "rejected"
+    assert store.cutting_entries(find(store)["id"])
+
+
+def test_added_entry_promotes_as_new(setup, capsys):
+    import argparse
+    from tonywebb.promote_reviewed import run
+    store, _, root = setup
+    add(store, "A v B", "18950629")
+    folder = Path(store.export(root / "exports")["path"]) / SLUG
+    truth = root / "truth.csv"
+    truth.write_text("matchup,page,date,content_type,collection,pages\nA v B,1,18950601,match information,X,1\n")
+    run(argparse.Namespace(reviewed=str(folder / "approved_index.csv"), truth=str(truth),
+                           dry_run=False, collection=SLUG))
+    assert [r["date"] for r in csv.DictReader(truth.open())] == ["18950601", "18950629"]
+
+
+def test_page_check_survives_additions_but_not_lost_entries(setup):
+    store, manifest, root = setup
+    assert check(store)["status"] == "complete"
+    write_csv(root / "1895/model.csv", [row(date="18950602"), row("C v D", date="18950603"), row("G v H")])
+    import_sources(store, manifest)
+    assert store.page_checks()[SLUG][1]["status"] == "complete"
+    write_csv(root / "1895/model.csv", [row(date="18950602")])
+    import_sources(store, manifest)
+    lost = store.page_checks()[SLUG][1]
+    assert lost["status"] == "recheck" and lost["lost"] == ["C v D"]
+    assert check(store)["status"] == "complete"
+    assert check(store, complete=False)["status"] == "unchecked"
+
+
+def test_page_check_rejects_a_stale_view(setup):
+    store, _, _ = setup
+    ids = [i["id"] for i in store.items() if i["kind"] == "index" and i["collection"] == SLUG]
+    add(store)
+    with pytest.raises(ReviewConflict, match="changed"):
+        store.check_page(collection=SLUG, page=1, complete=True, revision=0, entries=ids)
+    check(store)
+    with pytest.raises(ReviewConflict, match="changed"):
+        check(store, revision=0)
+
+
+def test_page_check_in_export_and_backup(setup):
+    store, _, root = setup
+    add(store)
+    check(store)
+    result = store.export(root / "exports")
+    page = read_export(result, "1895", "pages.csv")[0]
+    assert (page["page_check"], page["approved"], page["awaiting_review"]) == ("complete", "1", "2")
+    assert read_export(result, "1939", "pages.csv")[0]["page_check"] == "unchecked"
+    backup = ReviewStore(Path(result["path"]) / "review.sqlite3")
+    assert backup.page_checks() == store.page_checks()
+
+
+def test_http_add_entry_and_page_check(server):
+    base, _ = server
+    queue = json.loads(request(base, "/api/queue"))
+    body = {"collection": SLUG, "page": 1, "note": "",
+            "value": {"matchup": "E v F", "date": "18950605", "content_type": "match information"}}
+    with pytest.raises(HTTPError) as exc:
+        request(base, "/api/entries", body)
+    assert exc.value.code == 403
+    added = json.loads(request(base, "/api/entries", body, queue["token"]))
+    with pytest.raises(HTTPError) as exc:
+        request(base, "/api/entries", body, queue["token"])
+    assert exc.value.code == 409
+    queue = json.loads(request(base, "/api/queue"))
+    ids = [i["id"] for i in queue["items"] if i["kind"] == "index" and i["collection"] == SLUG]
+    assert added["id"] in ids
+    request(base, "/api/page-check", {"collection": SLUG, "page": 1, "complete": True,
+                                      "revision": 0, "entries": ids}, queue["token"])
+    assert json.loads(request(base, "/api/queue"))["pages"][SLUG]["1"]["status"] == "complete"

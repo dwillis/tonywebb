@@ -55,13 +55,16 @@ def make_server(store, port=8765, output_dir=Path("review/exports")):
                     self.send(200, (ASSETS / filename).read_bytes(), mime + "; charset=utf-8")
                 elif path == "/api/queue":
                     items, version = store.queue_snapshot()
+                    pages = store.page_checks()
                     compact = []
                     for i in items:
                         title = i["value"].get("matchup", i["payload"]["title"])
                         compact.append({k: i[k] for k in ["id", "collection", "kind", "page", "status", "active"]} |
-                                       {"title": title, "reasons": i["payload"]["reasons"],
+                                       {"title": title, "date": i["value"].get("date", ""),
+                                        "content_type": i["value"].get("content_type", ""), "reasons": i["payload"]["reasons"],
                                         "priority": i["payload"]["priority"]})
                     self.send(200, {"items": compact, "token": token, "queue_version": version,
+                                    "pages": pages,
                                     "content_types": sorted(VALID_CONTENT_TYPES | {"event information"}),
                                     "date_reasons": DATE_REASONS,
                                     "import": store.latest_import(), "database": str(store.path.resolve())})
@@ -108,6 +111,14 @@ def make_server(store, port=8765, output_dir=Path("review/exports")):
                     if set(body) - {"date_reason"} != required:
                         raise ValueError("Incomplete review decision; reload the item")
                     self.send(200, store.save(path.removeprefix("/api/items/"), **body))
+                elif path == "/api/entries":
+                    if set(body) - {"note"} != {"collection", "page", "value"}:
+                        raise ValueError("Enter the details of the missing entry")
+                    self.send(200, store.add_entry(**body))
+                elif path == "/api/page-check":
+                    if set(body) != {"collection", "page", "complete", "revision", "entries"}:
+                        raise ValueError("Incomplete page check; refresh the queue")
+                    self.send(200, store.check_page(**body))
                 elif path in {"/api/cutting-preview", "/api/cutting-approve"}:
                     commit = path == "/api/cutting-approve"
                     required = {"anchor", "cutting", "cutting_date", "selections"}
@@ -163,6 +174,14 @@ def run(args):
         report = import_sources(store, Path(args.manifest))
         for collection, counts in report["collections"].items():
             print(f"{collection}: {counts['index_items']} index entries, {counts['transcript_pages']} transcription pages")
+            for model, choice in counts["model_indexes"].items():
+                print(f"  {model}")
+                for name in [choice["selected"], *choice["excluded"]]:
+                    action = "Keep" if name == choice["selected"] else "Exclude"
+                    score = choice["scores"].get(name)
+                    detail = (f" ({score['correct_dates']} correct dates, {score['matched']} matched entries)"
+                              if score else "")
+                    print(f"    {action} {name}{detail}")
         for warning in report["warnings"]:
             print(f"Warning: {warning}")
         print(f"Saved candidates to {store.path}. Existing decisions retained.")

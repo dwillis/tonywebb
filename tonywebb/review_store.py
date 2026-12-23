@@ -19,6 +19,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from .config import COLLECTION_NAME, VALID_CONTENT_TYPES, Collection
+from .evaluate import IndexRow, evaluate
 from .normalize import normalize_date, symmetric_matchup_key, title_key
 
 
@@ -56,6 +57,13 @@ def index_key(row):
             else title_key(row["matchup"]))
 
 
+ADDED_REASON = "Added by reviewer"
+
+
+def labels_for(status):
+    return {"needs_recheck": "evidence changed", "date_confirmed": "date confirmed"}.get(status, status)
+
+
 class ReviewConflict(ValueError):
     """A different tab or import changed the evidence or decision being edited."""
 
@@ -83,6 +91,12 @@ class ReviewStore:
                 CREATE TABLE IF NOT EXISTS imports (
                     seq INTEGER PRIMARY KEY AUTOINCREMENT,
                     created_at TEXT NOT NULL, report TEXT NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS page_checks (
+                    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+                    collection TEXT NOT NULL, page INTEGER NOT NULL,
+                    complete INTEGER NOT NULL, entries TEXT NOT NULL,
+                    created_at TEXT NOT NULL
                 );
             """)
             from .date_undo import initialize
@@ -131,8 +145,105 @@ class ReviewStore:
                     evidence_hash=excluded.evidence_hash, active=1""",
                     (item["id"], item["collection"], item["kind"], item["page"],
                      payload, digest(content)))
+            self._keep_added(db, items, collections, working_hashes)
             db.execute("INSERT INTO imports(created_at, report) VALUES (?, ?)",
                        (now(), encode(report)))
+
+    @staticmethod
+    def _keep_added(db, items, collections, working_hashes):
+        """Entries a reviewer added have no source file, so an import must not retire them."""
+        imported = {(i["collection"], i["page"], i["payload"]["baseline"]["content_type"],
+                     index_key(i["payload"]["baseline"])) for i in items if i["kind"] == "index"}
+        for row in db.execute("SELECT * FROM items WHERE kind='index' AND active=0").fetchall():
+            payload = json.loads(row["payload"])
+            if not payload.get("added") or row["collection"] not in collections:
+                continue
+            base = payload["baseline"]
+            found = (row["collection"], row["page"], base["content_type"], index_key(base)) in imported
+            payload["reasons"] = [ADDED_REASON] + (["Now also in the imported sources"] if found else [])
+            payload["transcript_hash"] = working_hashes.get((row["collection"], row["page"]))
+            db.execute("UPDATE items SET payload=?,evidence_hash=?,active=1 WHERE id=?",
+                       (encode(payload), digest(payload), row["id"]))
+
+    def add_entry(self, *, collection, page, value, note=""):
+        """Record a match that no source found. Adding it from the scan is an approval."""
+        if not isinstance(page, int) or isinstance(page, bool):
+            raise ValueError("Page must be a positive whole number")
+        if not isinstance(note, str) or len(note) > 10000:
+            raise ValueError("Notes must be text, at most 10,000 characters")
+        if not isinstance(value, dict):
+            raise ValueError("Enter the details of the missing entry")
+        value = validate_value("index", {**value, "page": page}, "approved")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            on_page = [i for i in self._items(db, collection, page) if i["active"]]
+            if not on_page:
+                raise ValueError("This page is not in the imported sources")
+            for item in on_page:
+                if item["kind"] == "index" and all(
+                        f(item["value"]) == f(value) for f in
+                        (index_key, lambda v: v["date"], lambda v: v["content_type"])):
+                    raise ReviewConflict(f"Page {page} already has this entry ({labels_for(item['status'])}): "
+                                         f"{item['value']['matchup']}. Open it from the page list instead.")
+            transcript = next((i for i in on_page if i["kind"] == "transcript"), None)
+            payload = {"title": value["matchup"], "baseline": value, "candidates": [], "added": True,
+                       "reasons": [ADDED_REASON], "priority": 2,
+                       "transcript_hash": digest(transcript["value"]["text"]) if transcript else None,
+                       "image_url": Collection.from_arg(collection).page_url(page)}
+            item = make_item(collection, "index", page, ["added", uuid.uuid4().hex], payload)
+            evidence = digest(payload)
+            db.execute("INSERT INTO items VALUES (?,?,?,?,?,?,1)",
+                       (item["id"], collection, "index", page, encode(payload), evidence))
+            db.execute("""INSERT INTO decisions (item_id,status,value,evidence_hash,note,created_at)
+                          VALUES (?,'approved',?,?,?,?)""",
+                       (item["id"], encode(value), evidence, note, now()))
+        return self.detail(item["id"])
+
+    @staticmethod
+    def _page_checks(db, items):
+        """Latest page-complete marks as {collection: {page: check}}.
+
+        A mark needs rechecking once an entry that was listed when the page was
+        checked is no longer in the sources: the list may now lack that match.
+        New entries can't make a complete page incomplete, so they don't matter.
+        """
+        by_id = {i["id"]: i for i in items}
+        result = {}
+        for row in db.execute("""SELECT * FROM page_checks WHERE seq IN
+                                 (SELECT MAX(seq) FROM page_checks GROUP BY collection,page)"""):
+            lost = [by_id[e]["value"]["matchup"] for e in json.loads(row["entries"])
+                    if e in by_id and not by_id[e]["active"]]
+            result.setdefault(row["collection"], {})[row["page"]] = {
+                "status": "unchecked" if not row["complete"] else "recheck" if lost else "complete",
+                "revision": row["seq"], "checked_at": row["created_at"],
+                "lost": sorted(lost) if row["complete"] else []}
+        return result
+
+    def page_checks(self):
+        with self.connect() as db:
+            db.execute("BEGIN")
+            return self._page_checks(db, self._items(db))
+
+    def check_page(self, *, collection, page, complete, revision, entries):
+        """Mark that every match on the scan is listed, or withdraw that mark."""
+        if not isinstance(complete, bool) or not isinstance(page, int) or isinstance(page, bool):
+            raise ValueError("Incomplete page check; refresh the queue")
+        if not isinstance(entries, list) or not all(isinstance(e, str) for e in entries):
+            raise ValueError("Incomplete page check; refresh the queue")
+        with self.connect() as db:
+            db.execute("BEGIN IMMEDIATE")
+            items = [i for i in self._items(db, collection, page) if i["active"]]
+            if not items:
+                raise ValueError("This page is not in the imported sources")
+            current = sorted(i["id"] for i in items if i["kind"] == "index" and i["status"] != "rejected")
+            latest = db.execute("SELECT MAX(seq) FROM page_checks WHERE collection=? AND page=?",
+                                (collection, page)).fetchone()[0] or 0
+            if revision != latest or sorted(entries) != current:
+                raise ReviewConflict("This page changed in another tab or import. "
+                                     "Refresh the queue and check the list again.")
+            db.execute("INSERT INTO page_checks (collection,page,complete,entries,created_at) VALUES (?,?,?,?,?)",
+                       (collection, page, int(complete), encode(current), now()))
+            return self._page_checks(db, items)[collection][page]
 
     @staticmethod
     def _decode(row):
@@ -149,14 +260,15 @@ class ReviewStore:
                          else item["payload"]["baseline"])
         return item
 
-    def _items(self, db):
+    def _items(self, db, collection=None, page=None):
         # Avoid requiring SQLite's optional JSON extensions.
         latest = {row["item_id"]: dict(row) for row in db.execute("""
             SELECT d.* FROM decisions d JOIN
             (SELECT item_id, MAX(seq) AS seq FROM decisions GROUP BY item_id) x
             ON d.seq=x.seq""")}
         result = []
-        for row in db.execute("SELECT * FROM items ORDER BY collection,page,kind,id"):
+        where, args = ("WHERE collection=? AND page=?", (collection, page)) if collection is not None else ("", ())
+        for row in db.execute(f"SELECT * FROM items {where} ORDER BY collection,page,kind,id", args):
             item = dict(row)
             d = latest.get(item["id"])
             if d:
@@ -371,6 +483,8 @@ class ReviewStore:
             decisions = [dict(r) for r in db.execute("SELECT * FROM decisions ORDER BY seq")]
             skip_reviews = [dict(r) for r in db.execute("SELECT * FROM date_skip_reviews ORDER BY member_seq")]
             members = db.execute("SELECT * FROM date_batch_members ORDER BY decision_seq").fetchall()
+            checks = [dict(r) for r in db.execute("SELECT * FROM page_checks ORDER BY seq")]
+            page_checks = self._page_checks(db, all_items)
             imported = db.execute("SELECT report FROM imports ORDER BY seq DESC LIMIT 1").fetchone()
         manifest = {"created_at": now(), "collections": {},
                     "warning": "Corrected files are working drafts. Only approved_index.csv and "
@@ -404,7 +518,10 @@ class ReviewStore:
             for filename, rows in [("corrected_index.csv", corrected), ("approved_index.csv", approved)]:
                 write_index(folder / filename, rows)
             write_csv(folder / "pending.csv", ["id", "kind", "page", "status", "title"], pending)
+            pages = page_summary(items, page_checks.get(collection, {}))
+            write_csv(folder / "pages.csv", list(pages[0]), pages)
             manifest["collections"][collection] = {
+                "pages": dict(Counter(p["page_check"] for p in pages)),
                 "items": len(items), "statuses": dict(Counter(i["status"] for i in items)),
                 "corrected_index_rows": len(corrected), "approved_index_rows": len(approved),
                 "pending_items": len(pending)}
@@ -433,12 +550,26 @@ class ReviewStore:
             db.executemany("""INSERT INTO date_skip_reviews(member_seq,action,reviewed_seq,result_seq,reviewed_at,
                                                          date_reason,kept_date,kept_title) VALUES
                               (:member_seq,:action,:reviewed_seq,:result_seq,:reviewed_at,:date_reason,:kept_date,:kept_title)""", skip_reviews)
+            db.executemany("INSERT INTO page_checks VALUES (:seq,:collection,:page,:complete,:entries,:created_at)", checks)
             if imported:
                 db.execute("INSERT INTO imports(created_at,report) VALUES (?,?)",
                            (manifest["created_at"], imported[0]))
         final = output_dir / name
         staging.rename(final)
         return {"path": str(final.resolve()), "manifest": manifest}
+
+
+def page_summary(items, checks):
+    """One row per page: whether its list was checked, and how far its entries are reviewed."""
+    rows = []
+    for page in sorted({i["page"] for i in items}):
+        counts = Counter(i["status"] for i in items if i["page"] == page and i["kind"] == "index")
+        check = checks.get(page, {"status": "unchecked", "checked_at": ""})
+        rows.append({"page": page, "page_check": check["status"],
+                     "checked_at": check["checked_at"] if check["status"] != "unchecked" else "",
+                     "approved": counts["approved"], "rejected": counts["rejected"],
+                     "awaiting_review": sum(counts.values()) - counts["approved"] - counts["rejected"]})
+    return rows
 
 
 def validate_value(kind, value, status):
@@ -498,6 +629,102 @@ def write_index(path, rows):
 def make_item(collection, kind, page, key, payload):
     return {"id": digest([collection, kind, page, key]), "collection": collection,
             "kind": kind, "page": page, "payload": payload}
+
+
+def _read_review_index(path, warnings):
+    rows = []
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        reader = csv.DictReader(stream)
+        if not set(FIELDS[:4]) <= set(reader.fieldnames or []):
+            raise ValueError(f"Missing index columns in {path}; import cancelled")
+        seen = set()
+        for line_no, raw in enumerate(reader, 2):
+            try:
+                row = {"matchup": (raw.get("matchup") or "").strip(),
+                       "page": int(raw.get("page") or "0"),
+                       "date": normalize_date(raw.get("date") or ""),
+                       "content_type": (raw.get("content_type") or "").strip().lower()}
+                row = validate_value("index", row, "approved")
+            except (ValueError, TypeError) as exc:
+                warnings.append(f"{path.name}:{line_no}: {exc}")
+                continue
+            marker = encode(row)
+            if marker in seen:
+                continue
+            seen.add(marker)
+            rows.append(row)
+    return rows
+
+
+def _evaluation_rows(rows):
+    return [IndexRow(r["matchup"], r["page"], r["date"], r["content_type"]) for r in rows]
+
+
+def _review_indexes(root, profile, collection, warnings):
+    slug = collection.slug
+    files = []
+    for pattern in profile["index_patterns"]:
+        files.extend(root.glob(pattern))
+    exclude = profile.get("exclude_index_suffixes", [])
+    files = sorted({p for p in files if not any(p.name.endswith(s) for s in exclude)})
+    # Unsuffixed files are the historical default collection. Explicitly
+    # season-suffixed new runs must never leak through the broad 1895 glob.
+    files = [p for p in files if not (match := re.search(r"_((?:18|19|20)\d{2})\.csv$", p.name))
+             or match[1] == collection.season]
+    reference = root / profile["reference_index"]
+    if not reference.is_file() or not files:
+        raise ValueError(f"Missing index sources for {slug}; import cancelled")
+    files = sorted(set(files) - {reference})
+    models = profile.get("model_indexes")
+    if models is None:
+        # Older custom manifests treat each matching file as a separate source.
+        return {p: _read_review_index(p, warnings) for p in sorted([reference, *files])}, {}
+
+    available = {p.name: p for p in files}
+    if len(available) != len(files):
+        raise ValueError(f"Ambiguous index filenames for {slug}")
+    if not isinstance(models, dict) or not models:
+        raise ValueError(f"Expected model indexes for {slug}")
+    indexes = {reference: _read_review_index(reference, warnings)}
+    truth = _evaluation_rows(indexes[reference])
+    if not truth:
+        raise ValueError(f"No usable reference rows for {slug}")
+    selection = {}
+    assigned = set()
+    for model, names in models.items():
+        if not model.strip() or not isinstance(names, list) or not all(isinstance(n, str) for n in names):
+            raise ValueError(f"Invalid index list for {model} in {slug}")
+        if assigned.intersection(names) or len(set(names)) != len(names) or reference.name in names:
+            raise ValueError(f"Duplicate or reference index assigned to {model} in {slug}")
+        assigned.update(names)
+        candidates = {}
+        for name in sorted(names):
+            if name not in available:
+                warnings.append(f"{slug}: {model} index unavailable: {name}")
+                continue
+            rows = _read_review_index(available[name], warnings)
+            if rows:
+                candidates[name] = rows
+            else:
+                warnings.append(f"{slug}: no usable rows in {name}")
+        if not candidates:
+            raise ValueError(f"Missing index sources for {model} in {slug}")
+
+        # A missing date earns no credit. Counting agreements rather than
+        # percentages also rewards finding more of the reference entries.
+        scores = {}
+        if len(candidates) > 1:
+            for name, rows in candidates.items():
+                result = evaluate(truth, _evaluation_rows(rows))
+                scores[name] = {"correct_dates": result.date_agree, "matched": len(result.matched)}
+            winner = max(scores, key=lambda name: (scores[name]["correct_dates"], scores[name]["matched"]))
+        else:
+            winner = next(iter(candidates))
+        indexes[available[winner]] = candidates[winner]
+        selection[model] = {"selected": winner, "excluded": sorted(set(candidates) - {winner}), "scores": scores}
+    for name in sorted(available.keys() - assigned):
+        warnings.append(f"{slug}: skipped unassigned index {name}. Add it to model_indexes to include it.")
+    return dict(sorted(indexes.items())), selection
 
 
 def import_sources(store: ReviewStore, manifest_path: Path):
@@ -567,41 +794,13 @@ def import_sources(store: ReviewStore, manifest_path: Path):
             transcript_hashes[page] = digest(text)
             transcript_source_hashes[page] = digest(payload)
         groups = defaultdict(list)
-        files = []
-        for pattern in profile["index_patterns"]:
-            files.extend(root.glob(pattern))
-        exclude = profile.get("exclude_index_suffixes", [])
-        files = sorted({p for p in files if not any(p.name.endswith(s) for s in exclude)})
-        # Unsuffixed files are the historical default collection. Explicitly
-        # season-suffixed new runs must never leak through the broad 1895 glob.
-        files = [p for p in files if not (match := re.search(r"_((?:18|19|20)\d{2})\.csv$", p.name))
-                 or match[1] == collection.season]
+        indexes, selection = _review_indexes(root, profile, collection, report["warnings"])
         reference = root / profile["reference_index"]
-        if not reference.is_file() or not files:
-            raise ValueError(f"Missing index sources for {slug}; import cancelled")
-        files = sorted(set(files) | {reference})
-        for path in files:
-            with path.open(newline="", encoding="utf-8-sig") as stream:
-                reader = csv.DictReader(stream)
-                if not set(FIELDS[:4]) <= set(reader.fieldnames or []):
-                    raise ValueError(f"Missing index columns in {path}; import cancelled")
-                seen = set()
-                for line_no, raw in enumerate(reader, 2):
-                    try:
-                        row = {"matchup": (raw.get("matchup") or "").strip(),
-                               "page": int(raw.get("page") or "0"),
-                               "date": normalize_date(raw.get("date") or ""),
-                               "content_type": (raw.get("content_type") or "").strip().lower()}
-                        row = validate_value("index", row, "approved")
-                    except (ValueError, TypeError) as exc:
-                        report["warnings"].append(f"{path.name}:{line_no}: {exc}")
-                        continue
-                    marker = encode(row)
-                    if marker in seen:
-                        continue
-                    seen.add(marker)
-                    groups[(row["page"], row["content_type"], index_key(row))].append(
-                        {"source": str(path.relative_to(root)), "reference": path == reference, "value": row})
+        for path, rows in indexes.items():
+            source = str(path.relative_to(root))
+            for row in rows:
+                groups[(row["page"], row["content_type"], index_key(row))].append(
+                    {"source": source, "reference": path == reference, "value": row})
         index_count = 0
         for (page, content_type, key), candidates in sorted(groups.items()):
             dates_per_source = defaultdict(set)
@@ -615,7 +814,12 @@ def import_sources(store: ReviewStore, manifest_path: Path):
                 partitions[c["value"]["date"] if repeated else ""].append(c)
             for occurrence, options in sorted(partitions.items()):
                 reference_options = [c for c in options if c["reference"]]
-                votes = Counter(encode(c["value"]) for c in options)
+                # Retain spelling variants as evidence, but give a single
+                # model only one ballot for this occurrence.
+                ballots = {}
+                for candidate in options:
+                    ballots.setdefault(candidate["source"], encode(candidate["value"]))
+                votes = Counter(ballots.values())
                 baseline = reference_options[0]["value"] if reference_options else json.loads(votes.most_common(1)[0][0])
                 reasons = []
                 if len({c["value"]["date"] for c in options}) > 1:
@@ -637,7 +841,8 @@ def import_sources(store: ReviewStore, manifest_path: Path):
                 all_items.append(make_item(slug, "index", page, [content_type, key, occurrence], payload))
                 index_count += 1
         report["collections"][slug] = {"index_items": index_count, "transcript_pages": len(text_by_page),
-                                       "index_files": [str(p.relative_to(root)) for p in files],
+                                       "index_files": [str(p.relative_to(root)) for p in indexes],
+                                       "model_indexes": selection,
                                        "conflict_pages": len(logs)}
     store.import_items(all_items, collection_ids, report)
     return report

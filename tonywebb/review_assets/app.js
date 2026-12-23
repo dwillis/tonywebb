@@ -1,6 +1,6 @@
 'use strict';
 const $ = id => document.getElementById(id);
-let state = {items: [], token: '', types: [], reasons: {}, selected: null, dirty: false, limit: 100, busy: false};
+let state = {items: [], pages: null, token: '', types: [], reasons: {}, selected: null, dirty: false, limit: 100, busy: false};
 let loadSequence = 0;
 const labels = {date_confirmed: 'Date confirmed', pending: 'Pending', approved: 'Approved', rejected: 'Rejected', deferred: 'Deferred', needs_recheck: 'Evidence changed'};
 const esc = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -13,7 +13,9 @@ async function api(path, body) {
   return data;
 }
 function markDirty() { state.dirty = true; $('save-state').textContent = 'Unsaved changes'; }
-function canLeave() { return !state.dirty || window.confirm('There are unsaved edits. Leave this entry without saving them?'); }
+function addingEntry() { return Boolean($('add-form') && !$('add-form').hidden && $('add-title').value.trim()); }
+function canLeave() { return !(state.dirty || addingEntry()) || window.confirm('There are unsaved edits. Leave this entry without saving them?'); }
+function pageCheck(collection, page) { return state.pages?.[collection]?.[page] || {status: 'unchecked', revision: 0, lost: []}; }
 function filtered() {
   const term = $('search').value.trim().toLowerCase(), mode = $('status').value;
   return state.items.filter(i => i.collection === $('collection').value &&
@@ -22,6 +24,7 @@ function filtered() {
     (['all', 'inactive'].includes(mode) || (mode === 'open' ? ['pending', 'deferred', 'date_confirmed', 'needs_recheck'].includes(i.status) : i.status === mode)) &&
     !(i.status === 'date_confirmed' && $('focus').value === 'Date conflict') &&
     i.reasons.some(reason => reason.includes($('focus').value)) &&
+    (!$('page-check').value || pageCheck(i.collection, i.page).status === $('page-check').value) &&
     (!term || (/^\d+$/.test(term) ? i.page === Number(term) : i.title.toLowerCase().includes(term) || i.reasons.join(' ').toLowerCase().includes(term))))
     .sort((a,b) => (a.status === 'needs_recheck' ? -1 : a.priority) - (b.status === 'needs_recheck' ? -1 : b.priority) || a.page-b.page || a.title.localeCompare(b.title));
 }
@@ -31,13 +34,17 @@ function renderQueue() {
   $('queue').innerHTML = rows.slice(0, state.limit).map(i => `<button class="queue-item ${state.selected?.id === i.id ? 'selected' : ''}" data-id="${esc(i.id)}"><span class="item-top"><span>Page ${i.page} · ${i.kind === 'index' ? 'Index' : 'Text'}</span><span>${esc(labels[i.status])}</span></span><strong>${esc(i.title)}</strong><small>${esc(i.reasons.join(' · '))}</small></button>`).join('') || '<p class="muted">No items match these filters.</p>';
   $('more').hidden = rows.length <= state.limit;
   const collectionItems = state.items.filter(i => i.active && i.collection === $('collection').value);
+  const pageNumbers = [...new Set(collectionItems.map(i => i.page))];
+  $('count-pages').textContent = state.pages ? pageNumbers.filter(p => pageCheck($('collection').value, p).status === 'complete').length + ' / ' + pageNumbers.length : '—';
   for (const [id, status] of [['count-open','pending'], ['count-approved','approved'], ['count-deferred','deferred'], ['count-recheck','needs_recheck']]) {
     $(id).textContent = collectionItems.filter(i => i.status === status || (status === 'pending' && i.status === 'date_confirmed')).length.toLocaleString();
   }
 }
 async function refresh() {
+  // The desk may still be running an older server, which sends no page checks.
   const data = await api('/api/queue');
   state.version = data.queue_version;
+  state.pages = data.pages || null; $('page-check').disabled = !state.pages;
   state.items = data.items; state.token = data.token; state.types = data.content_types; state.reasons = data.date_reasons;
   $('reason-report').disabled = false;
   const warnings = data.import?.warnings || [];
@@ -68,7 +75,7 @@ function groupedCandidates(candidates) {
   for (const c of candidates) {
     const key = JSON.stringify(c.value);
     if (!groups.has(key)) groups.set(key, {value: c.value, sources: [], reference: false});
-    const group = groups.get(key); group.sources.push(c.source.replace('match_indexes/match_index_', '').replace('.csv', '')); group.reference ||= c.reference;
+    const group = groups.get(key); group.sources.push(c.source.replace(/^.*\//, '').replace(/^match_index_/, '').replace('.csv', '')); group.reference ||= c.reference;
   }
   return [...groups.values()].sort((a,b) => Number(b.reference)-Number(a.reference) || b.sources.length-a.sources.length);
 }
@@ -92,7 +99,7 @@ function renderItem(item, transcript) {
   let editor = isText ? `<label>Corrected transcription<textarea id="edit-text" class="transcript" spellcheck="false">${esc(v.text)}</textarea></label><p class="hint">Approval covers this complete page. Use a reading below to patch a uniquely located passage, or edit the text directly. Save a draft if review is unfinished.</p>` :
     `<label>Title / matchup<textarea id="edit-title" rows="2">${esc(v.matchup)}</textarea></label><div class="field-grid"><label>Date<input id="edit-date" value="${esc(v.date)}" placeholder="YYYYMMDD" maxlength="8" inputmode="numeric"></label><label>Source page<input id="edit-page" type="number" min="1" value="${v.page}" readonly></label></div><p class="hint">Use YYYYMMDD; 00 for an unknown month/day; blank if unknown.</p><label>Content type<select id="edit-type">${state.types.map(t => `<option value="${esc(t)}" ${t === v.content_type ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
   const variants = isText ? `<details><summary>Alternative full-page transcriptions (${p.alternatives.length})</summary><p class="hint">Replacing the whole page overwrites the editor's current text.</p>${p.alternatives.map((a,i) => `<details><summary>${esc(a.source)}</summary><pre>${esc(a.text)}</pre><button data-alternative="${i}">Use this whole page</button></details>`).join('')}</details>` :
-    `<div class="panel"><h3>Candidate readings</h3><p class="hint">Reference entries are suggestions until you approve them here. Source counts are not confidence scores.</p>${candidates.map((c,i) => `<div class="candidate">${c.reference ? badge('Reference index') : ''}<p>${esc(c.value.matchup)}</p><p class="${c.value.date !== v.date ? 'different' : ''}">${esc(c.value.date || 'Unknown date')} · ${esc(c.value.content_type)}</p><div class="sources">${esc(c.sources.join(' · '))}</div><button data-candidate="${i}">Use this reading</button></div>`).join('')}</div>`;
+    `<div class="panel"><h3>Candidate readings</h3><p class="hint">Reference entries are suggestions until you approve them here. Source counts are not confidence scores.</p>${p.added ? '<p>You added this entry from the scan. No imported source lists it under this title.</p>' : ''}${candidates.map((c,i) => `<div class="candidate">${c.reference ? badge('Reference index') : ''}<p>${esc(c.value.matchup)}</p><p class="${c.value.date !== v.date ? 'different' : ''}">${esc(c.value.date || 'Unknown date')} · ${esc(c.value.content_type)}</p><div class="sources">${esc(c.sources.join(' · '))}</div><button data-candidate="${i}">Use this reading</button></div>`).join('')}</div>`;
   const disputes = isText ? `<div class="panel"><h3>Logged OCR discrepancies (${p.disputes.length})</h3><p class="hint">These are historical machine decisions, not human approvals. A reading is only applied automatically when the current passage appears exactly once in the editor.</p>${p.arithmetic_flags.map(f => `<p class="stale-note">Arithmetic flag: printed total ${esc(f.printed_total)}, computed sum ${esc(f.computed_sum)}. Preserve what is printed.</p>`).join('')}${p.notes.map(n => `<p class="hint">${esc(n)}</p>`).join('')}${p.disputes.map((d,i) => `<details class="dispute"><summary>Dispute ${esc(d.id)} · ${esc(d.resolution)} · ${esc((d.chosen || '').slice(0,100))}</summary><p class="hint">Before: ${esc(d.context_before)}</p><p>Current logged reading</p><pre>${esc(d.chosen)}</pre>${Object.entries(d.variants).map(([source,text],j) => `<div class="reading"><span class="sources">${esc(source)}</span><pre>${esc(text)}</pre><button data-dispute="${i}" data-reading="${j}">Apply this passage</button></div>`).join('')}<p class="hint">After: ${esc(d.context_after)}</p></details>`).join('')}</div>` : '';
   $('workspace').innerHTML = `<div class="item-heading"><div><p class="eyebrow">${esc(item.collection.match(/\d{4}/)?.[0])} COLLECTION · SOURCE PAGE ${item.page} · ${isText ? 'TRANSCRIPTION' : 'INDEX ENTRY'}</p><h2>${esc(p.title)}</h2>${p.reasons.map(r => badge(r)).join('')}</div><div>${badge(labels[item.status], item.stale ? 'warn' : item.status === 'approved' ? 'good' : '')}</div></div>
     ${item.stale ? '<div class="stale-note">The evidence changed after your last decision. Your saved correction is preserved below. Compare the new evidence and approve again when satisfied.</div>' : ''}
@@ -101,6 +108,7 @@ function renderItem(item, transcript) {
     <div class="desk"><div class="evidence"><div class="panel"><div class="panel-heading"><h3>Original page</h3><button id="zoom">Zoom scan</button></div><div class="scan-viewport" id="scan-viewport"><img id="scan" src="${esc(p.image_url)}" alt="Original ${esc(item.collection)} cutting, page ${item.page}"></div><p class="scan-help" id="scan-help">Scroll to inspect the scan. <a href="${esc(p.image_url)}" target="_blank" rel="noopener">Open full image ↗</a></p></div>
     ${transcript ? `<details class="panel"><summary>Read the working transcription</summary><pre>${esc(transcript.value.text)}</pre><button id="open-transcript">Review this transcription page</button></details>` : ''}${variants}${disputes}</div>
     <div><div class="panel editor"><h3>Your ${isText ? 'page' : 'entry'}</h3>${editor}${isText ? '' : reasonPicker('Date correction reason')}<label>Review note<textarea id="edit-note" rows="2" placeholder="Optional: evidence, uncertainty, or reason for a correction">${esc(item.decision?.note || '')}</textarea></label><div class="actions"><button class="primary" id="approve">Approve & next</button><button id="defer">Save draft / defer</button>${!isText ? '<button class="danger" id="reject">Reject entry</button>' : ''}${item.decision ? '<button id="reopen">Reopen review</button>' : ''}</div><p class="hint">Decisions are saved to the local database. Ctrl/⌘ + Enter approves; Ctrl/⌘ + S saves a draft.</p></div>
+    <div class="panel" id="page-panel" hidden></div>
     <details class="panel"><summary>Decision history (${item.history.length})</summary>${item.history.length ? item.history.map((d,i) => `<div class="history-entry"><strong>${esc(labels[d.status])}</strong><p>${esc(new Date(d.created_at).toLocaleString())}</p>${d.date_reason ? badge(state.reasons[d.date_reason]) : ''}<p>${esc(d.note)}</p><details><summary>Saved value</summary><pre>${esc(isText ? d.value.text : JSON.stringify(d.value,null,2))}</pre></details><button data-restore="${i}">Restore into editor</button></div>`).join('') : '<p class="muted">No human decision saved yet.</p>'}</details><details class="panel"><summary>Imported baseline</summary><pre>${esc(isText ? p.baseline.text : JSON.stringify(p.baseline,null,2))}</pre><button id="baseline">Restore baseline into editor</button></details></div></div>`;
   $('scan').addEventListener('error', () => { $('scan-help').prepend(document.createTextNode('The archive image could not load. Check your internet connection or open the image directly. ')); });
   if ($('cutting-launch')) $('cutting-launch').onclick = () => openCutting(item, isText ? v.text : transcript?.value.text);
@@ -133,7 +141,77 @@ function renderItem(item, transcript) {
   if ($('reopen')) $('reopen').onclick = () => {
     if (window.confirm('Reopen this item using the imported baseline? Your earlier corrections remain in decision history.')) save('pending', false);
   };
+  renderPagePanel(item);
   if (!item.active) $('workspace').querySelectorAll('input,textarea,select,.actions button,[data-date-reason]').forEach(el => el.disabled = true);
+}
+function pageEntries(item) {
+  return state.items.filter(i => i.active && i.kind === 'index' && i.collection === item.collection && i.page === item.page)
+    .sort((a,b) => a.title.localeCompare(b.title) || (a.date || '').localeCompare(b.date || ''));
+}
+function scanKept() { return Boolean(document.querySelector('.desk.keep-scan')); }
+function keepScan(on) {
+  document.querySelector('.desk').classList.toggle('keep-scan', on);
+  $('keep-scan').setAttribute('aria-pressed', String(on));
+}
+// Every entry on this page beside the scan, so gaps can be spotted and filled.
+function renderPagePanel(item) {
+  const panel = $('page-panel');
+  if (!state.pages || !item.active) return;
+  const entries = pageEntries(item), check = pageCheck(item.collection, item.page);
+  const waiting = entries.filter(i => !['approved', 'rejected'].includes(i.status)).length;
+  const status = {complete: badge('Page complete', 'good'), recheck: badge('Check again', 'warn'), unchecked: badge('Not marked complete')}[check.status];
+  panel.hidden = false;
+  panel.innerHTML = `<div class="panel-heading"><h3>All entries on page ${item.page} (${entries.length})</h3>${status}</div>
+    ${check.status === 'recheck' ? `<p class="stale-note">Listed when you checked this page, but no longer in the sources: ${esc(check.lost.join('; '))}. Add any that belong here, then mark the page again.</p>` : ''}
+    <div class="page-list">${entries.map(i => `<button data-page-entry="${esc(i.id)}" class="${i.id === item.id ? 'selected' : ''} ${i.status === 'rejected' ? 'rejected' : ''}"><span>${esc(i.title)}</span><small>${esc(i.date || 'No date')} · ${esc(i.content_type)} · ${esc(labels[i.status])}</small></button>`).join('') || '<p class="muted">No entries on this page yet.</p>'}</div>
+    <div class="actions"><button id="keep-scan" aria-pressed="${scanKept()}">Keep scan beside list</button><button id="add-open">Add missing entry</button>${check.status === 'complete' ? '<button id="page-reopen">Remove complete mark</button>' : '<button id="page-complete">Mark page complete</button>'}</div>
+    <p class="hint">Mark the page complete when every match on the scan is in this list.${waiting ? ` ${waiting} still ${waiting === 1 ? 'needs its' : 'need their'} own review.` : ''}</p>
+    <form id="add-form" hidden><h3>Add missing entry to page ${item.page}</h3>
+      <label>Title / matchup<textarea id="add-title" rows="2" maxlength="3000"></textarea></label>
+      <div class="field-grid"><label>Date<input id="add-date" placeholder="YYYYMMDD" maxlength="8" inputmode="numeric"></label>
+      <label>Content type<select id="add-type">${state.types.map(t => `<option value="${esc(t)}" ${t === 'match information' ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label></div>
+      <p class="hint">Use YYYYMMDD; 00 for an unknown month/day; blank if unknown.</p>
+      <label>Review note<input id="add-note" placeholder="Optional: where it is on the page"></label>
+      <p id="add-error" role="alert"></p>
+      <div class="actions"><button type="submit" class="primary">Add & approve</button><button type="button" id="add-cancel">Cancel</button></div></form>`;
+  panel.querySelectorAll('[data-page-entry]').forEach(b => b.onclick = () => selectItem(b.dataset.pageEntry));
+  $('keep-scan').onclick = () => { keepScan(!scanKept()); $('page-panel').scrollIntoView({block: 'nearest'}); };
+  $('add-open').onclick = () => { keepScan(true); $('add-form').hidden = false; $('add-title').focus(); };
+  $('add-cancel').onclick = () => { $('add-form').reset(); $('add-form').hidden = true; $('add-open').focus(); };
+  $('add-form').onsubmit = event => { event.preventDefault(); addEntry(item); };
+  if ($('page-complete')) $('page-complete').onclick = () => markPage(item, true, entries);
+  if ($('page-reopen')) $('page-reopen').onclick = () => markPage(item, false, entries);
+}
+// Both actions redraw only this panel, so unsaved edits to the open entry survive.
+async function pageAction(item, action, onError) {
+  if (state.busy) return;
+  state.busy = true;
+  const buttons = $('page-panel').querySelectorAll('button');
+  buttons.forEach(b => b.disabled = true);
+  try {
+    const message = await action();
+    await refresh();
+    renderPagePanel(item);
+    notice(message);
+  } catch(error) { onError(error.message); buttons.forEach(b => b.disabled = false); }
+  finally { state.busy = false; }
+}
+function addEntry(item) {
+  $('add-error').textContent = '';
+  return pageAction(item, async () => {
+    const saved = await api('/api/entries', {collection: item.collection, page: item.page, note: $('add-note').value,
+      value: {matchup: $('add-title').value, date: $('add-date').value.trim(), content_type: $('add-type').value}});
+    return `Added and approved: ${saved.value.matchup}.`;
+  }, message => { $('add-error').textContent = message; });
+}
+function markPage(item, complete, entries) {
+  if (addingEntry()) { notice('Add or cancel the missing entry before marking this page.', true); return; }
+  return pageAction(item, async () => {
+    await api('/api/page-check', {collection: item.collection, page: item.page, complete,
+      revision: pageCheck(item.collection, item.page).revision,
+      entries: entries.filter(i => i.status !== 'rejected').map(i => i.id)});
+    return complete ? `Page ${item.page} marked complete.` : `Complete mark removed from page ${item.page}.`;
+  }, message => notice(message, true));
 }
 function setValue(value) {
   if (state.selected.kind === 'transcript') $('edit-text').value = value.text;
@@ -145,6 +223,7 @@ function editedValue() {
 }
 async function save(status, advance) {
   if (state.busy || !state.selected?.active) return;
+  if (addingEntry()) { notice('Add or cancel the missing entry before saving this one.', true); return; }
   const item = state.selected, before = filtered(), position = before.findIndex(i => i.id === item.id);
   const next = before[position + 1];
   state.busy = true;
@@ -186,7 +265,7 @@ $('focus').addEventListener('change', () => {
   state.limit = 100;
   renderQueue();
 });
-for (const id of ['kind','status','search']) $(id).addEventListener('input', () => { state.limit = 100; renderQueue(); });
+for (const id of ['kind','status','search','page-check']) $(id).addEventListener('input', () => { state.limit = 100; renderQueue(); });
 let previousCollection = $('collection').value;
 $('collection').addEventListener('change', () => {
   if (state.busy || !canLeave()) { $('collection').value = previousCollection; return; }
@@ -215,9 +294,14 @@ $('export').onclick = async () => {
   finally { $('export').disabled = false; }
 };
 $('close-dialog').onclick = () => $('export-dialog').close();
-window.addEventListener('beforeunload', e => { if (state.dirty) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (state.dirty || addingEntry()) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || !state.selected || !(e.ctrlKey || e.metaKey)) return;
+  if (e.target.closest?.('#add-form')) {  // these keys must not approve the entry behind the form
+    if (e.key === 'Enter') { e.preventDefault(); $('add-form').requestSubmit(); }
+    if (e.key.toLowerCase() === 's') e.preventDefault();
+    return;
+  }
   if (e.key === 'Enter') { e.preventDefault(); save('approved', true); }
   if (e.key.toLowerCase() === 's') { e.preventDefault(); save('deferred', false); }
 });

@@ -71,6 +71,16 @@ saved decisions, and exports work locally.
   saves unfinished corrections without approving them. **Reject entry** excludes
   an index candidate from corrected output. Transcription pages cannot be
   rejected. `Ctrl/Cmd+Enter` approves; `Ctrl/Cmd+S` saves a draft without advancing.
+- **All entries on page N** lists everything found on the open page, beside the
+  scan; **Keep scan beside list** holds the scan in view as you scroll.
+  **Add missing entry** records a match no source found; it is approved at
+  once, kept through later imports, and exported and promoted like any other.
+  If a source later finds the same match, both entries are kept and yours is
+  flagged for another look. To undo an addition, open it and reject it.
+- **Mark page complete** records that every match on the scan is in that list.
+  Entries on the page still need their own approval. If a later import drops an
+  entry that was listed, the page changes to **Check again** and names it.
+  Filter by **Page check** to find the pages still to do.
 - Use the status filter to revisit decisions. **Reopen review** returns to the
   imported baseline. Earlier values remain in **Decision history** and can be
   restored into the editor and saved as a new decision.
@@ -146,6 +156,7 @@ Each export creates a fresh directory under `review/exports/`, containing:
 | `<collection>/approved_index.csv` | Only explicit human approvals whose evidence is still current |
 | `<collection>/corrected_transcripts/` | All imported pages with saved transcription edits applied |
 | `<collection>/approved_transcripts/` | Only complete pages explicitly approved against current evidence |
+| `<collection>/pages.csv` | One row per page: whether it is marked complete, and its approved, rejected, and awaiting-review counts |
 | `<collection>/pending.csv` | Pending, deferred, and changed-evidence items |
 | `manifest.json` | Source/import summary, counts, and export semantics |
 | `decisions.jsonl`, `items.jsonl` | Full decision history and candidate/evidence snapshots, including inactive items |
@@ -178,6 +189,24 @@ It maps each collection to its reference index, model indexes, baseline
 transcripts, alternative transcription runs, and conflict log under
 `data/<season>/`. Model files with another explicit season suffix are excluded
 from a collection's input glob.
+
+For 1895 and 1939, `model_indexes` groups alternative filenames for each
+extraction model. Add a new run to its model's list, or add a separate list for
+a distinct model version or size. Unassigned files produce a warning and are
+skipped. If a model has no usable index, the import stops. Older custom manifests
+without `model_indexes` treat each matching CSV as a separate source.
+
+Each review import compares competing runs against that season's reference
+using the evaluator's matching rules. The run with the most matched entries
+with an agreeing, nonblank date wins. Ties go to the most matched entries,
+then the alphabetically first filename. The 1895 comparison is limited to
+the pages covered by Willis. The command prints the selected and excluded
+files and saves the comparison in the import report.
+
+The reference reading takes precedence where present. Otherwise each selected
+model gets one vote per occurrence. If a file gives several spellings for the
+same occurrence, the first reading votes and the others remain available
+for inspection. A tie between readings goes to the first in file order.
 
 Candidate identity uses the original collection, page, content type, and
 normalized title, not your corrected title/date. If a source itself renames an
