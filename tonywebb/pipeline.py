@@ -54,11 +54,13 @@ def load_pages(input_path: Path) -> list[tuple[int, str]]:
 
 
 def resolve_model(model_id: str):
-    """Look up a model by ID from all registered llm plugins."""
-    all_models = {m.model_id: m for m in llm.get_models()}
-    if model_id not in all_models:
-        raise SystemExit(f"Unknown model: {model_id!r}. Run 'llm models' to see available models.")
-    return all_models[model_id]
+    """Look up a model by ID or alias from all registered llm plugins."""
+    try:
+        return llm.get_model(model_id)
+    except llm.UnknownModelError:
+        raise SystemExit(
+            f"Unknown model: {model_id!r}. Run 'llm models' to see available models."
+        ) from None
 
 
 class RawResponseLog:

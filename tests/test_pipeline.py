@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from tonywebb.llm_common import JSONExtractError
+from tonywebb import pipeline
 from tonywebb.pipeline import (
     PageResult,
     RawResponseLog,
@@ -192,3 +193,13 @@ class TestRunPages:
         assert results[1].items == []
         assert results[1].raw == "not json"
         assert results[1].error == "bad"
+
+
+class TestResolveModel:
+    def test_accepts_alias_and_full_id(self):
+        for name in ("claude-sonnet-5.6", "anthropic/claude-sonnet-5-6"):
+            assert pipeline.resolve_model(name).model_id == "anthropic/claude-sonnet-5-6"
+
+    def test_unknown_model_exits(self):
+        with pytest.raises(SystemExit, match="Unknown model"):
+            pipeline.resolve_model("no-such-model")
