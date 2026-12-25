@@ -151,3 +151,12 @@ class TestNoThinkingKwargsAgainstRealPlugin:
         model = llm.get_model("claude-haiku-4.5")
         kwargs = no_thinking_kwargs(model)
         model.Options(**kwargs)  # raises pydantic.ValidationError if rejected
+
+    def test_always_thinking_model_gets_low_effort(self):
+        # The plugin only rejects thinking=False when building the request,
+        # not in Options validation, so check the flag and kwargs directly.
+        model = llm.get_model("claude-sonnet-5.6")
+        assert model.always_thinks
+        kwargs = no_thinking_kwargs(model)
+        assert kwargs == {"thinking_effort": "low"}
+        model.Options(**kwargs)

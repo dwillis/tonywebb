@@ -79,13 +79,18 @@ def _first_json_object(text: str, original_error: json.JSONDecodeError) -> dict:
 
 
 def no_thinking_kwargs(model) -> dict:
-    """Return prompt kwargs that disable thinking for models that support it."""
+    """Return prompt kwargs that disable thinking, or minimize it where it can't be disabled."""
     model_id: str = getattr(model, "model_id", "") or ""
     model_type = type(model).__module__ or ""
     if "ollama" in model_type:
         # llm-ollama exposes thinking as `think`
         return {"think": False}
     if any(x in model_id.lower() for x in ("claude", "opus", "sonnet", "haiku")):
+        if getattr(model, "always_thinks", False):
+            # Some Claude models (e.g. claude-sonnet-5.6) can't turn thinking
+            # off; llm-anthropic raises ValueError on thinking=False. Ask for
+            # the least thinking instead.
+            return {"thinking_effort": "low"}
         # Anthropic extended thinking: current llm-anthropic (0.25+) disables
         # it via a boolean `thinking` option. An older plugin version used a
         # bare `budget_tokens=0` kwarg -- that field no longer exists on
