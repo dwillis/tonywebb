@@ -35,7 +35,9 @@
         ],
         "Qwen 3.5 9B": ["match_index_qwen35_9b_reconciled.csv"],
         "Qwen 3.6 35B": ["match_index_qwen36_35b_reconciled.csv"],
-        "Sonnet 4.6": ["match_index_sonnet46_reconciled.csv"]
+        "Opus 5.6": ["match_index_claude-opus-5.6.csv"],
+        "Sonnet 4.6": ["match_index_sonnet46_reconciled.csv"],
+        "Sonnet 5.6": ["match_index_claude-sonnet-5.6.csv"]
       },
       "transcript_dir": "data/1895/reconciled",
       "transcript_sources": [
@@ -58,7 +60,10 @@
         "GLM 5.3 Flash": ["match_index_glm-5.3-flash_cloud_1939.csv"],
         "GLM 5.3": ["match_index_glm-5.3_cloud_1939.csv"],
         "Kimi K3": ["match_index_kimi-k3_cloud_1939.csv"],
-        "Nemotron 3 Ultra": ["match_index_nemotron-3-ultra_cloud_1939.csv"]
+        "Fable 5.2": ["match_index_claude-fable-5.2_1939.csv"],
+        "Nemotron 3 Ultra": ["match_index_nemotron-3-ultra_cloud_1939.csv"],
+        "Opus 5.6": ["match_index_claude-opus-5.6_1939.csv"],
+        "Sonnet 5.6": ["match_index_claude-sonnet-5.6_1939.csv"]
       },
       "transcript_dir": "data/1939/reconciled",
       "transcript_sources": [
