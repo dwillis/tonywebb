@@ -325,13 +325,37 @@ _DAY_MONTH_RE = re.compile(
 )
 
 
-def resolve_date_phrase(phrase: str | None, publication_date: date | None, year: int = 1895) -> str | None:
+_TODAY_RE = re.compile(r"\bto-?\s?day\b", re.IGNORECASE)
+_TOMORROW_RE = re.compile(r"\bto-?\s?morrow\b", re.IGNORECASE)
+
+
+def _resolve_upcoming(phrase: str, publication_date: date) -> date | None:
+    """Date of a fixture still to be played: on or after publication day."""
+    wd_match = _WEEKDAY_RE.search(phrase)
+    if wd_match:
+        ahead = (_WEEKDAYS[wd_match.group(1).lower()] - publication_date.weekday()) % 7
+        return publication_date + timedelta(days=ahead)
+    if _TOMORROW_RE.search(phrase):
+        return publication_date + timedelta(days=1)
+    if _TODAY_RE.search(phrase):
+        return publication_date
+    return None
+
+
+def resolve_date_phrase(
+    phrase: str | None, publication_date: date | None, year: int = 1895, *, upcoming: bool = False
+) -> str | None:
     """Deterministically resolve a verbatim date reference to YYYYMMDD.
 
     Handles: named holidays for the season ("on Whit-Monday"), explicit month/day
     ("5 August" or "August 5th"), and weekday names relative to the page's
     publication date ("on Saturday", with a "last week" qualifier pushing the
     result back an additional 7 days, e.g. "Friday in last week").
+
+    Weekdays normally look BACK from the publication date, since papers report
+    matches already played. Pass upcoming=True for a published fixture list,
+    where "SATURDAY" means the coming Saturday; "to-day" and "to-morrow" are
+    resolved then too.
 
     Returns None if the phrase can't be confidently resolved -- callers
     should fall back to the model's own "date" field in that case.
@@ -357,6 +381,9 @@ def resolve_date_phrase(phrase: str | None, publication_date: date | None, year:
 
     if publication_date is None:
         return None
+    if upcoming:
+        ahead = _resolve_upcoming(p, publication_date)
+        return ahead.strftime("%Y%m%d") if ahead else None
     wd_match = _WEEKDAY_RE.search(p)
     if not wd_match:
         return None

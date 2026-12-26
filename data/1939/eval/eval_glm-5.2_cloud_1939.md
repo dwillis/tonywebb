@@ -4,7 +4,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 
 - **noakes_1939 coverage (recall): 446/1353 (33.0%)**
 - Exact-key matches: 358; fuzzy-only matches: 88
-- Date agreement (matched pairs, both dated): 300/446 (67.3%)
+- Date agreement (matched pairs, both dated): 301/446 (67.5%)
 - Content-type agreement (type-blind matches): 411/417 (98.6%)
 - Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 409/446 (91.7%)
 - Missed noakes_1939 rows: 907
@@ -1021,9 +1021,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 1 | Caldecote II v RBS | 19390624 | match information |
 | 3 | Bedford Martlets | 19390800 | team information |
 | 3 | Bedford Martlets v Royal Marines Chatham | 19390803 | match information |
-| 3 | Bedfordshire v Buckinghamshire | 19390802 | fixture information |
-| 3 | Bedfordshire v Hertfordshire | 19390728 | fixture information |
-| 3 | Bedfordshire v Oxfordshire | 19390731 | fixture information |
+| 3 | Bedfordshire v Buckinghamshire | 19390809 | fixture information |
+| 3 | Bedfordshire v Hertfordshire | 19390804 | fixture information |
+| 3 | Bedfordshire v Oxfordshire | 19390807 | fixture information |
 | 3 | Modern School players | 19390000 | player information |
 | 3 | Old Bedfordians v Bedford School | 19390728 | match information |
 | 5 | Bedford and District League match list | 19390800 | league information |

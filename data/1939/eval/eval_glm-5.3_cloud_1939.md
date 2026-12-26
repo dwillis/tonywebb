@@ -4,9 +4,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 
 - **noakes_1939 coverage (recall): 1119/1353 (82.7%)**
 - Exact-key matches: 775; fuzzy-only matches: 344
-- Date agreement (matched pairs, both dated): 701/1119 (62.6%)
+- Date agreement (matched pairs, both dated): 908/1119 (81.1%)
 - Content-type agreement (type-blind matches): 1000/1009 (99.1%)
-- Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 1044/1119 (93.3%)
+- Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 1031/1119 (92.1%)
 - Missed noakes_1939 rows: 234
 - Surplus model rows on noakes_1939-covered pages (review list, NOT false positives -- noakes_1939 is partial even within these pages): 302
 - Skipped (malformed) noakes_1939 rows: 1
@@ -525,9 +525,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | Page | Matchup | Date | Type |
 |---:|---|---|---|
 | 1 | Caldecote v RBS | 19390624 | match information |
-| 3 | Bedfordshire v Buckinghamshire | 19390802 | fixture information |
-| 3 | Bedfordshire v Hertfordshire | 19390728 | fixture information |
-| 3 | Bedfordshire v Oxfordshire | 19390731 | fixture information |
+| 3 | Bedfordshire v Buckinghamshire | 19390809 | fixture information |
+| 3 | Bedfordshire v Hertfordshire | 19390804 | fixture information |
+| 3 | Bedfordshire v Oxfordshire | 19390807 | fixture information |
 | 3 | Old Bedfordians v Bedford School | 19390728 | match information |
 | 3 | Roy Crompton Bedford School Fielding Prize | 19390000 | award information |
 | 3 | Season Performance KC Campin 45 wickets | 19390000 | statistics |
@@ -651,12 +651,12 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 38 | Hanham v Stapleton | 19390610 | match information |
 | 38 | James Cranston | 18890000 | biography |
 | 38 | SAP Kitcat | 18960000 | biography |
-| 39 | HJ Huggins' Benefit Stroud v Newport | 19390708 | fixture information |
+| 39 | HJ Huggins' Benefit Stroud v Newport | 19390715 | fixture information |
 | 39 | Match Performance FP Gardiner Oakridge v Whiteway | 19390700 | statistics |
 | 39 | Match Performance J Harris hat-trick Copechats v Burrows | 19390708 | statistics |
 | 39 | Match Performance J Prime Stroud Councils v King's Stanley | 19390700 | statistics |
 | 39 | Match Performance W Beale hits the stumps three times in his opening over Stancombe Park v Shell Mex | 19390700 | statistics |
-| 39 | Strachan's v Estcourt | 19390708 | fixture information |
+| 39 | Strachan's v Estcourt | 19390715 | fixture information |
 | 42 | AH Derrick | 19390000 | photograph |
 | 42 | Match Performance J Lansberry Flax Bourton v Stoke Bishop | 19390819 | statistics |
 | 43 | Optimists Tour | 19390800 | tour information |
@@ -698,13 +698,13 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 50 | Match Performance E Evans Elstree v West Herts II | 19390729 | statistics |
 | 50 | Match Performance Halliwell Offley v Hatfield Hyde | 19390729 | statistics |
 | 50 | Match Performance T Down Radlett v Stanmore | 19390730 | statistics |
-| 51 | Bedmond v Litholite | 19390729 | fixture information |
+| 51 | Bedmond v Litholite | 19390805 | fixture information |
 | 51 | Bedmond v Nash Mills | 19390729 | match information |
-| 51 | Herts CC Staff v Hatfield Hyde | 19390729 | fixture information |
+| 51 | Herts CC Staff v Hatfield Hyde | 19390805 | fixture information |
 | 51 | Match Performance H Gentle Bedmond v Nash Mills | 19390729 | statistics |
 | 51 | Match Performance R Claxton Redbourn v Woodside Park | 19390729 | statistics |
 | 51 | Match Performance R Crownshaw Welwyn Garden City v Abbot's Langley | 19390730 | statistics |
-| 51 | Norfolk v Herts | 19390801 | fixture information |
+| 51 | Norfolk v Herts | 19390808 | fixture information |
 | 52 | Match Performance A B Poole Hemel Hempstead v Leighton Buzzard | 19390729 | statistics |
 | 52 | Match Performance G Cornu Bushey v Lye House | 19390729 | statistics |
 | 53 | Match Performance A Burchell Kings Langley v Dunstable | 19390729 | statistics |
@@ -717,12 +717,12 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 54 | Match Performance L Stirling Rickmansworth v Berkhamsted | 19390729 | statistics |
 | 54 | Match Performance T Down Stanmore v Radlett | 19390729 | statistics |
 | 54 | Match Performance VA Barnes Rickmansworth v Berkhamsted | 19390729 | statistics |
-| 55 | Clements v Watford | 19390802 | fixture information |
-| 55 | Edmonds Shield Griffin v Croxley | 19390802 | fixture information |
+| 55 | Clements v Watford | 19390809 | fixture information |
+| 55 | Edmonds Shield Griffin v Croxley | 19390809 | fixture information |
 | 55 | Match Performance PK O'Brien Welwyn Garden City v Abbots Langley | 19390730 | statistics |
 | 55 | Match Performance R Crownshaw Welwyn Garden City v Abbots Langley | 19390730 | statistics |
-| 55 | Norfolk v Herts | 19390731 | fixture information |
-| 55 | Norfolk v Herts | 19390801 | fixture information |
+| 55 | Norfolk v Herts | 19390807 | fixture information |
+| 55 | Norfolk v Herts | 19390808 | fixture information |
 | 55 | West Herts players | 19390805 | player information |
 | 56 | Herts players | 18950817 | player information |
 | 56 | Match Performance M Hill Garston v West Hyde | 19390800 | statistics |
@@ -755,12 +755,12 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 61 | Match Performance J Dixon Welwyn Garden City Second XI v Stevenage Second XI | 19390800 | statistics |
 | 61 | Match Performance Niall Cell Barnes Colony v Hatfield | 19390812 | statistics |
 | 61 | Napsbury v Page's XI | 19390812 | match information |
-| 62 | Herts v Berks | 19390814 | fixture information |
-| 62 | Herts v Berks | 19390815 | fixture information |
+| 62 | Herts v Berks | 19390821 | fixture information |
+| 62 | Herts v Berks | 19390822 | fixture information |
 | 62 | Match Performance A Vass Markyate v Westbourne | 19390812 | statistics |
 | 62 | Match Performance C Ward Leavesden v Wembley Wanderers | 19390812 | statistics |
 | 62 | Match Performance WP Finch St Albans v Wanderers | 19390816 | statistics |
-| 62 | St Albans 3rd XI v Potter's Bar | 19390812 | fixture information |
+| 62 | St Albans 3rd XI v Potter's Bar | 19390819 | fixture information |
 | 63 | Match Performance A Caustin hits 16 in one over Sandridge v Mid Herts Referees | 19390812 | statistics |
 | 63 | Match Performance B Crownshaw Abbot's Langley v Bushey | 19390812 | statistics |
 | 63 | Season Performance W J Townley 584 runs including two centuries | 19390000 | statistics |
@@ -788,7 +788,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 69 | Match Performance A W Briers Abbots Langley v Herts Ramblers | 19390820 | statistics |
 | 70 | Abbots Langley v Chipperfield | 19390819 | match information |
 | 70 | Edmonds Shield Results and Table | 19390823 | league information |
-| 70 | Griffin v Gas | 19390823 | fixture information |
+| 70 | Griffin v Gas | 19390830 | fixture information |
 | 71 | Leavesden MH v Three Counties MI | 19390816 | match information |
 | 71 | Match Performance G Wells Leavesden MH v Three Counties MI | 19390816 | statistics |
 | 72 | Match Performance Darlow Ransom's v The Icknield | 19390819 | statistics |

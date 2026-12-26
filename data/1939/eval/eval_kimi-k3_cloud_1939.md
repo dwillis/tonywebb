@@ -4,9 +4,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 
 - **noakes_1939 coverage (recall): 1081/1353 (79.9%)**
 - Exact-key matches: 733; fuzzy-only matches: 348
-- Date agreement (matched pairs, both dated): 533/1081 (49.3%)
+- Date agreement (matched pairs, both dated): 757/1081 (70.0%)
 - Content-type agreement (type-blind matches): 1017/1026 (99.1%)
-- Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 1040/1081 (96.2%)
+- Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 1029/1081 (95.2%)
 - Missed noakes_1939 rows: 272
 - Surplus model rows on noakes_1939-covered pages (review list, NOT false positives -- noakes_1939 is partial even within these pages): 323
 - Skipped (malformed) noakes_1939 rows: 1
@@ -578,9 +578,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | Page | Matchup | Date | Type |
 |---:|---|---|---|
 | 1 | Caldecote H v RBS | 19390624 | match information |
-| 3 | Bedfordshire v Buckinghamshire | 19390802 | fixture information |
-| 3 | Bedfordshire v Hertfordshire | 19390728 | fixture information |
-| 3 | Bedfordshire v Oxfordshire | 19390731 | fixture information |
+| 3 | Bedfordshire v Buckinghamshire | 19390809 | fixture information |
+| 3 | Bedfordshire v Hertfordshire | 19390804 | fixture information |
+| 3 | Bedfordshire v Oxfordshire | 19390807 | fixture information |
 | 3 | Old Bedfordians v Bedford School | 19390728 | match information |
 | 3 | Season Performance KC Campin 45 wickets | 19390000 | statistics |
 | 4 | Bedford Modern School v Old Bedford Modernians | 18950727 | match information |
@@ -703,8 +703,8 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 38 | SAP Kitcat | 18950000 | biography |
 | 39 | Match Performance F P Gardiner Oakridge v Whiteway | 19390700 | statistics |
 | 39 | Match Performance W Beale Stancombe Park v Shell Mex | 19390700 | statistics |
-| 39 | Strachan's v Estcourt | 19390708 | fixture information |
-| 39 | Stroud Third XI v Cheltenham Third XI | 19390713 | fixture information |
+| 39 | Strachan's v Estcourt | 19390715 | fixture information |
+| 39 | Stroud Third XI v Cheltenham Third XI | 19390720 | fixture information |
 | 42 | Match Performance AM Pearce scores 67 in 28 minutes Bridgwater v Imperial | 19390819 | statistics |
 | 42 | Match Performance J Lansberry Flax Bourton v Stoke Bishop | 19390819 | statistics |
 | 43 | Optimists team aggregates | 18950000 | statistics |
@@ -775,17 +775,17 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 50 | Match Performance Wood Wheathampstead v Sheen Park | 18950000 | statistics |
 | 50 | South Mimma v Napsbury | 19390729 | match information |
 | 50 | Tytlenranger v Watford Willews | 19390730 | match information |
-| 51 | Aldenham v N Watford Cons | 19390729 | fixture information |
-| 51 | Bedmond v Litholite | 19390729 | fixture information |
-| 51 | Edmonton II v St Albans II | 19390731 | fixture information |
-| 51 | Herts CC Staff v Hatfield Hyde | 19390729 | fixture information |
+| 51 | Aldenham v N Watford Cons | 19390805 | fixture information |
+| 51 | Bedmond v Litholite | 19390805 | fixture information |
+| 51 | Edmonton II v St Albans II | 19390807 | fixture information |
+| 51 | Herts CC Staff v Hatfield Hyde | 19390805 | fixture information |
 | 51 | Match Performance H Gentle Nash Mills v Bedmond | 19390729 | statistics |
 | 51 | Nash Mills v Bedmond | 19390729 | match information |
-| 51 | Norfolk v Herts | 19390801 | fixture information |
-| 51 | Radlett II v Hemel Hempstead II | 19390729 | fixture information |
-| 51 | Stevenage II v Harpenden II | 19390729 | fixture information |
-| 51 | Welwyn GC II v Henlow II | 19390731 | fixture information |
-| 51 | Welwyn GC v Letchworth II | 19390729 | fixture information |
+| 51 | Norfolk v Herts | 19390808 | fixture information |
+| 51 | Radlett II v Hemel Hempstead II | 19390805 | fixture information |
+| 51 | Stevenage II v Harpenden II | 19390805 | fixture information |
+| 51 | Welwyn GC II v Henlow II | 19390807 | fixture information |
+| 51 | Welwyn GC v Letchworth II | 19390805 | fixture information |
 | 52 | Match Performance A Carter Watford British Legion v Rembrandt | 19390000 | statistics |
 | 52 | Match Performance AB Poole Hemel Hempstead v Leighton Buzzard | 19390729 | statistics |
 | 52 | Match Performance AW Briers Abbots Langley v Welwyn | 19390000 | statistics |
@@ -801,15 +801,15 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 54 | Match Performance T Down six for 23 Radlett v Stanmore | 19390000 | statistics |
 | 54 | Season Performance DC Kendrick 50th Wicket of Season | 18950000 | statistics |
 | 55 | Chipperfield II v Amersham II | 19390805 | fixture information |
-| 55 | Clements v Watford | 19390802 | fixture information |
+| 55 | Clements v Watford | 19390809 | fixture information |
 | 55 | General Electric Co v West Herts II | 19390805 | fixture information |
 | 55 | Match Performance LO King St Albans v Herts County Club | 19390730 | statistics |
 | 55 | Match Performance R Crownshaw Welwyn Garden City v Abbots Langley | 19390730 | statistics |
-| 55 | Northwood II v Chipperfield II | 19390731 | fixture information |
+| 55 | Northwood II v Chipperfield II | 19390807 | fixture information |
 | 55 | Rickmansworth II v Northwood II | 19390805 | fixture information |
 | 55 | Stanmore II v Old Albanians II | 19390805 | fixture information |
-| 55 | Stanmore II v Tring Park II | 19390731 | fixture information |
-| 55 | West Herts II v Sun of Canada | 19390731 | fixture information |
+| 55 | Stanmore II v Tring Park II | 19390807 | fixture information |
+| 55 | West Herts II v Sun of Canada | 19390807 | fixture information |
 | 55 | West Herts III v Bushey II | 19390805 | fixture information |
 | 56 | Match Performance G Freeman Nash Mills v Little Ilford | 18950000 | statistics |
 | 56 | Match Performance M Hill Garston v West Hyde | 18950000 | statistics |
@@ -846,8 +846,8 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 66 | Match Performance H Goodman Chipperfield v Hemel Hempstead | 19390812 | statistics |
 | 66 | Match Performance J A Bates Chipperfield v Hemel Hempstead | 19390812 | statistics |
 | 67 | Don Yates | 19390812 | biography |
-| 67 | Herts v Berks | 19390814 | fixture information |
-| 67 | Herts v Berks | 19390815 | fixture information |
+| 67 | Herts v Berks | 19390821 | fixture information |
+| 67 | Herts v Berks | 19390822 | fixture information |
 | 67 | Match Performance Don Yates North Watford Conservatives v Euston C and Wagon | 19390813 | statistics |
 | 67 | Match Performance S Walker Nash Mills v Independents | 18950000 | statistics |
 | 67 | Old Merchant Taylors | 18950000 | tour information |
@@ -859,7 +859,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 69 | Match Performance AW Briers Abbots Langley v Herts Ramblers | 19390820 | statistics |
 | 69 | Mill End Sports v British Legion | 19390819 | match information |
 | 70 | Edmonds Shield | 18950800 | league information |
-| 70 | Griffin v Gas | 19390823 | fixture information |
+| 70 | Griffin v Gas | 19390830 | fixture information |
 | 70 | Match Performance Marsland Leavesden Hospital v Stanmore | 18950800 | statistics |
 | 70 | Match Performance WT Palmer Leavesden Hospital v Stanmore | 18950800 | statistics |
 | 71 | LBC Arlesey v Tottenham Gas Co Hitchin | 19390819 | match information |
@@ -888,7 +888,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 73 | Stevenage Second XI v Little Wymondley | 19390819 | match information |
 | 74 | Cricket Club Matrimony Agency | 19391013 | newspaper cuttings |
 | 74 | West Herts player statistics | 19391013 | statistics |
-| 75 | Charles Avenue v Bapchild | 19390610 | fixture information |
+| 75 | Charles Avenue v Bapchild | 19390617 | fixture information |
 | 75 | Kent v Glamorganshire | 19390610 | match information |
 | 75 | Match Performance Ford Hartlip v Old Anchorians | 19390610 | statistics |
 | 75 | Match Performance Vidler West Farleigh v Sittingbourne Wednesday | 19390614 | statistics |

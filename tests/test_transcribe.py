@@ -68,7 +68,7 @@ class TestStripThinking:
             "Kensworth v Dunstable\n"
             "Scores: 120 all out."
         )
-        assert _strip_thinking(text) == "Kensworth v Dunstable\nScores: 120 all out."
+        assert _strip_thinking(text, untagged=True) == "Kensworth v Dunstable\nScores: 120 all out."
 
     def test_incidental_marker_below_threshold_untouched(self):
         # A genuine transcription may incidentally contain one marker phrase
@@ -78,7 +78,7 @@ class TestStripThinking:
             "Kensworth won by 20 runs.\n"
             "A fine game."
         )
-        assert _strip_thinking(text) == text
+        assert _strip_thinking(text, untagged=True) == text
 
     def test_salvages_answer_joined_at_capital_boundary(self):
         # Reasoning runs straight into the answer on the boundary line at a
@@ -88,7 +88,45 @@ class TestStripThinking:
             "I think the layout is two columns.\n"
             "I'll go with the printed order.Kensworth v Dunstable: scores 120 all out."
         )
-        assert _strip_thinking(text) == "Kensworth v Dunstable: scores 120 all out."
+        assert _strip_thinking(text, untagged=True) == "Kensworth v Dunstable: scores 120 all out."
+
+    # Real 1895 scorecard lines. "not out <score>" was once a reasoning marker,
+    # which deleted most of the text on ~40 pages.
+    SCORECARD = (
+        "HEATON MERSEY v. SOUTH MANCHESTER.\n"
+        "J. Cooley not out 16\n"
+        "H. Marsden not out 23\n"
+        "Sawyer (not out) 2\n"
+        "J Cookson not out 100\n"
+        "Total 169"
+    )
+
+    def test_scorecard_not_out_lines_untouched(self):
+        assert _strip_thinking(self.SCORECARD) == self.SCORECARD
+        assert _strip_thinking(self.SCORECARD, untagged=True) == self.SCORECARD
+
+    def test_marker_phrases_kept_unless_untagged(self):
+        text = "I think so.\nIt could be.\nLet me add this.\nKENSWORTH v. DUNSTABLE."
+        assert _strip_thinking(text) == text
+
+    def test_transcribe_page_only_guesses_for_glm(self):
+        text = "I think so.\nIt could be.\nLet me add this.\nKENSWORTH v. DUNSTABLE."
+
+        class Response:
+            def text(self):
+                return text
+
+        class Model:
+            def __init__(self, model_id):
+                self.model_id = model_id
+
+            def prompt(self, *args, **kwargs):
+                return Response()
+
+        claude = Model("anthropic/claude-sonnet-5-6")
+        assert transcribe_page(claude, 1, b"img", "image/jpeg") == text
+        glm = Model("glm-5.2:cloud")
+        assert transcribe_page(glm, 1, b"img", "image/jpeg") == "KENSWORTH v. DUNSTABLE."
 
     def test_contains_two_column_side_by_side_rule(self):
         # Regression test: qwen3.5:397b's real page-1 transcription split

@@ -1274,8 +1274,8 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 70 | Edmonds Shield table | 19390800 | league information |
 | 70 | West Herts and Watford area fixtures | 19390825 | fixture information |
 | 70 | West Herts and Watford area fixtures | 19390826 | fixture information |
-| 70 | West Herts and Watford area fixtures | 19390820 | fixture information |
-| 70 | West Herts and Watford area fixtures | 19390823 | fixture information |
+| 70 | West Herts and Watford area fixtures | 19390827 | fixture information |
+| 70 | West Herts and Watford area fixtures | 19390830 | fixture information |
 | 71 | LBC Arlesey v Tottenham Gas Co Hitchin | 19390819 | match information |
 | 71 | Leavesden MH v Three Counties MH | 19390816 | match information |
 | 72 | Sprella v Unknown | 19390819 | match information |

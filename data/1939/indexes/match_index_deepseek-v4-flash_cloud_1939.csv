@@ -9,9 +9,9 @@ Caldecote Second XI v RBS,1,19390624,match information,Tony Webb minor counties 
 Ickwell Second XI v Renhold,1,19390624,match information,Tony Webb minor counties collection,1
 Bedford Modern School v Northants Amateurs,2,19390712,match information,Tony Webb minor counties collection,1
 Ampthill v Clophill,2,19390708,match information,Tony Webb minor counties collection,1
-Bedfordshire v Oxfordshire,3,19390731,fixture information,Tony Webb minor counties collection,1
-Bedfordshire v Buckinghamshire,3,19390802,fixture information,Tony Webb minor counties collection,1
-Bedfordshire v Hertfordshire,3,19390728,fixture information,Tony Webb minor counties collection,1
+Bedfordshire v Oxfordshire,3,19390807,fixture information,Tony Webb minor counties collection,2
+Bedfordshire v Buckinghamshire,3,19390809,fixture information,Tony Webb minor counties collection,1
+Bedfordshire v Hertfordshire,3,19390804,fixture information,Tony Webb minor counties collection,1
 Old Bedfordians v Bedford School,3,19390728,match information,Tony Webb minor counties collection,1
 Bedford Town v Harrow Town,3,19390729,match information,Tony Webb minor counties collection,2
 Bedford Martlets match list,3,19390000,team information,Tony Webb minor counties collection,1
@@ -31,7 +31,7 @@ Luton Town Wednesday v RAF Henlow,5,19390729,match information,Tony Webb minor c
 Harpur Sports v Biggleswade,5,19390729,match information,Tony Webb minor counties collection,1
 Marston v Shire Hall Second XI,5,19390000,fixture information,Tony Webb minor counties collection,1
 Bedford and District League match list,5,19390000,team information,Tony Webb minor counties collection,2
-Bedfordshire v Oxfordshire,6,19390807,fixture information,Tony Webb minor counties collection,1
+Bedfordshire v Oxfordshire,6,19390807,fixture information,Tony Webb minor counties collection,2
 Buckinghamshire,6,19390809,fixture information,Tony Webb minor counties collection,1
 Hertfordshire,6,19390811,fixture information,Tony Webb minor counties collection,1
 Ickwell v Kempston,6,19390729,match information,Tony Webb minor counties collection,1
@@ -218,7 +218,7 @@ Red Triangle v Portsmouth Amateurs,32,19390808,match information,Tony Webb minor
 Dorchester Brewery v Exeter Gas Co,32,19390805,match information,Tony Webb minor counties collection,1
 Evesham v Tewkesbury,33,19390506,match information,Tony Webb minor counties collection,1
 Gloucestershire v Worcestershire,33,19390513,fixture information,Tony Webb minor counties collection,1
-Gloucestershire v Yorkshire,33,19390510,fixture information,Tony Webb minor counties collection,1
+Gloucestershire v Yorkshire,33,19390517,fixture information,Tony Webb minor counties collection,1
 Dean Close School v Tewkesbury,33,19390513,fixture information,Tony Webb minor counties collection,1
 Tewkesbury Second XI v Cheltenham Second XI,33,19390513,fixture information,Tony Webb minor counties collection,1
 Overbury v Bredon,33,19390513,fixture information,Tony Webb minor counties collection,1
@@ -282,34 +282,34 @@ Pitchcombe v Western National,39,19390710,match information,Tony Webb minor coun
 Oakridge v Whiteway,39,19390708,match information,Tony Webb minor counties collection,1
 Stroud Councils v King's Stanley,39,19390708,match information,Tony Webb minor counties collection,1
 Stroud match list,39,19390708,team information,Tony Webb minor counties collection,1
-Eastcombe v Chalford,39,19390708,fixture information,Tony Webb minor counties collection,1
-Newman Henders v Frampton,39,19390708,fixture information,Tony Webb minor counties collection,1
-Strachan's v Estcourt,39,19390708,fixture information,Tony Webb minor counties collection,1
-Redler's v Oldlands,39,19390708,fixture information,Tony Webb minor counties collection,1
-Copechats v Selsey,39,19390708,fixture information,Tony Webb minor counties collection,1
-Frocester v Miserden,39,19390708,fixture information,Tony Webb minor counties collection,1
-Amberley v Pitchcombe,39,19390708,fixture information,Tony Webb minor counties collection,1
-Rodborough v Tetbury,39,19390708,fixture information,Tony Webb minor counties collection,1
-Stroud Brewery v Sergts Mess Beachley,39,19390708,fixture information,Tony Webb minor counties collection,1
-Rodborough Tab v Glos Harlequins,39,19390708,fixture information,Tony Webb minor counties collection,1
-Chalford Second XI v Newmarket,39,19390708,fixture information,Tony Webb minor counties collection,1
-King's Stanley Second XI v Cam Second XI,39,19390708,fixture information,Tony Webb minor counties collection,1
-Whiteway v Rodborough Second XI,39,19390708,fixture information,Tony Webb minor counties collection,1
-Tuffley YMCA v Newman Henders Second XI,39,19390708,fixture information,Tony Webb minor counties collection,1
-Tuffley Sports v Edge,39,19390708,fixture information,Tony Webb minor counties collection,1
-Stancombe Park v Brimscombe,39,19390708,fixture information,Tony Webb minor counties collection,1
-Cam v King's Stanley,39,19390708,fixture information,Tony Webb minor counties collection,1
-Coates v Oakridge,39,19390708,fixture information,Tony Webb minor counties collection,1
-Trowbridge Second XI v Stroud Second XI,39,19390708,fixture information,Tony Webb minor counties collection,1
-Brimscombe v Western National,39,19390710,fixture information,Tony Webb minor counties collection,1
-Stroud Police v Cirencester Police,39,19390712,fixture information,Tony Webb minor counties collection,1
-Newman Henders v Amberley,39,19390712,fixture information,Tony Webb minor counties collection,1
-Oldlands v Berkeley,39,19390712,fixture information,Tony Webb minor counties collection,1
-Stroud Th v Cheltenham Th,39,19390713,fixture information,Tony Webb minor counties collection,1
-Cainscross Co-op v Blinkhorn's,39,19390713,fixture information,Tony Webb minor counties collection,1
-Strachan's v Stroud Brewery,39,19390713,fixture information,Tony Webb minor counties collection,1
-Newmarket v Ozleworth Park,39,19390713,fixture information,Tony Webb minor counties collection,1
-Frocester v King's Stanley Second XI,39,19390713,fixture information,Tony Webb minor counties collection,1
+Eastcombe v Chalford,39,19390715,fixture information,Tony Webb minor counties collection,1
+Newman Henders v Frampton,39,19390715,fixture information,Tony Webb minor counties collection,1
+Strachan's v Estcourt,39,19390715,fixture information,Tony Webb minor counties collection,1
+Redler's v Oldlands,39,19390715,fixture information,Tony Webb minor counties collection,1
+Copechats v Selsey,39,19390715,fixture information,Tony Webb minor counties collection,1
+Frocester v Miserden,39,19390715,fixture information,Tony Webb minor counties collection,1
+Amberley v Pitchcombe,39,19390715,fixture information,Tony Webb minor counties collection,1
+Rodborough v Tetbury,39,19390715,fixture information,Tony Webb minor counties collection,1
+Stroud Brewery v Sergts Mess Beachley,39,19390715,fixture information,Tony Webb minor counties collection,1
+Rodborough Tab v Glos Harlequins,39,19390715,fixture information,Tony Webb minor counties collection,1
+Chalford Second XI v Newmarket,39,19390715,fixture information,Tony Webb minor counties collection,1
+King's Stanley Second XI v Cam Second XI,39,19390715,fixture information,Tony Webb minor counties collection,1
+Whiteway v Rodborough Second XI,39,19390715,fixture information,Tony Webb minor counties collection,1
+Tuffley YMCA v Newman Henders Second XI,39,19390715,fixture information,Tony Webb minor counties collection,1
+Tuffley Sports v Edge,39,19390715,fixture information,Tony Webb minor counties collection,1
+Stancombe Park v Brimscombe,39,19390715,fixture information,Tony Webb minor counties collection,1
+Cam v King's Stanley,39,19390715,fixture information,Tony Webb minor counties collection,1
+Coates v Oakridge,39,19390715,fixture information,Tony Webb minor counties collection,1
+Trowbridge Second XI v Stroud Second XI,39,19390715,fixture information,Tony Webb minor counties collection,1
+Brimscombe v Western National,39,19390717,fixture information,Tony Webb minor counties collection,1
+Stroud Police v Cirencester Police,39,19390719,fixture information,Tony Webb minor counties collection,1
+Newman Henders v Amberley,39,19390719,fixture information,Tony Webb minor counties collection,1
+Oldlands v Berkeley,39,19390719,fixture information,Tony Webb minor counties collection,1
+Stroud Th v Cheltenham Th,39,19390720,fixture information,Tony Webb minor counties collection,1
+Cainscross Co-op v Blinkhorn's,39,19390720,fixture information,Tony Webb minor counties collection,1
+Strachan's v Stroud Brewery,39,19390720,fixture information,Tony Webb minor counties collection,1
+Newmarket v Ozleworth Park,39,19390720,fixture information,Tony Webb minor counties collection,1
+Frocester v King's Stanley Second XI,39,19390720,fixture information,Tony Webb minor counties collection,1
 Bohemians v Lansdown,40,19390807,match information,Tony Webb minor counties collection,1
 Flax Bourton v Backwell House,40,19390807,match information,Tony Webb minor counties collection,1
 Weston-Super-Mare v Knowle,40,19390807,match information,Tony Webb minor counties collection,1
@@ -501,14 +501,14 @@ Rickmansworth Water Co v Rickmansworth Oddfellows,58,19390812,fixture informatio
 Sun Engraving v IMS Watford,58,19390812,fixture information,Tony Webb minor counties collection,1
 Aldenham v Nash Mills,58,19390812,fixture information,Tony Webb minor counties collection,1
 Watford British Legion v Kingham Athletic,58,19390812,fixture information,Tony Webb minor counties collection,1
-Stanmore v Lord's Ground Staff,58,19390806,fixture information,Tony Webb minor counties collection,1
-Old Merchant Taylors v South Wanstead,58,19390806,fixture information,Tony Webb minor counties collection,1
-Rickmansworth v Mr JA Bater's XI,58,19390806,fixture information,Tony Webb minor counties collection,1
-Watford v Postals,58,19390809,fixture information,Tony Webb minor counties collection,1
-Griffin v Riverside,58,19390809,fixture information,Tony Webb minor counties collection,1
-Watford Gas v Watford Co-op,58,19390809,fixture information,Tony Webb minor counties collection,1
-Bucks v Herts,58,19390810,fixture information,Tony Webb minor counties collection,1
-Bucks v Herts,58,19390804,fixture information,Tony Webb minor counties collection,1
+Stanmore v Lord's Ground Staff,58,19390813,fixture information,Tony Webb minor counties collection,1
+Old Merchant Taylors v South Wanstead,58,19390813,fixture information,Tony Webb minor counties collection,1
+Rickmansworth v Mr JA Bater's XI,58,19390813,fixture information,Tony Webb minor counties collection,1
+Watford v Postals,58,19390816,fixture information,Tony Webb minor counties collection,1
+Griffin v Riverside,58,19390816,fixture information,Tony Webb minor counties collection,1
+Watford Gas v Watford Co-op,58,19390816,fixture information,Tony Webb minor counties collection,1
+Bucks v Herts,58,19390817,fixture information,Tony Webb minor counties collection,1
+Bucks v Herts,58,19390811,fixture information,Tony Webb minor counties collection,1
 Herts County Club v Old Berkhamstedians,59,19390811,match information,Tony Webb minor counties collection,1
 St Albans v Sinclairians,59,19390813,match information,Tony Webb minor counties collection,1
 St Albans v Luton,59,19390812,match information,Tony Webb minor counties collection,1

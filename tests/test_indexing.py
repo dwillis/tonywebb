@@ -157,3 +157,16 @@ def test_normalize_and_dedup_season_floor():
                 "date": "", "date_phrase": ""}]
     out, _ = normalize_and_dedup(entries, page_num=1, publication_date=None, season="1939")
     assert out[0]["date"] == "19390000"
+
+
+def test_fixture_weekday_resolves_forward_but_match_weekday_back():
+    from datetime import date
+
+    from tonywebb.indexing import normalize_and_dedup
+
+    entries = [
+        {"title": "St Albans v Broxbourne", "date_phrase": "SATURDAY", "content_type": "fixture information"},
+        {"title": "Leavesden v Wembley", "date_phrase": "on Saturday", "content_type": "match information"},
+    ]
+    out, _ = normalize_and_dedup(entries, page_num=51, publication_date=date(1939, 8, 4), season="1939")
+    assert [r["date"] for r in out] == ["19390805", "19390729"]

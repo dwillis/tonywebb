@@ -504,6 +504,13 @@ class TestBuildUserPrompt:
         # "statistics", not "team information".
         assert "no player table to pair it" in norm
 
+    def test_contains_team_aggregates_alongside_player_table_rule(self):
+        # Regression test: a "one entry per team" rewrite dropped the season
+        # record (pages 16, 25, 27, 29, 58) whenever averages were also printed.
+        prompt = build_user_prompt(1, "Some text")
+        norm = " ".join(prompt.split())
+        assert "WHETHER OR NOT that same team also has a separate player-averages table" in norm
+
     def test_contains_generic_headline_rule(self):
         # Regression test: page 3's "MESSRS FORDAM'S EMPLOYEES" headline is
         # a generic label, not "Team A v Team B" -- the model titled the
@@ -536,6 +543,21 @@ class TestBuildUserPrompt:
     def test_page_text_included(self):
         prompt = build_user_prompt(1, "KENSWORTH v DUNSTABLE VICTORIA")
         assert "KENSWORTH v DUNSTABLE VICTORIA" in prompt
+
+    def test_1895_follows_willis_granularity(self):
+        # Willis has no per-performance or per-fixture rows.
+        prompt = build_user_prompt(1, "Some text", season="1895")
+        norm = " ".join(prompt.split())
+        assert "Match Performance" not in prompt
+        assert "ONE entry PER MATCH" not in norm
+        assert "A fixture list or schedule" in prompt
+        assert "NOT separate \"statistics\" entries" in norm
+
+    def test_1939_follows_noakes_granularity(self):
+        prompt = build_user_prompt(1, "Some text", season="1939")
+        assert "Match Performance W Furlong Shire Hall XI v Ickwell" in prompt
+        assert "Example 6b — Published fixture list (ONE entry PER MATCH)" in prompt
+        assert "NOT separate \"statistics\" entries" not in " ".join(prompt.split())
 
     def test_build_user_prompt_season_1939(self):
         prompt = build_user_prompt(1, "SOME PAGE TEXT", season="1939")

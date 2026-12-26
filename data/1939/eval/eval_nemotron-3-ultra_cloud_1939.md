@@ -1263,7 +1263,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 73 | Three Counties Hospital v Leavesden | 19390816 | match information |
 | 74 | Kings Langley | 19391006 | newspaper cuttings |
 | 74 | West Herts player statistics | 19390000 | statistics |
-| 75 | Cricket Fixtures | 19390610 | fixture information |
+| 75 | Cricket Fixtures | 19390617 | fixture information |
 | 76 | Kent Club and Ground player statistics | 19390000 | statistics |
 | 76 | Kent player statistics | 19390000 | statistics |
 | 76 | Kent v Derbyshire | 19390909 | match information |

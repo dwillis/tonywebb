@@ -143,7 +143,10 @@ def normalize_and_dedup(
             continue
 
         raw_title = entry.get("matchup", "") or entry.get("title", "")
-        resolved = resolve_date_phrase(entry.get("date_phrase"), publication_date, year=int(season))
+        resolved = resolve_date_phrase(
+            entry.get("date_phrase"), publication_date, year=int(season),
+            upcoming=content_type == "fixture information",
+        )
         date = resolved if resolved else normalize_date(entry.get("date", ""))
         # Date convention: full YYYYMMDD, YYYYMM00 for known month / unknown
         # day, YYYY0000 for year-only. The collection is a single season, so

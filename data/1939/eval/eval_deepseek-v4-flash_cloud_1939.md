@@ -4,7 +4,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 
 - **noakes_1939 coverage (recall): 498/1353 (36.8%)**
 - Exact-key matches: 396; fuzzy-only matches: 102
-- Date agreement (matched pairs, both dated): 311/498 (62.4%)
+- Date agreement (matched pairs, both dated): 345/498 (69.3%)
 - Content-type agreement (type-blind matches): 438/488 (89.8%)
 - Pages-count agreement (matched pairs -- does the model flag the same number of pages this entry spans as noakes_1939 does): 457/498 (91.8%)
 - Missed noakes_1939 rows: 855
@@ -974,9 +974,9 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 |---:|---|---|---|
 | 3 | Bedford Martlets match list | 19390000 | team information |
 | 3 | Bedford Martlets players | 19390000 | player information |
-| 3 | Bedfordshire v Buckinghamshire | 19390802 | fixture information |
-| 3 | Bedfordshire v Hertfordshire | 19390728 | fixture information |
-| 3 | Bedfordshire v Oxfordshire | 19390731 | fixture information |
+| 3 | Bedfordshire v Buckinghamshire | 19390809 | fixture information |
+| 3 | Bedfordshire v Hertfordshire | 19390804 | fixture information |
+| 3 | Bedfordshire v Oxfordshire | 19390807 | fixture information |
 | 3 | Campin player statistics | 19390000 | statistics |
 | 3 | Old Bedfordians v Bedford School | 19390728 | match information |
 | 4 | Bedfordshire County Cricket Week | 19390731 | newspaper cuttings |
@@ -1032,7 +1032,7 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 38 | Hanham v Stapleton | 19390615 | match information |
 | 38 | James Cranston | 19390000 | biography |
 | 38 | SAP Kitcat | 19390000 | biography |
-| 39 | Strachan's v Estcourt | 19390708 | fixture information |
+| 39 | Strachan's v Estcourt | 19390715 | fixture information |
 | 39 | Stroud match list | 19390708 | team information |
 | 42 | Weston v Chard | 19390819 | match information |
 | 46 | Abbots Langley II v Rickmansworth II | 19390610 | match information |
@@ -1086,8 +1086,8 @@ noakes_1939 pages covered: 77 (pages 1-77; no claim made about pages outside thi
 | 57 | Rickmansworth v Old Spicers | 19390805 | match information |
 | 58 | Beds v Herts | 19390811 | fixture information |
 | 58 | Beds v Herts | 19390812 | fixture information |
-| 58 | Bucks v Herts | 19390810 | fixture information |
-| 58 | Bucks v Herts | 19390804 | fixture information |
+| 58 | Bucks v Herts | 19390817 | fixture information |
+| 58 | Bucks v Herts | 19390811 | fixture information |
 | 58 | West Herts v Leavesden Hospital | 19390807 | match information |
 | 60 | Vernon's Sports v Litholite | 19390812 | match information |
 | 61 | Elstree v Thornhill | 19390813 | match information |

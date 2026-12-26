@@ -88,21 +88,28 @@ def build_user_prompt(page_num: int, season: str = config.SEASON) -> str:
     )
 
 
-# Reasoning markers: phrases that appear in the model's chain-of-thought but
-# never in a verbatim newspaper transcription. Used to locate the boundary
-# between the model's thinking and its final answer when no </think> tag is
-# emitted.
+# Reasoning markers: phrases typical of a model's chain-of-thought. Used to
+# locate the boundary between the model's thinking and its final answer when no
+# </think> tag is emitted. Newspaper prose contains some of these too ("could
+# be", "I think"), so this is only safe for models known to leak reasoning --
+# see _leaks_untagged_reasoning(). Never add scorecard phrases such as
+# "not out 16": they match ordinary match reports and delete real text.
 _REASONING_MARKERS = re.compile(
     r"\b(hmm|wait,|let me|i'?ll |i'?ve |i can|i think|i'?d |i should|"
     r"the image shows|the rendering|the ocr|could be|might be|looks like|"
     r"let's|final answer|transcribe (?:as|it|what|the)|the user (?:wants|said)|"
-    r"the sum|check[:\s]|not out\)?\.?\s*—?\s*\d|i'?m not sure|"
+    r"the sum|check[:\s]|i'?m not sure|"
     r"given (?:the |un)|actually,|i'?ll go with|i'?ll write|per instructions)\b",
     re.IGNORECASE,
 )
 
 
-def _strip_thinking(text: str) -> str:
+def _leaks_untagged_reasoning(model) -> bool:
+    """True for models that mix chain-of-thought into the answer with no tag (GLM)."""
+    return "glm" in (getattr(model, "model_id", "") or "").lower()
+
+
+def _strip_thinking(text: str, *, untagged: bool = False) -> str:
     """Strip model reasoning that precedes the actual transcription.
 
     GLM (via Ollama) ignores think=False and emits its chain-of-thought in the
@@ -111,8 +118,8 @@ def _strip_thinking(text: str) -> str:
     1. A closing ``</think>`` marker separates thinking from the answer. Note
        it is usually *orphaned* (no opening ``<think>``), so we split on the
        last ``</think>`` rather than matching a paired tag.
-    2. No marker at all -- the reasoning runs straight into the answer, often
-       concatenated mid-line ("...I'll transcribe with the dash.Bedfordshire
+    2. No marker at all (handled only when ``untagged`` is set) -- the
+       reasoning runs straight into the answer, often concatenated mid-line ("...I'll transcribe with the dash.Bedfordshire
        Standard..."). Here we scan for the last line carrying a reasoning
        marker and treat everything after it as the answer, salvaging any clean
        tail joined onto that line at a ".Capital" boundary (a period directly
@@ -120,6 +127,8 @@ def _strip_thinking(text: str) -> str:
     """
     if "</think>" in text:
         return text.rsplit("</think>", 1)[1].strip()
+    if not untagged:
+        return text.strip()
 
     lines = text.split("\n")
     marker_lines = [i for i, line in enumerate(lines) if _REASONING_MARKERS.search(line)]
@@ -153,7 +162,7 @@ def transcribe_page(
     response = model.prompt(
         user_prompt, attachments=[attachment], system=SYSTEM_PROMPT, **no_thinking_kwargs(model)
     )
-    return _strip_thinking(response.text().strip())
+    return _strip_thinking(response.text(), untagged=_leaks_untagged_reasoning(model))
 
 
 def _transcribe_with_retry(

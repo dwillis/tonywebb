@@ -449,3 +449,32 @@ class TestNormalizeTeamWithRegistry:
         reg = ClubRegistry(registry_csv)
         result = normalize_matchup("Waterlows v Mr F Gentle's XI", registry=reg)
         assert result == "Waterlow's v F Gentle's XI"
+
+
+class TestResolveUpcomingDatePhrase:
+    """Fixture lists look forward from the publication date, not back."""
+
+    FRIDAY = date(1939, 8, 4)
+
+    def resolve(self, phrase, pub=FRIDAY):
+        return resolve_date_phrase(phrase, pub, year=1939, upcoming=True)
+
+    def test_weekday_is_the_coming_one(self):
+        # Page 51: under "SATURDAY" in a Friday 4 August paper.
+        assert self.resolve("SATURDAY") == "19390805"
+        assert self.resolve("WEDNESDAY") == "19390809"
+
+    def test_results_still_look_back(self):
+        assert resolve_date_phrase("on Saturday", self.FRIDAY, year=1939) == "19390729"
+
+    def test_today_and_tomorrow(self):
+        assert self.resolve("TO-MORROW") == "19390805"
+        assert self.resolve("TODAY'S FIXTURES") == "19390804"
+        assert self.resolve("TO-DAY (SATURDAY)", date(1939, 8, 5)) == "19390805"
+
+    def test_explicit_date_wins_over_weekday(self):
+        assert self.resolve("SATURDAY, AUGUST 26") == "19390826"
+
+    def test_unresolvable(self):
+        assert self.resolve("Edmonds Shield") is None
+        assert self.resolve("SATURDAY", None) is None
