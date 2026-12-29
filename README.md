@@ -157,7 +157,7 @@ Each export creates a fresh directory under `review/exports/`, containing:
 | File or directory | Meaning |
 |---|---|
 | `<collection>/corrected_index.csv` | Working draft: imported proposals plus saved corrections; rejected candidates excluded |
-| `<collection>/approved_index.csv` | Only explicit human approvals whose evidence is still current |
+| `<collection>/approved_index.csv` | Your approvals whose evidence is still current, plus 1895 entries that match Willis |
 | `<collection>/corrected_transcripts/` | All imported pages with saved transcription edits applied |
 | `<collection>/approved_transcripts/` | Only complete pages explicitly approved against current evidence |
 | `<collection>/pages.csv` | One row per page: whether it is marked complete, and its approved, rejected, and awaiting-review counts |
@@ -169,7 +169,12 @@ Each export creates a fresh directory under `review/exports/`, containing:
 Corrected files are **drafts**, including deferred edits and preserved decisions
 whose evidence changed. An outdated rejection stays excluded from draft output
 but appears in the recheck list. Approved-only files exclude stale approvals.
-No imported reference entry is automatically labeled human-approved by this desk.
+An 1895 entry counts as approved without a saved decision when a model index has
+the same title, page, type and date as Willis. It shows as **Approved · matches
+Willis** and keeps Willis's wording. Your own corrections, rejections and drafts
+take precedence, and **Reopen review** puts the entry back in the queue. Willis
+entries that no model found, or found only with another date, still need review,
+as do all 1939 entries.
 The `pages` column is recomputed separately for each exported index.
 
 To recover from a snapshot without replacing your current database:

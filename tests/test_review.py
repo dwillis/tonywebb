@@ -946,3 +946,55 @@ def test_same_teams_twice_on_a_page_keep_separate_positions(setup):
                    and i["collection"].endswith("1895")), key=lambda i: i["position"])
     assert [(i["value"]["matchup"], i["value"]["date"]) for i in rows] == [
         ("A v B", "18950608"), ("C v D", "18950601"), ("A v B", "18950601")]
+
+
+@pytest.fixture
+def willis(setup):
+    """The 1895 fixture with its reference renamed to Willis; one entry agrees, one differs on date."""
+    store, manifest, root = setup
+    (root / "1895/reference.csv").unlink()
+    write_csv(root / "1895/match_index_willis.csv", [row(), row("E v F"), row("Only In v Willis")])
+    write_csv(root / "1895/model.csv", [row("B v A"), row("E v F", date="18950608"), row("C v D")])
+    spec = json.loads(manifest.read_text())
+    spec["collections"][0]["reference_index"] = "1895/match_index_willis.csv"
+    manifest.write_text(json.dumps(spec))
+    import_sources(store, manifest)
+    return store, manifest, root
+
+
+def test_entries_matching_willis_are_approved_with_willis_wording(willis):
+    store, _, root = willis
+    assert find(store)["status"] == "approved" and find(store)["matches_willis"]
+    for title in ("E v F", "Only In v Willis", "C v D"):
+        assert find(store, title=title)["status"] == "pending"
+    approved = read_export(store.export(root / "exports"), "1895", "approved_index.csv")
+    assert [(r["matchup"], r["date"]) for r in approved] == [("A v B", "18950601")]
+    entries = {e["value"]["matchup"]: e["status"] for e in store.cutting_entries(find(store)["id"])}
+    assert entries["A v B"] == "approved" and entries["E v F"] == "pending"
+
+
+def test_only_willis_matches_are_approved(setup):
+    store, manifest, root = setup
+    write_csv(root / "1939/model.csv", [row(date="19390601")])
+    import_sources(store, manifest)
+    assert find(store, year="1939")["status"] == "pending"
+
+
+@pytest.mark.parametrize("status", ["rejected", "deferred", "pending"])
+def test_reviewer_decision_beats_a_willis_match(willis, status):
+    store, _, _ = willis
+    save(store, find(store), status)
+    assert find(store)["status"] == status and not find(store)["matches_willis"]
+
+
+def test_changed_evidence_only_reopens_values_that_differ_from_willis(willis):
+    store, manifest, root = willis
+    save(store, find(store))
+    write_csv(root / "1895/second.csv", [row()])
+    import_sources(store, manifest)
+    assert find(store)["status"] == "approved"
+    save(store, find(store), value={**find(store)["value"], "date": "18950615"})
+    write_csv(root / "1895/third.csv", [row()])
+    import_sources(store, manifest)
+    assert find(store)["status"] == "needs_recheck"
+    assert find(store)["value"]["date"] == "18950615"

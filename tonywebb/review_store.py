@@ -60,6 +60,34 @@ def index_key(row):
 ADDED_REASON = "Added by reviewer"
 
 
+def matches_willis(payload):
+    """Whether a model index found this Willis entry with the same date.
+
+    Candidates are already grouped by title, page and content type. Only the
+    Willis index counts: the 1939 reference is a different person's work.
+    """
+    candidates = payload.get("candidates", [])
+    dates = {c["value"]["date"] for c in candidates
+             if c["reference"] and "willis" in Path(c["source"]).name.lower()}
+    return any(not c["reference"] and c["value"]["date"] in dates for c in candidates)
+
+
+def review_status(payload, evidence_hash, decision):
+    """(status, approved by matching Willis) for an item and its latest decision, if any.
+
+    A match stands in for an approval nobody has made. It never overrides a
+    correction, rejection, draft or reopened review.
+    """
+    if decision is None:
+        return ("approved", True) if matches_willis(payload) else ("pending", False)
+    if decision["status"] == "pending" or decision["evidence_hash"] == evidence_hash:
+        return decision["status"], False
+    # The evidence changed, but the approved value is still the matched Willis entry.
+    if decision["status"] == "approved" and decision["value"] == payload["baseline"] and matches_willis(payload):
+        return "approved", True
+    return "needs_recheck", False
+
+
 def labels_for(status):
     return {"needs_recheck": "evidence changed", "date_confirmed": "date confirmed"}.get(status, status)
 
@@ -261,10 +289,8 @@ class ReviewStore:
         item["decision"] = json.loads(item.pop("decision_json")) if item.get("decision_json") else None
         decision = item["decision"]
         item["revision"] = decision["seq"] if decision else 0
-        item["stale"] = bool(decision and decision["status"] != "pending"
-                             and decision["evidence_hash"] != item["evidence_hash"])
-        item["status"] = ("needs_recheck" if item["stale"] else
-                          decision["status"] if decision else "pending")
+        item["status"], item["matches_willis"] = review_status(item["payload"], item["evidence_hash"], decision)
+        item["stale"] = item["status"] == "needs_recheck"
         item["value"] = (decision["value"] if decision and decision["status"] != "pending"
                          else item["payload"]["baseline"])
         return item
@@ -388,11 +414,12 @@ class ReviewStore:
             payload = json.loads(row["payload"])
             decision = row["status"] or "pending"
             value = json.loads(row["value"]) if decision != "pending" else payload["baseline"]
-            stale = decision != "pending" and row["reviewed_hash"] != row["evidence_hash"]
+            status, _ = review_status(payload, row["evidence_hash"], {
+                "status": decision, "value": value, "evidence_hash": row["reviewed_hash"]} if row["status"] else None)
             entries[row["id"]] = {
                 "id": row["id"], "value": value, "revision": row["seq"] or 0,
                 "evidence_hash": row["evidence_hash"], "eligible": decision != "rejected",
-                "status": "needs_recheck" if stale else decision,
+                "status": status,
                 "dates": sorted({c["value"]["date"] for c in payload["candidates"]}),
             }
         return entries
