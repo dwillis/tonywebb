@@ -98,6 +98,12 @@ class ReviewStore:
                     complete INTEGER NOT NULL, entries TEXT NOT NULL,
                     created_at TEXT NOT NULL
                 );
+                -- Where each entry falls on its page. Kept out of the item payload:
+                -- a new order is not new evidence and must not reopen approvals.
+                CREATE TABLE IF NOT EXISTS entry_order (
+                    item_id TEXT PRIMARY KEY REFERENCES items(id),
+                    position INTEGER NOT NULL
+                );
             """)
             from .date_undo import initialize
             initialize(db)
@@ -145,6 +151,9 @@ class ReviewStore:
                     evidence_hash=excluded.evidence_hash, active=1""",
                     (item["id"], item["collection"], item["kind"], item["page"],
                      payload, digest(content)))
+                db.execute("DELETE FROM entry_order WHERE item_id=?", (item["id"],))
+                if item.get("position") is not None:
+                    db.execute("INSERT INTO entry_order VALUES (?,?)", (item["id"], item["position"]))
             self._keep_added(db, items, collections, working_hashes)
             db.execute("INSERT INTO imports(created_at, report) VALUES (?, ?)",
                        (now(), encode(report)))
@@ -268,7 +277,9 @@ class ReviewStore:
             ON d.seq=x.seq""")}
         result = []
         where, args = ("WHERE collection=? AND page=?", (collection, page)) if collection is not None else ("", ())
-        for row in db.execute(f"SELECT * FROM items {where} ORDER BY collection,page,kind,id", args):
+        for row in db.execute(f"""SELECT items.*, entry_order.position FROM items
+                                  LEFT JOIN entry_order ON entry_order.item_id=items.id
+                                  {where} ORDER BY collection,page,kind,id""", args):
             item = dict(row)
             d = latest.get(item["id"])
             if d:
@@ -389,8 +400,10 @@ class ReviewStore:
     def cutting_entries(self, anchor):
         with self.connect() as db:
             db.execute("BEGIN")
-            return sorted(self._cutting_entries(db, anchor).values(),
-                          key=lambda entry: entry["value"]["matchup"].casefold())
+            entries = self._cutting_entries(db, anchor)
+            placed = dict(db.execute("SELECT item_id,position FROM entry_order").fetchall())
+            return sorted(entries.values(), key=lambda entry: (
+                placed.get(entry["id"], float("inf")), entry["value"]["matchup"].casefold()))
 
     def cutting_dates(self, *, anchor, cutting, cutting_date, selections, preview=None, commit=False, date_reason=None):
         validate_date_reason(date_reason)
@@ -541,6 +554,8 @@ class ReviewStore:
                 db.execute("INSERT INTO items VALUES (?,?,?,?,?,?,?)",
                            (item["id"], item["collection"], item["kind"], item["page"],
                             encode(item["payload"]), item["evidence_hash"], item["active"]))
+                if item["position"] is not None:
+                    db.execute("INSERT INTO entry_order VALUES (?,?)", (item["id"], item["position"]))
             for d in decisions:
                 db.execute("""INSERT INTO decisions(seq,item_id,status,value,evidence_hash,note,created_at,date_reason,date_before)
                               VALUES (?,?,?,?,?,?,?,?,?)""",
@@ -629,6 +644,31 @@ def write_index(path, rows):
 def make_item(collection, kind, page, key, payload):
     return {"id": digest([collection, kind, page, key]), "collection": collection,
             "kind": kind, "page": page, "payload": payload}
+
+
+def page_order(sequences):
+    """Merge several sources' reading orders of one page into a single order.
+
+    Each source lists its entries in the order it read them, but none lists
+    them all. Start from the longest list and slot each entry it lacks in after
+    the entry it follows in its own source. Between lists of equal length, the
+    one given first leads.
+    """
+    order = []
+    for sequence in sorted(sequences, key=len, reverse=True):
+        placed = set(order)
+        previous = None
+        for n, entry in enumerate(sequence):
+            if entry not in placed:
+                if previous is not None:
+                    at = order.index(previous) + 1
+                else:
+                    following = next((e for e in sequence[n + 1:] if e in placed), None)
+                    at = order.index(following) if following is not None else len(order)
+                order.insert(at, entry)
+                placed.add(entry)
+            previous = entry
+    return order
 
 
 def _read_review_index(path, warnings):
@@ -802,6 +842,7 @@ def import_sources(store: ReviewStore, manifest_path: Path):
                 groups[(row["page"], row["content_type"], index_key(row))].append(
                     {"source": source, "reference": path == reference, "value": row})
         index_count = 0
+        item_of, index_items = {}, {}  # (source, row) -> item id; item id -> item
         for (page, content_type, key), candidates in sorted(groups.items()):
             dates_per_source = defaultdict(set)
             for c in candidates:
@@ -838,8 +879,22 @@ def import_sources(store: ReviewStore, manifest_path: Path):
                            "transcript_hash": transcript_hashes.get(page),
                            "transcript_source_hash": transcript_source_hashes.get(page),
                            "image_url": collection.page_url(page)}
-                all_items.append(make_item(slug, "index", page, [content_type, key, occurrence], payload))
+                item = make_item(slug, "index", page, [content_type, key, occurrence], payload)
+                all_items.append(item)
+                index_items[item["id"]] = item
+                for c in options:
+                    item_of[(c["source"], encode(c["value"]))] = item["id"]
                 index_count += 1
+        sequences = defaultdict(list)
+        for path, rows in indexes.items():
+            by_page = defaultdict(list)
+            for row in rows:
+                by_page[row["page"]].append(item_of[(str(path.relative_to(root)), encode(row))])
+            for page, ids in by_page.items():
+                sequences[page].append(list(dict.fromkeys(ids)))
+        for lists in sequences.values():
+            for position, item_id in enumerate(page_order(lists)):
+                index_items[item_id]["position"] = position
         report["collections"][slug] = {"index_items": index_count, "transcript_pages": len(text_by_page),
                                        "index_files": [str(p.relative_to(root)) for p in indexes],
                                        "model_indexes": selection,

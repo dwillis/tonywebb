@@ -16,6 +16,12 @@ function markDirty() { state.dirty = true; $('save-state').textContent = 'Unsave
 function addingEntry() { return Boolean($('add-form') && !$('add-form').hidden && $('add-title').value.trim()); }
 function canLeave() { return !(state.dirty || addingEntry()) || window.confirm('There are unsaved edits. Leave this entry without saving them?'); }
 function pageCheck(collection, page) { return state.pages?.[collection]?.[page] || {status: 'unchecked', revision: 0, lost: []}; }
+// The order entries appear on the page; a page's transcription comes first and
+// entries with no known place (added by hand, or not re-imported yet) come last.
+function byPage(a, b) {
+  const place = i => i.kind === 'transcript' ? -1 : i.position ?? Number.MAX_SAFE_INTEGER;
+  return a.page-b.page || place(a)-place(b) || a.title.localeCompare(b.title) || (a.date || '').localeCompare(b.date || '');
+}
 function filtered() {
   const term = $('search').value.trim().toLowerCase(), mode = $('status').value;
   return state.items.filter(i => i.collection === $('collection').value &&
@@ -26,7 +32,7 @@ function filtered() {
     i.reasons.some(reason => reason.includes($('focus').value)) &&
     (!$('page-check').value || pageCheck(i.collection, i.page).status === $('page-check').value) &&
     (!term || (/^\d+$/.test(term) ? i.page === Number(term) : i.title.toLowerCase().includes(term) || i.reasons.join(' ').toLowerCase().includes(term))))
-    .sort((a,b) => (a.status === 'needs_recheck' ? -1 : a.priority) - (b.status === 'needs_recheck' ? -1 : b.priority) || a.page-b.page || a.title.localeCompare(b.title));
+    .sort(byPage);
 }
 function renderQueue() {
   const rows = filtered();
@@ -146,7 +152,7 @@ function renderItem(item, transcript) {
 }
 function pageEntries(item) {
   return state.items.filter(i => i.active && i.kind === 'index' && i.collection === item.collection && i.page === item.page)
-    .sort((a,b) => a.title.localeCompare(b.title) || (a.date || '').localeCompare(b.date || ''));
+    .sort(byPage);
 }
 function scanKept() { return Boolean(document.querySelector('.desk.keep-scan')); }
 function keepScan(on) {

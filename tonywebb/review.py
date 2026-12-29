@@ -59,7 +59,7 @@ def make_server(store, port=8765, output_dir=Path("review/exports")):
                     compact = []
                     for i in items:
                         title = i["value"].get("matchup", i["payload"]["title"])
-                        compact.append({k: i[k] for k in ["id", "collection", "kind", "page", "status", "active"]} |
+                        compact.append({k: i[k] for k in ["id", "collection", "kind", "page", "status", "active", "position"]} |
                                        {"title": title, "date": i["value"].get("date", ""),
                                         "content_type": i["value"].get("content_type", ""), "reasons": i["payload"]["reasons"],
                                         "priority": i["payload"]["priority"]})

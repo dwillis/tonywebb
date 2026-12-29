@@ -71,6 +71,10 @@ saved decisions, and exports work locally.
   saves unfinished corrections without approving them. **Reject entry** excludes
   an index candidate from corrected output. Transcription pages cannot be
   rejected. `Ctrl/Cmd+Enter` approves; `Ctrl/Cmd+S` saves a draft without advancing.
+- Entries are listed in the order they appear on the page, in the queue, the page
+  list and the cutting date list. The order comes from the order each index read
+  the page in, merged at import; entries you add by hand come last on their page.
+  Use **Review focus** to see only date conflicts or other kinds of entry.
 - **All entries on page N** lists everything found on the open page, beside the
   scan; **Keep scan beside list** holds the scan in view as you scroll.
   **Add missing entry** records a match no source found; it is approved at

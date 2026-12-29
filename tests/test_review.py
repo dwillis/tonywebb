@@ -11,7 +11,7 @@ import pytest
 
 from tonywebb.cli import build_parser
 from tonywebb.review import make_server
-from tonywebb.review_store import ReviewConflict, ReviewStore, import_sources, validate_value
+from tonywebb.review_store import page_order, ReviewConflict, ReviewStore, import_sources, validate_value
 
 
 def write_csv(path, rows):
@@ -898,3 +898,51 @@ def test_http_add_entry_and_page_check(server):
     request(base, "/api/page-check", {"collection": SLUG, "page": 1, "complete": True,
                                       "revision": 0, "entries": ids}, queue["token"])
     assert json.loads(request(base, "/api/queue"))["pages"][SLUG]["1"]["status"] == "complete"
+
+
+def test_page_order_merges_partial_lists_in_reading_order():
+    # "b" is only in the shorter list, where it follows "a"; "z" opens its list.
+    assert page_order([["a", "b", "c"], ["a", "c", "d", "e"], ["z", "c"]]) == ["a", "b", "z", "c", "d", "e"]
+    assert page_order([["x"], ["a", "b"]]) == ["a", "b", "x"]
+    assert page_order([]) == []
+
+
+def test_entries_follow_page_order_without_reopening_approvals(setup):
+    store, manifest, root = setup
+
+    def listed():
+        rows = [i for i in store.items() if i["kind"] == "index" and i["active"]
+                and i["collection"].endswith("1895")]
+        return [i["value"]["matchup"] for i in sorted(rows, key=lambda i: i["position"])]
+
+    write_csv(root / "1895/model.csv", [row("Y v Z"), row("A v B", date="18950602"), row("M v N")])
+    import_sources(store, manifest)
+    assert listed() == ["Y v Z", "A v B", "M v N"]
+    save(store, find(store, title="M v N"))
+
+    # Only the order changes, so the evidence and the approval still stand.
+    write_csv(root / "1895/model.csv", [row("M v N"), row("Y v Z"), row("A v B", date="18950602")])
+    import_sources(store, manifest)
+    assert listed() == ["M v N", "Y v Z", "A v B"]
+    assert find(store, title="M v N")["status"] == "approved"
+    anchor = find(store, title="Y v Z")["id"]
+    assert [e["value"]["matchup"] for e in store.cutting_entries(anchor)] == listed()
+
+    backup = ReviewStore(Path(store.export(root / "exports")["path"]) / "review.sqlite3")
+    assert {i["id"]: i["position"] for i in backup.items()} == {i["id"]: i["position"] for i in store.items()}
+
+
+def test_added_entry_has_no_page_position(setup):
+    store, _, _ = setup
+    added = store.add_entry(collection="tw_newspaper_cuttings_1895", page=1, value=row("P v Q"))
+    assert next(i for i in store.items() if i["id"] == added["id"])["position"] is None
+
+
+def test_same_teams_twice_on_a_page_keep_separate_positions(setup):
+    store, manifest, root = setup
+    write_csv(root / "1895/model.csv", [row(date="18950608"), row("C v D"), row(date="18950601")])
+    import_sources(store, manifest)
+    rows = sorted((i for i in store.items() if i["kind"] == "index" and i["active"]
+                   and i["collection"].endswith("1895")), key=lambda i: i["position"])
+    assert [(i["value"]["matchup"], i["value"]["date"]) for i in rows] == [
+        ("A v B", "18950608"), ("C v D", "18950601"), ("A v B", "18950601")]
